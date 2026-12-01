@@ -940,7 +940,6 @@
             return a;
         }
 
-        // Generates a clean 9-week round-robin schedule with zero duplicate matchups across the season
         function generateZeroDuplicateLeagueWeeks(teamsList, existingSeries = []) {
             const teams = shuffleArray(teamsList);
             const n = teams.length;
@@ -1118,7 +1117,8 @@
             return [a.trim(), b.trim()].sort().join('__');
         }
 
-        function getPlayedPairsSet(excludeSeriesIds = []) {
+        // League stage checks only other league weeks; other stages check all matches
+        function getPlayedPairsSet(excludeSeriesIds = [], leagueOnlyWeek = null) {
             const excluded = new Set(excludeSeriesIds);
             const set = new Set();
             const addMatch = (s) => {
@@ -1127,6 +1127,14 @@
                 if (s.t1.trim() === s.t2.trim()) return;
                 set.add(pairKey(s.t1, s.t2));
             };
+
+            if (leagueOnlyWeek !== null) {
+                appState.leagueSeries.forEach(s => {
+                    if (s.week !== leagueOnlyWeek) addMatch(s);
+                });
+                return set;
+            }
+
             appState.leagueSeries.forEach(addMatch);
             appState.playinSeries.forEach(addMatch);
             Object.values(appState.swiss).flat().forEach(addMatch);
@@ -1702,7 +1710,7 @@
             if (weekTitle) weekTitle.textContent = `WEEK ${appState.activeWeek} MATCHES`;
 
             const wkList = appState.leagueSeries.filter(s => s.week === appState.activeWeek);
-            const weekOtherPlayed = getPlayedPairsSet(wkList.map(s => s.id));
+            const weekOtherPlayed = getPlayedPairsSet([], appState.activeWeek);
             const weekMatchesEl = document.getElementById('week-matches-list');
             if (weekMatchesEl) weekMatchesEl.innerHTML = wkList.map(s => renderSeriesRowCard(s, weekOtherPlayed)).join('');
 
