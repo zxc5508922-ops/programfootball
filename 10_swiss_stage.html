@@ -264,7 +264,7 @@
             <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">
                 <i class="fa-solid fa-gamepad"></i> <span id="modal-match-badge">SWISS STAGE SERIES</span>
             </div>
-            <h3 class="text-xl font-extrabold text-white mb-4">บันทึกผลเหย้า-เยือน 2 นัด + โกลเด้นโกล</h3>
+            <h3 id="modal-title-text" class="text-xl font-extrabold text-white mb-4">บันทึกผลเหย้า-เยือน 2 นัด + โกลเด้นโกล</h3>
 
             <div class="flex items-center justify-between bg-[#070B19] border border-indigo-500/30 rounded-xl p-3.5 mb-4">
                 <div class="text-center flex-1 min-w-0">
@@ -297,7 +297,7 @@
                 </div>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 mb-5">
+            <div id="modal-gg-box" class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 mb-5">
                 <div class="text-xs font-bold text-amber-400 mb-2 flex items-center gap-1.5">
                     <i class="fa-solid fa-futbol"></i> นัดที่ 3 โกลเด้นโกล (เมื่อเสมอกัน):
                 </div>
@@ -430,7 +430,7 @@
                         <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
                             <i class="fa-solid fa-layer-group mr-1"></i> SEASON ROADMAP • โครงสร้างทั้งฤดูกาล (10 ทีม)
                         </span>
-                        <span class="text-xs font-bold bg-black/35 px-2.5 py-1 rounded text-cyan-100">เหย้า-เยือน 2 นัด + GG</span>
+                        <span class="text-xs font-bold bg-black/35 px-2.5 py-1 rounded text-cyan-100">ลีก 2 นัด • น็อกเอาต์ + GG</span>
                     </div>
 
                     <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -441,7 +441,7 @@
                             </div>
                             <h3 class="text-lg font-extrabold text-white mb-1">รอบเก็บคะแนน (League Stage)</h3>
                             <p class="text-xs text-slate-300 leading-relaxed">
-                                พบกันหมด 10 ทีม แบบเหย้า-เยือน 2 นัดต่อ Series • <strong>อันดับ 1–6</strong> เข้ารอบ Swiss Stage ทันที • <strong>อันดับ 7–10</strong> ไปเตะรอบเพลย์อิน
+                                พบกันหมด 10 ทีม แบบเหย้า-เยือน 2 นัดต่อ Series (ไม่มีโกลเด้นโกล) • <strong>อันดับ 1–6</strong> เข้ารอบ Swiss Stage ทันที • <strong>อันดับ 7–10</strong> ไปเตะรอบเพลย์อิน
                             </p>
                         </div>
 
@@ -500,10 +500,10 @@
                             <span class="px-2.5 py-0.5 rounded-lg bg-rose-600 text-white font-extrabold">0 แต้ม</span>
                         </div>
                         <div class="p-3 rounded-xl bg-[#070B19] border border-cyan-500/30 text-xs text-slate-300 space-y-1.5">
-                            <div class="font-bold text-cyan-400"><i class="fa-solid fa-futbol"></i> กฎโกลเด้นโกลนัดที่ 3:</div>
-                            <p>เมื่อเสมอกันใน Series ให้ตัดสินด้วยนัดที่ 3 แบบโกลเด้นโกล (ยิงก่อนชนะทันที)</p>
+                            <div class="font-bold text-cyan-400"><i class="fa-solid fa-ban"></i> รอบลีกไม่มีโกลเด้นโกล:</div>
+                            <p>รอบลีกนับเฉพาะผลเหย้า-เยือน 2 นัดต่อ Series (โกลเด้นโกลใช้เฉพาะรอบเพลย์อิน, Swiss และ Final Four)</p>
                             <div class="font-bold text-purple-300 pt-1"><i class="fa-solid fa-scale-balanced"></i> เกณฑ์แต้มเท่า (Tie-breakers):</div>
-                            <p>1. แต้มรวม → 2. ผลต่างประตู (GD) → 3. ประตูได้ (GF) → 4. เฮดทูเฮด (H2H)</p>
+                            <p>1. แต้มรวม → 2. ผลต่างประตู (GD) → 3. ประตูได้ (GF) → 4. ชื่อทีม</p>
                         </div>
                     </div>
                 </div>
@@ -526,7 +526,7 @@
         <section id="tab-league" class="tab-panel hidden space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0B1026]/90 border border-indigo-500/30 rounded-2xl px-4 py-3 hide-in-poster">
                 <div class="text-xs sm:text-sm text-slate-300">
-                    <span class="text-cyan-400 font-bold">วิธีใช้งาน:</span> กรอกสกอร์นัดที่ 1 และนัดที่ 2 ของแต่ละ Series ระบบจะคำนวณแต้ม (3 / 1 / 0) และจัดอันดับอัตโนมัติ (หากเสมอกันจะมีปุ่มเลือกผู้ชนะโกลเด้นโกลนัดที่ 3)
+                    <span class="text-cyan-400 font-bold">วิธีใช้งาน:</span> กรอกสกอร์นัดที่ 1 และนัดที่ 2 ของแต่ละ Series (ไม่มีโกลเด้นโกล) ระบบจะคำนวณแต้ม (3 / 1 / 0) และจัดอันดับอัตโนมัติ
                 </div>
                 <button type="button" onclick="simulateLeagueStage()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold shadow-lg transition flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-wand-magic-sparkles"></i> สุ่มผลทดลองทั้ง 9 สัปดาห์
@@ -583,7 +583,7 @@
                     <div class="apl-bracket-box border-2 border-[#9D00FF]/70 rounded-xl overflow-hidden">
                         <div class="apl-header-purple px-4 py-3 flex items-center justify-between">
                             <span id="week-matches-title" class="font-esports text-2xl font-bold tracking-wider text-white uppercase">WEEK 1 MATCHES</span>
-                            <span class="text-xs font-semibold bg-black/35 px-2.5 py-1 rounded text-purple-100">เหย้า-เยือน 2 นัด</span>
+                            <span class="text-xs font-semibold bg-black/35 px-2.5 py-1 rounded text-purple-100">เหย้า-เยือน 2 นัด (ไม่มี GG)</span>
                         </div>
                         <div id="week-matches-list" class="divide-y divide-indigo-500/20 p-3 space-y-3"></div>
                     </div>
@@ -969,11 +969,17 @@
             appState.leagueSeries = series;
         }
 
+        // League stage does not use Golden Goal
         function getSeriesOutcome(s) {
             if (!s) return { played: false, winner: null, loser: null, winnerName: null, loserName: null, pts1: 0, pts2: 0, gf1: 0, ga1: 0, gf2: 0, ga2: 0, legs1: 0, legs2: 0 };
+            const isLeague = Boolean(s.week);
+            const effectiveGG = isLeague ? '' : (s.gg || '');
+
             const hasM1 = s.m1 && s.m1[0] !== null && s.m1[0] !== '' && s.m1[1] !== null && s.m1[1] !== '';
             const hasM2 = s.m2 && s.m2[0] !== null && s.m2[0] !== '' && s.m2[1] !== null && s.m2[1] !== '';
-            if (!hasM1 && !hasM2 && !s.gg) return { played: false, winner: null, loser: null, winnerName: null, loserName: null, pts1: 0, pts2: 0, gf1: 0, ga1: 0, gf2: 0, ga2: 0, legs1: 0, legs2: 0 };
+            if (!hasM1 && !hasM2 && !effectiveGG) {
+                return { played: false, winner: null, loser: null, winnerName: null, loserName: null, pts1: 0, pts2: 0, gf1: 0, ga1: 0, gf2: 0, ga2: 0, legs1: 0, legs2: 0 };
+            }
 
             const a1 = hasM1 ? Number(s.m1[0]) : 0;
             const b1 = hasM1 ? Number(s.m1[1]) : 0;
@@ -991,8 +997,8 @@
             }
 
             let winner = null;
-            if (s.gg === 't1') winner = 't1';
-            else if (s.gg === 't2') winner = 't2';
+            if (effectiveGG === 't1') winner = 't1';
+            else if (effectiveGG === 't2') winner = 't2';
             else if (legs1 > legs2) winner = 't1';
             else if (legs2 > legs1) winner = 't2';
 
@@ -1005,8 +1011,10 @@
             else if (legs2 === 2 && legs1 === 0) { pts1 = 0; pts2 = 3; }
             else if (legs1 === 1 && legs2 === 1) {
                 pts1 = 1; pts2 = 1;
-                if (winner === 't1') pts1 += 1;
-                if (winner === 't2') pts2 += 1;
+                if (!isLeague) {
+                    if (winner === 't1') pts1 += 1;
+                    if (winner === 't2') pts2 += 1;
+                }
             }
 
             return {
@@ -1100,7 +1108,7 @@
             let bestPairs = [];
             let bestDup = Infinity;
 
-            for (let attempt = 0; attempt < 250; attempt++) {
+            for (let attempt = 0; attempt < 300; attempt++) {
                 const pool = shuffleArray(cleanUniqueNames);
                 const pairs = [];
                 let dup = 0;
@@ -1200,12 +1208,8 @@
         function drawCurrentTabMatches() {
             if (appState.activeTab === 'league') {
                 const wk = appState.leagueSeries.filter(s => s.week === appState.activeWeek);
-                const otherWeeksPlayed = new Set();
-                appState.leagueSeries.forEach(s => {
-                    if (s.week !== appState.activeWeek && !isPlaceholderName(s.t1) && !isPlaceholderName(s.t2)) {
-                        otherWeeksPlayed.add(pairKey(s.t1, s.t2));
-                    }
-                });
+                const wkIds = wk.map(s => s.id);
+                const otherPlayed = getPlayedPairsSet(wkIds);
 
                 animateSeriesShuffle(wk, () => {
                     const lockedSeries = wk.filter(s => s.locked);
@@ -1213,14 +1217,14 @@
                     const freeSeries = wk.filter(s => !s.locked);
                     const availableTeams = appState.teams.filter(t => !lockedTeams.has(t));
 
-                    const { pairs, dup } = pairUniqueWithoutRematch(availableTeams, otherWeeksPlayed);
+                    const { pairs, dup } = pairUniqueWithoutRematch(availableTeams, otherPlayed);
                     freeSeries.forEach((s, i) => {
                         if (pairs[i]) {
                             s.t1 = pairs[i][0];
                             s.t2 = pairs[i][1];
                         }
                     });
-                    return `สุ่มสัปดาห์ที่ ${appState.activeWeek} (ไม่ซ้ำตัว/ไม่ซ้ำคู่กับสัปดาห์อื่น: ${dup} คู่ซ้ำ)`;
+                    return `สุ่มสัปดาห์ที่ ${appState.activeWeek} (ไม่ซ้ำตัว/คู่ซ้ำรอบอื่น: ${dup})`;
                 }, 'LEAGUE DRAW');
             } else if (appState.activeTab === 'playin') {
                 const played = getPlayedPairsSet(appState.playinSeries.map(s => s.id));
@@ -1353,22 +1357,24 @@
             showToast('ปลดล็อกคู่ทั้งหมดในรอบนี้แล้ว');
         }
 
+        // League simulation without Golden Goal
         function simulateLeagueStage() {
             SoundFX.drawDone();
             appState.leagueSeries.forEach(s => {
                 if (s.locked) return;
+                s.gg = '';
                 const r = Math.random();
                 if (r < 0.42) {
-                    s.m1 = [2, 0]; s.m2 = [1, 0]; s.gg = '';
+                    s.m1 = [2, 0]; s.m2 = [1, 0];
                 } else if (r < 0.84) {
-                    s.m1 = [0, 2]; s.m2 = [0, 1]; s.gg = '';
+                    s.m1 = [0, 2]; s.m2 = [0, 1];
                 } else {
-                    s.m1 = [1, 0]; s.m2 = [0, 1]; s.gg = Math.random() < 0.5 ? 't1' : 't2';
+                    s.m1 = [1, 0]; s.m2 = [0, 1];
                 }
             });
             saveStateToHash();
             renderAllViews();
-            showToast('สุ่มผลทดลองทั้ง 9 สัปดาห์เรียบร้อย');
+            showToast('สุ่มผลทดลองทั้ง 9 สัปดาห์เรียบร้อย (ไม่มีโกลเด้นโกล)');
         }
 
         function syncPlayInFromLeague() {
@@ -1433,15 +1439,24 @@
             if (!s) return;
             SoundFX.click();
             modalTarget = s;
-            modalGGValue = s.gg || '';
+            const isLeague = Boolean(s.week);
+            modalGGValue = isLeague ? '' : (s.gg || '');
 
-            document.getElementById('modal-match-badge').textContent = s.label || 'TOURNAMENT SERIES';
+            document.getElementById('modal-match-badge').textContent = isLeague ? `WEEK ${s.week} • ${s.label}` : (s.label || 'TOURNAMENT SERIES');
+            document.getElementById('modal-title-text').textContent = isLeague
+                ? 'บันทึกผลเหย้า-เยือน 2 นัด (รอบลีกไม่มีโกลเด้นโกล)'
+                : 'บันทึกผลเหย้า-เยือน 2 นัด + โกลเด้นโกล';
+
             document.getElementById('modal-team1-name').textContent = s.t1;
             document.getElementById('modal-team2-name').textContent = s.t2;
             document.getElementById('modal-m1-t1').value = s.m1[0] ?? '';
             document.getElementById('modal-m1-t2').value = s.m1[1] ?? '';
             document.getElementById('modal-m2-t1').value = s.m2[0] ?? '';
             document.getElementById('modal-m2-t2').value = s.m2[1] ?? '';
+
+            const ggBox = document.getElementById('modal-gg-box');
+            if (ggBox) ggBox.classList.toggle('hidden', isLeague);
+
             document.getElementById('gg-btn-t1').textContent = `${s.t1} ชนะ GG`;
             document.getElementById('gg-btn-t2').textContent = `${s.t2} ชนะ GG`;
             updateModalGGButtons();
@@ -1492,7 +1507,7 @@
                 parseScoreInput(document.getElementById('modal-m2-t1').value),
                 parseScoreInput(document.getElementById('modal-m2-t2').value)
             ];
-            modalTarget.gg = modalGGValue;
+            modalTarget.gg = modalTarget.week ? '' : modalGGValue;
             saveStateToHash();
             renderAllViews();
             closeSwissModal();
@@ -1563,14 +1578,15 @@
             `;
         }
 
-        function renderSeriesRowCard(s, playedSet) {
+        function renderSeriesRowCard(s, customPlayedSet = null) {
             const out = getSeriesOutcome(s);
-            const rematch = isRematchPair(s.t1, s.t2, playedSet);
+            const checkSet = customPlayedSet || getPlayedPairsSet([s.id]);
+            const rematch = isRematchPair(s.t1, s.t2, checkSet);
             const m1Str = (s.m1 && s.m1[0] !== null && s.m1[1] !== null) ? `${s.m1[0]} - ${s.m1[1]}` : '- : -';
             const m2Str = (s.m2 && s.m2[0] !== null && s.m2[1] !== null) ? `${s.m2[0]} - ${s.m2[1]}` : '- : -';
-            const ggBadge = s.gg === 't1'
+            const ggBadge = (!s.week && s.gg === 't1')
                 ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-[10px]">GG ${s.t1}</span>`
-                : (s.gg === 't2' ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-[10px]">GG ${s.t2}</span>` : '');
+                : ((!s.week && s.gg === 't2') ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-[10px]">GG ${s.t2}</span>` : '');
 
             return `
                 <div data-series-card onclick="openSeriesModal('${s.id}')" class="apl-match-row rounded-xl p-3.5 border ${s.locked ? 'border-amber-400/70' : 'border-indigo-500/30'} cursor-pointer">
@@ -1603,7 +1619,6 @@
         }
 
         function renderAllViews() {
-            const played = getPlayedPairsSet();
             const { qual20, elim02, qual21, elim12 } = propagateSwissBracket();
 
             const gridEl = document.getElementById('overview-teams-grid');
@@ -1659,11 +1674,12 @@
             if (weekTitle) weekTitle.textContent = `WEEK ${appState.activeWeek} MATCHES`;
 
             const wkList = appState.leagueSeries.filter(s => s.week === appState.activeWeek);
+            const weekOtherPlayed = getPlayedPairsSet(wkList.map(s => s.id));
             const weekMatchesEl = document.getElementById('week-matches-list');
-            if (weekMatchesEl) weekMatchesEl.innerHTML = wkList.map(s => renderSeriesRowCard(s, played)).join('');
+            if (weekMatchesEl) weekMatchesEl.innerHTML = wkList.map(s => renderSeriesRowCard(s, weekOtherPlayed)).join('');
 
             const playinGrid = document.getElementById('playin-matches-grid');
-            if (playinGrid) playinGrid.innerHTML = appState.playinSeries.map(s => renderSeriesRowCard(s, played)).join('');
+            if (playinGrid) playinGrid.innerHTML = appState.playinSeries.map(s => renderSeriesRowCard(s)).join('');
 
             const setHtml = (id, html) => {
                 const el = document.getElementById(id);
@@ -1690,7 +1706,7 @@
                 else if (sf2Out.winner === 't2') appState.finalSeries[2].t2 = appState.finalSeries[1].t2;
             }
 
-            setHtml('finalfour-grid', appState.finalSeries.map(s => renderSeriesRowCard(s, played)).join(''));
+            setHtml('finalfour-grid', appState.finalSeries.map(s => renderSeriesRowCard(s)).join(''));
         }
 
         function selectWeek(w) {
