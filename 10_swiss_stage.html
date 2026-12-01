@@ -940,36 +940,80 @@
             return a;
         }
 
-        function buildLeagueSeries() {
-            const teams = [...appState.teams];
-            const series = [];
-            const half = Math.floor(teams.length / 2);
-            for (let w = 0; w < 9; w++) {
+        // Generates a clean 9-week round-robin schedule with zero duplicate matchups across the season
+        function generateZeroDuplicateLeagueWeeks(teamsList, existingSeries = []) {
+            const teams = shuffleArray(teamsList);
+            const n = teams.length;
+            const totalWeeks = n - 1;
+            const half = Math.floor(n / 2);
+            const rawWeeks = [];
+
+            const rot = [...teams];
+            for (let w = 0; w < totalWeeks; w++) {
+                const weekPairs = [];
                 for (let i = 0; i < half; i++) {
-                    const a = teams[i];
-                    const b = teams[teams.length - 1 - i];
-                    if (a === b) continue;
-                    series.push({
-                        id: `lg-w${w + 1}-${i + 1}`,
-                        week: w + 1,
-                        label: `SERIES ${i + 1}`,
-                        t1: w % 2 === 0 ? a : b,
-                        t2: w % 2 === 0 ? b : a,
-                        m1: [null, null],
-                        m2: [null, null],
-                        gg: '',
-                        locked: false
+                    const a = rot[i];
+                    const b = rot[n - 1 - i];
+                    if (!a || !b || a === b) continue;
+                    const swapSide = Math.random() < 0.5;
+                    weekPairs.push({
+                        t1: swapSide ? b : a,
+                        t2: swapSide ? a : b
                     });
                 }
-                const fixed = teams[0];
-                const rest = teams.slice(1);
+                rawWeeks.push(shuffleArray(weekPairs));
+
+                const fixed = rot[0];
+                const rest = rot.slice(1);
                 rest.unshift(rest.pop());
-                teams.splice(0, teams.length, fixed, ...rest);
+                rot.splice(0, rot.length, fixed, ...rest);
             }
-            appState.leagueSeries = series;
+
+            const shuffledWeeks = shuffleArray(rawWeeks);
+            const result = [];
+
+            for (let w = 0; w < shuffledWeeks.length; w++) {
+                const weekNum = w + 1;
+                const pairs = shuffledWeeks[w];
+                pairs.forEach((p, idx) => {
+                    const id = `lg-w${weekNum}-${idx + 1}`;
+                    const prev = existingSeries.find(s => s.id === id);
+                    if (prev && prev.locked) {
+                        result.push({ ...prev, week: weekNum, label: `SERIES ${idx + 1}` });
+                    } else {
+                        result.push({
+                            id,
+                            week: weekNum,
+                            label: `SERIES ${idx + 1}`,
+                            t1: p.t1,
+                            t2: p.t2,
+                            m1: [null, null],
+                            m2: [null, null],
+                            gg: '',
+                            locked: false
+                        });
+                    }
+                });
+            }
+
+            return result;
         }
 
-        // League stage does not use Golden Goal
+        function buildLeagueSeries() {
+            appState.leagueSeries = generateZeroDuplicateLeagueWeeks(appState.teams, appState.leagueSeries);
+        }
+
+        function hasDuplicateLeagueMatchups() {
+            const seen = new Set();
+            for (const s of appState.leagueSeries) {
+                if (!s.t1 || !s.t2 || s.t1 === s.t2) return true;
+                const k = pairKey(s.t1, s.t2);
+                if (seen.has(k)) return true;
+                seen.add(k);
+            }
+            return false;
+        }
+
         function getSeriesOutcome(s) {
             if (!s) return { played: false, winner: null, loser: null, winnerName: null, loserName: null, pts1: 0, pts2: 0, gf1: 0, ga1: 0, gf2: 0, ga2: 0, legs1: 0, legs2: 0 };
             const isLeague = Boolean(s.week);
@@ -1096,7 +1140,6 @@
             return set.has(pairKey(a, b));
         }
 
-        // Strict non-self, unique-participant, anti-rematch pairing
         function pairUniqueWithoutRematch(names, playedSet) {
             const cleanUniqueNames = Array.from(new Set(
                 (names || []).map(n => (n || '').trim()).filter(n => n && !isPlaceholderName(n))
@@ -1208,23 +1251,9 @@
         function drawCurrentTabMatches() {
             if (appState.activeTab === 'league') {
                 const wk = appState.leagueSeries.filter(s => s.week === appState.activeWeek);
-                const wkIds = wk.map(s => s.id);
-                const otherPlayed = getPlayedPairsSet(wkIds);
-
                 animateSeriesShuffle(wk, () => {
-                    const lockedSeries = wk.filter(s => s.locked);
-                    const lockedTeams = new Set(lockedSeries.flatMap(s => [s.t1, s.t2]));
-                    const freeSeries = wk.filter(s => !s.locked);
-                    const availableTeams = appState.teams.filter(t => !lockedTeams.has(t));
-
-                    const { pairs, dup } = pairUniqueWithoutRematch(availableTeams, otherPlayed);
-                    freeSeries.forEach((s, i) => {
-                        if (pairs[i]) {
-                            s.t1 = pairs[i][0];
-                            s.t2 = pairs[i][1];
-                        }
-                    });
-                    return `สุ่มสัปดาห์ที่ ${appState.activeWeek} (ไม่ซ้ำตัว/คู่ซ้ำรอบอื่น: ${dup})`;
+                    appState.leagueSeries = generateZeroDuplicateLeagueWeeks(appState.teams, appState.leagueSeries);
+                    return `สุ่มตารางลีกใหม่ทั้ง 9 สัปดาห์ (0 คู่ซ้ำตลอดฤดูกาล)`;
                 }, 'LEAGUE DRAW');
             } else if (appState.activeTab === 'playin') {
                 const played = getPlayedPairsSet(appState.playinSeries.map(s => s.id));
@@ -1357,7 +1386,6 @@
             showToast('ปลดล็อกคู่ทั้งหมดในรอบนี้แล้ว');
         }
 
-        // League simulation without Golden Goal
         function simulateLeagueStage() {
             SoundFX.drawDone();
             appState.leagueSeries.forEach(s => {
@@ -1770,7 +1798,7 @@
 
         function initApp() {
             loadStateFromHash();
-            if (!Array.isArray(appState.leagueSeries) || appState.leagueSeries.length === 0) {
+            if (!Array.isArray(appState.leagueSeries) || appState.leagueSeries.length !== 45 || hasDuplicateLeagueMatchups()) {
                 buildLeagueSeries();
             }
             switchTab(appState.activeTab || 'swiss');
