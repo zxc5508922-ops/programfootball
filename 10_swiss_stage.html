@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THAI SUPER LEAGUE - SWISS STAGE & TOURNAMENT HUB</title>
+    <title>THAI SUPER LEAGUE - SWISS STAGE & TOURNAMENT HUB (SS5)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -376,7 +376,7 @@
                             SWISS STAGE
                         </h1>
                         <span class="hero-script-overlay absolute -bottom-2 -right-5 sm:-right-8 text-2xl sm:text-3xl font-bold text-amber-300 tracking-wide">
-                            Season 2
+                            Season 5
                         </span>
                     </div>
                 </div>
@@ -788,7 +788,7 @@
                         <span class="font-esports text-2xl font-bold tracking-wider text-slate-950 uppercase">
                             <i class="fa-solid fa-fire mr-1"></i> REIGNING FLAME • แชมป์ปัจจุบัน
                         </span>
-                        <span class="text-xs font-extrabold bg-slate-950/85 text-amber-300 px-2.5 py-0.5 rounded">SEASON 2</span>
+                        <span class="text-xs font-extrabold bg-slate-950/85 text-amber-300 px-2.5 py-0.5 rounded">SEASON 5</span>
                     </div>
 
                     <div id="hall-spotlight-card" class="p-6 text-center space-y-4"></div>
@@ -807,7 +807,7 @@
                     <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                         <div>
                             <label class="block text-xs font-bold text-cyan-300 mb-1">ฤดูกาล / รายการ</label>
-                            <input type="text" id="hof-season-input" value="Season 2" placeholder="เช่น Season 2 หรือ Cup พิเศษ" class="w-full px-3.5 py-2 rounded-xl bg-[#070B19] border border-indigo-500/40 text-white font-semibold focus:outline-none focus:border-amber-400">
+                            <input type="text" id="hof-season-input" value="Season 5" placeholder="เช่น Season 5 หรือ Cup พิเศษ" class="w-full px-3.5 py-2 rounded-xl bg-[#070B19] border border-indigo-500/40 text-white font-semibold focus:outline-none focus:border-amber-400">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-amber-300 mb-1">ทีมแชมป์ (CHAMPION)</label>
@@ -921,10 +921,10 @@
 
         // Synthwave / Esports progression (Am -> F -> C -> G)
         const BGM_CHORDS = [
-            [220.00, 261.63, 329.63], // Am
-            [174.61, 220.00, 261.63], // F
-            [261.63, 329.63, 392.00], // C
-            [196.00, 246.94, 293.66]  // G
+            [220.00, 261.63, 329.63],
+            [174.61, 220.00, 261.63],
+            [261.63, 329.63, 392.00],
+            [196.00, 246.94, 293.66]
         ];
         const BGM_ARP = [0, 1, 2, 1, 2, 1, 0, 1];
 
@@ -965,7 +965,6 @@
             const chord = BGM_CHORDS[bar];
             const now = ctx.currentTime;
 
-            // Soft bass note at start of bar
             if (beat === 0) {
                 const bassOsc = ctx.createOscillator();
                 const bassGain = ctx.createGain();
@@ -980,7 +979,6 @@
                 bassOsc.stop(now + 1.6);
             }
 
-            // Gentle synth pluck arpeggio
             const noteFreq = chord[BGM_ARP[beat]];
             const arpOsc = ctx.createOscillator();
             const arpGain = ctx.createGain();
@@ -1661,7 +1659,7 @@
         }
 
         function addHallOfFlameEntry() {
-            const season = (document.getElementById('hof-season-input')?.value || '').trim() || 'Season 2';
+            const season = (document.getElementById('hof-season-input')?.value || '').trim() || 'Season 5';
             const champion = document.getElementById('hof-champ-select')?.value || '';
             const runnerUp = document.getElementById('hof-runner-select')?.value || '';
             const note = (document.getElementById('hof-note-input')?.value || '').trim() || 'แชมป์ประจำฤดูกาล';
@@ -1719,7 +1717,7 @@
             const latest = list[0] || null;
             const spotlightChamp = gfOut.played && gfOut.winnerName ? gfOut.winnerName : (latest?.champion || 'ยังไม่ประกาศแชมป์');
             const spotlightRunner = gfOut.played && gfOut.loserName ? gfOut.loserName : (latest?.runnerUp || '-');
-            const spotlightSeason = gfOut.played && gfOut.winnerName ? 'Season 2 (GRAND FINAL)' : (latest?.season || 'SEASON 2');
+            const spotlightSeason = gfOut.played && gfOut.winnerName ? 'Season 5 (GRAND FINAL)' : (latest?.season || 'SEASON 5');
             const spotlightNote = gfOut.played && gfOut.winnerName
                 ? `คว้าแชมป์ด้วยสกอร์ Series ${gfOut.legs1}-${gfOut.legs2}`
                 : (latest?.note || 'เปลวไฟแห่งแชมป์รอผู้ครองบัลลังก์');
