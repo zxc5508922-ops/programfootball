@@ -386,6 +386,10 @@
                         <i class="fa-solid fa-share-nodes"></i>
                         <span>คัดลอกลิงก์แชร์ผลล่าสุด</span>
                     </button>
+                    <button id="music-toggle-btn" type="button" onclick="toggleMusicBGM()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-purple-950/70 text-purple-300 border border-purple-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                        <i id="music-toggle-icon" class="fa-solid fa-music"></i>
+                        <span id="music-toggle-label">ดนตรี: เปิด</span>
+                    </button>
                     <button id="sound-toggle-btn" type="button" onclick="toggleSoundFX()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-cyan-950/70 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                         <i id="sound-toggle-icon" class="fa-solid fa-volume-high"></i>
                         <span id="sound-toggle-label">เสียง FX: เปิด</span>
@@ -779,7 +783,6 @@
         <!-- TAB 5: HALL OF FLAME -->
         <section id="tab-hallofflame" class="tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Current / Spotlight Champion Pedestal -->
                 <div class="lg:col-span-5 flame-pedestal border-2 border-[#FFD700]/80 rounded-2xl overflow-hidden">
                     <div class="apl-header-gold px-5 py-3 flex items-center justify-between">
                         <span class="font-esports text-2xl font-bold tracking-wider text-slate-950 uppercase">
@@ -791,7 +794,6 @@
                     <div id="hall-spotlight-card" class="p-6 text-center space-y-4"></div>
                 </div>
 
-                <!-- Add / Record Hall of Flame Entry -->
                 <div class="lg:col-span-7 apl-bracket-box border-2 border-[#9D00FF]/70 rounded-2xl overflow-hidden hide-in-poster">
                     <div class="apl-header-purple px-5 py-3 flex items-center justify-between">
                         <span class="font-esports text-2xl font-bold tracking-wider text-white uppercase">
@@ -828,7 +830,6 @@
                 </div>
             </div>
 
-            <!-- Hall of Flame Wall of Champions -->
             <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
                 <div class="apl-header-blue px-5 py-3 flex items-center justify-between">
                     <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
@@ -913,10 +914,21 @@
         let modalTarget = null;
         let modalGGValue = '';
         let soundEnabled = true;
+        let musicEnabled = true;
         let audioCtx = null;
+        let bgmTimer = null;
+        let bgmStep = 0;
+
+        // Synthwave / Esports progression (Am -> F -> C -> G)
+        const BGM_CHORDS = [
+            [220.00, 261.63, 329.63], // Am
+            [174.61, 220.00, 261.63], // F
+            [261.63, 329.63, 392.00], // C
+            [196.00, 246.94, 293.66]  // G
+        ];
+        const BGM_ARP = [0, 1, 2, 1, 2, 1, 0, 1];
 
         function getAudioContext() {
-            if (!soundEnabled) return null;
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (!Ctx) return null;
             if (!audioCtx) audioCtx = new Ctx();
@@ -925,6 +937,7 @@
         }
 
         function playTone(freq, duration = 0.12, type = 'triangle', gainPeak = 0.08, delay = 0, slideToFreq = null) {
+            if (!soundEnabled) return;
             const ctx = getAudioContext();
             if (!ctx) return;
             const startAt = ctx.currentTime + delay;
@@ -942,9 +955,85 @@
             osc.stop(startAt + duration + 0.02);
         }
 
+        function playBgmTick() {
+            if (!musicEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const bar = Math.floor(bgmStep / 8) % BGM_CHORDS.length;
+            const beat = bgmStep % 8;
+            const chord = BGM_CHORDS[bar];
+            const now = ctx.currentTime;
+
+            // Soft bass note at start of bar
+            if (beat === 0) {
+                const bassOsc = ctx.createOscillator();
+                const bassGain = ctx.createGain();
+                bassOsc.type = 'sine';
+                bassOsc.frequency.setValueAtTime(chord[0] * 0.5, now);
+                bassGain.gain.setValueAtTime(0.0001, now);
+                bassGain.gain.linearRampToValueAtTime(0.032, now + 0.05);
+                bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
+                bassOsc.connect(bassGain);
+                bassGain.connect(ctx.destination);
+                bassOsc.start(now);
+                bassOsc.stop(now + 1.6);
+            }
+
+            // Gentle synth pluck arpeggio
+            const noteFreq = chord[BGM_ARP[beat]];
+            const arpOsc = ctx.createOscillator();
+            const arpGain = ctx.createGain();
+            arpOsc.type = 'triangle';
+            arpOsc.frequency.setValueAtTime(noteFreq, now);
+            arpGain.gain.setValueAtTime(0.0001, now);
+            arpGain.gain.linearRampToValueAtTime(0.016, now + 0.02);
+            arpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+            arpOsc.connect(arpGain);
+            arpGain.connect(ctx.destination);
+            arpOsc.start(now);
+            arpOsc.stop(now + 0.26);
+
+            bgmStep++;
+        }
+
+        function startMusicLoop() {
+            if (!musicEnabled) return;
+            getAudioContext();
+            if (bgmTimer) return;
+            bgmTimer = setInterval(playBgmTick, 230);
+        }
+
+        function stopMusicLoop() {
+            if (bgmTimer) {
+                clearInterval(bgmTimer);
+                bgmTimer = null;
+            }
+        }
+
+        function updateMusicButtonUI() {
+            const label = document.getElementById('music-toggle-label');
+            const icon = document.getElementById('music-toggle-icon');
+            if (label) label.textContent = musicEnabled ? 'ดนตรี: เปิด' : 'ดนตรี: ปิด';
+            if (icon) icon.className = musicEnabled ? 'fa-solid fa-music' : 'fa-solid fa-volume-mute';
+        }
+
+        function toggleMusicBGM() {
+            musicEnabled = !musicEnabled;
+            updateMusicButtonUI();
+            if (musicEnabled) {
+                startMusicLoop();
+                playBgmTick();
+                showToast('เปิดดนตรีประกอบแล้ว');
+            } else {
+                stopMusicLoop();
+                showToast('ปิดดนตรีประกอบแล้ว');
+            }
+        }
+
         const SoundFX = {
-            click() { playTone(680, 0.06, 'sine', 0.06, 0, 880); },
-            tab() { playTone(520, 0.08, 'triangle', 0.07, 0, 760); },
+            click() { startMusicLoop(); playTone(680, 0.06, 'sine', 0.06, 0, 880); },
+            tab() { startMusicLoop(); playTone(520, 0.08, 'triangle', 0.07, 0, 760); },
             tick() { playTone(360 + Math.random() * 180, 0.045, 'square', 0.035, 0); },
             drawDone() {
                 playTone(523.25, 0.11, 'triangle', 0.08, 0);
@@ -1317,6 +1406,7 @@
         }
 
         function animateSeriesShuffle(seriesList, assignFn, bannerPrefix) {
+            startMusicLoop();
             const cards = document.querySelectorAll('[data-series-card]');
             cards.forEach(c => c.classList.add('ring-2', 'ring-amber-400'));
             let ticks = 0;
@@ -1441,6 +1531,7 @@
         }
 
         function simulateSwissStage() {
+            startMusicLoop();
             SoundFX.drawDone();
             const pickWinner = (s) => {
                 if (s.locked) return;
@@ -1489,6 +1580,7 @@
         }
 
         function simulateLeagueStage() {
+            startMusicLoop();
             SoundFX.drawDone();
             appState.leagueSeries.forEach(s => {
                 if (s.locked) return;
@@ -1579,6 +1671,7 @@
                 return;
             }
 
+            startMusicLoop();
             SoundFX.drawDone();
             if (!Array.isArray(appState.hallOfFlame)) appState.hallOfFlame = [];
             appState.hallOfFlame.unshift({
@@ -2051,8 +2144,13 @@
             if (!Array.isArray(appState.leagueSeries) || appState.leagueSeries.length !== 45 || hasDuplicateLeagueMatchups()) {
                 buildLeagueSeries();
             }
+            updateMusicButtonUI();
             switchTab(appState.activeTab || 'swiss');
             renderAllViews();
+
+            document.addEventListener('pointerdown', () => {
+                if (musicEnabled) startMusicLoop();
+            }, { once: true });
         }
 
         if (document.readyState === 'loading') {
