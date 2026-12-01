@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THAI SUPER LEAGUE - SWISS STAGE & TOURNAMENT HUB</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Teko, Oswald, Caveat, Kanit & Prompt -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Kanit:wght@300;400;500;600;700;800&family=Oswald:wght@600;700&family=Prompt:wght@400;600;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
@@ -45,7 +42,6 @@
             overflow-x: hidden;
         }
 
-        /* Esports Geometric Background */
         .esports-bg {
             background:
                 radial-gradient(circle at 82% 20%, rgba(157, 0, 255, 0.28) 0%, transparent 45%),
@@ -160,7 +156,41 @@
             border-left: 1px solid #C86BFF;
         }
 
-        /* Esports Neon Sweep & Pulse FX */
+        .vertical-tag-red {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            background: linear-gradient(180deg, #B8003E 0%, #59001E 100%);
+            border-left: 1px solid #FF5C93;
+        }
+
+        /* Bracket connector lines on desktop */
+        @media (min-width: 1024px) {
+            .swiss-conn-right {
+                position: relative;
+            }
+            .swiss-conn-right::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: -18px;
+                width: 18px;
+                height: 2px;
+                background: rgba(0, 168, 255, 0.55);
+            }
+            .swiss-conn-left {
+                position: relative;
+            }
+            .swiss-conn-left::before {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: -18px;
+                width: 18px;
+                height: 2px;
+                background: rgba(157, 0, 255, 0.55);
+            }
+        }
+
         @keyframes neonSweep {
             0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
             25% { opacity: 0.45; }
@@ -194,7 +224,6 @@
             animation: scoreFlashFX 0.95s ease-out;
         }
 
-        /* Poster Screenshot Mode */
         body.poster-mode .hide-in-poster {
             display: none !important;
         }
@@ -208,52 +237,25 @@
             opacity: 0;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #070B19;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #2A3566;
-            border-radius: 3px;
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #070B19; }
+        ::-webkit-scrollbar-thumb { background: #2A3566; border-radius: 3px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         input[type=number]::-webkit-inner-spin-button,
-        input[type=number]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
     </style>
 </head>
 <body class="esports-bg min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
 
-    <!-- Background Decorative Watermark -->
     <div class="fixed bottom-4 right-6 bg-watermark text-[120px] sm:text-[180px] z-0 hidden md:block">
         #OUT<br>PLAY
     </div>
 
-    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Poster Mode Exit Floating Bar -->
     <div class="poster-only-banner hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-950/95 border border-cyan-400/70 px-5 py-2.5 rounded-full shadow-2xl items-center gap-4 backdrop-blur-md">
         <span class="text-xs font-semibold text-cyan-300"><i class="fa-solid fa-camera"></i> โหมดโปสเตอร์พร้อมแคปภาพส่งลงกลุ่ม</span>
         <button onclick="togglePosterMode()" class="px-3.5 py-1 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition cursor-pointer">
@@ -261,9 +263,7 @@
         </button>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- SWISS MATCH SCORE MODAL (LEG 1, LEG 2 & GOLDEN GOAL)       -->
-    <!-- ========================================================== -->
+    <!-- SERIES SCORE MODAL -->
     <div id="swiss-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-[#0C1229] border-2 border-cyan-500/60 rounded-2xl max-w-md w-full p-6 shadow-[0_0_40px_rgba(0,168,255,0.3)] relative">
             <button onclick="closeSwissModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="ปิดหน้าต่าง">
@@ -274,7 +274,6 @@
             </div>
             <h3 class="text-xl font-extrabold text-white mb-4">บันทึกผลเหย้า-เยือน 2 นัด + โกลเด้นโกล</h3>
 
-            <!-- Teams Header -->
             <div class="flex items-center justify-between bg-[#070B19] border border-indigo-500/30 rounded-xl p-3.5 mb-4">
                 <div class="text-center flex-1 min-w-0">
                     <span class="text-[10px] text-cyan-400 uppercase block font-bold">TEAM A</span>
@@ -287,7 +286,6 @@
                 </div>
             </div>
 
-            <!-- 2 Legs Score Inputs -->
             <div class="space-y-3 mb-4">
                 <div class="flex items-center justify-between bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5">
                     <span class="text-xs font-semibold text-slate-300">นัดที่ 1 (เหย้า)</span>
@@ -307,7 +305,6 @@
                 </div>
             </div>
 
-            <!-- Golden Goal Match 3 Selector -->
             <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 mb-5">
                 <div class="text-xs font-bold text-amber-400 mb-2 flex items-center gap-1.5">
                     <i class="fa-solid fa-futbol"></i> นัดที่ 3 โกลเด้นโกล (เมื่อเสมอกัน):
@@ -330,7 +327,7 @@
         </div>
     </div>
 
-    <!-- Custom Confirmation Modal -->
+    <!-- CONFIRM MODAL -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-[#0C1229] border border-purple-500/50 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center gap-3 text-amber-400 mb-3">
@@ -345,13 +342,10 @@
         </div>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- TOP ESPORTS TOURNAMENT HEADER                             -->
-    <!-- ========================================================== -->
+    <!-- TOP HEADER -->
     <header class="relative z-20 pt-4 pb-3 px-3 sm:px-6 border-b border-indigo-500/20 bg-[#070B19]/85 backdrop-blur-md">
         <div class="max-w-[1440px] mx-auto">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
-                <!-- Left League Emblem -->
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-600 to-purple-700 p-[2px] shadow-[0_0_15px_rgba(0,168,255,0.5)]">
                         <div class="w-full h-full bg-[#070B19] rounded-[10px] flex items-center justify-center">
@@ -367,7 +361,6 @@
                     </div>
                 </div>
 
-                <!-- Center Hero Display Title -->
                 <div class="order-3 lg:order-2 w-full lg:w-auto text-center my-1 lg:my-0 relative select-none">
                     <div class="inline-block relative">
                         <h1 id="main-banner-title" class="hero-esports-title text-4xl sm:text-6xl font-bold uppercase tracking-wider text-white leading-none">
@@ -379,28 +372,26 @@
                     </div>
                 </div>
 
-                <!-- Right Utility Controls (Share Link, Sound FX, Hide Controls, Reset) -->
                 <div class="order-2 lg:order-3 flex flex-wrap items-center gap-2 hide-in-poster">
-                    <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white border border-cyan-300/40 text-xs font-bold shadow-lg shadow-cyan-500/25 transition flex items-center gap-1.5 cursor-pointer" title="คัดลอกลิงก์ที่แนบสกอร์และสายการแข่งขันล่าสุดส่งให้เพื่อน">
+                    <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white border border-cyan-300/40 text-xs font-bold shadow-lg shadow-cyan-500/25 transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-share-nodes"></i>
                         <span>คัดลอกลิงก์แชร์ผลล่าสุด</span>
                     </button>
-                    <button id="sound-toggle-btn" type="button" onclick="toggleSoundFX()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-cyan-950/70 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="เปิด/ปิดเอฟเฟคเสียง">
+                    <button id="sound-toggle-btn" type="button" onclick="toggleSoundFX()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-cyan-950/70 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                         <i id="sound-toggle-icon" class="fa-solid fa-volume-high"></i>
                         <span id="sound-toggle-label">เสียง FX: เปิด</span>
                     </button>
-                    <button onclick="togglePosterMode()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white border border-purple-400/40 text-xs font-bold shadow-lg shadow-purple-600/25 transition flex items-center gap-1.5 cursor-pointer" title="ซ่อนปุ่มควบคุมเพื่อแคปภาพโปสเตอร์">
+                    <button onclick="togglePosterMode()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white border border-purple-400/40 text-xs font-bold shadow-lg shadow-purple-600/25 transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-camera"></i>
                         <span class="hidden sm:inline">ซ่อนปุ่มควบคุม</span>
                     </button>
-                    <button onclick="confirmResetAll()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/80 text-rose-400 border border-rose-500/30 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer" title="รีเซ็ตข้อมูลทั้งหมด">
+                    <button onclick="confirmResetAll()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/80 text-rose-400 border border-rose-500/30 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-rotate-left"></i>
                         <span class="hidden md:inline">รีเซ็ต</span>
                     </button>
                 </div>
             </div>
 
-            <!-- 5 Navigation Tabs -->
             <nav class="flex overflow-x-auto gap-2 pt-2 pb-1 no-scrollbar hide-in-poster justify-start lg:justify-center" id="nav-tabs">
                 <button onclick="switchTab('overview')" data-tab="overview" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-book-open"></i> ภาพรวม & กติกา
@@ -419,7 +410,7 @@
                 </button>
             </nav>
 
-            <!-- MATCHUP DRAW / RANDOMIZER BAR -->
+            <!-- MATCHUP DRAW BAR -->
             <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#0B1126]/95 border border-cyan-500/35 hide-in-poster">
                 <div id="draw-banner-info" class="text-xs text-slate-200 flex items-center gap-2">
                     <i class="fa-solid fa-dice text-amber-400"></i>
@@ -437,14 +428,9 @@
         </div>
     </header>
 
-    <!-- ========================================================== -->
-    <!-- MAIN CONTENT CONTAINER                                     -->
-    <!-- ========================================================== -->
     <main class="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-6">
 
-        <!-- ====================================================== -->
-        <!-- TAB 0: OVERVIEW & RULES (ภาพรวม & กติกา)               -->
-        <!-- ====================================================== -->
+        <!-- TAB 0: OVERVIEW -->
         <section id="tab-overview" class="tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-8 apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
@@ -544,9 +530,7 @@
             </div>
         </section>
 
-        <!-- ====================================================== -->
-        <!-- TAB 1: LEAGUE STAGE (10 TEAMS • 9 WEEKS • 45 SERIES)   -->
-        <!-- ====================================================== -->
+        <!-- TAB 1: LEAGUE STAGE -->
         <section id="tab-league" class="tab-panel hidden space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0B1026]/90 border border-indigo-500/30 rounded-2xl px-4 py-3 hide-in-poster">
                 <div class="text-xs sm:text-sm text-slate-300">
@@ -558,7 +542,6 @@
             </div>
 
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-                <!-- Standings HUD (5 cols) -->
                 <div class="xl:col-span-5 apl-bracket-box border-2 border-[#00A8FF]/70 rounded-xl overflow-hidden xl:sticky xl:top-24">
                     <div class="apl-header-blue px-4 py-3 flex items-center justify-between">
                         <div class="flex items-center gap-2">
@@ -600,7 +583,6 @@
                     </div>
                 </div>
 
-                <!-- Weekly Series Matches (7 cols) -->
                 <div class="xl:col-span-7 space-y-4">
                     <div class="apl-bracket-box border border-indigo-500/30 rounded-xl p-3 hide-in-poster">
                         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="week-selector-bar"></div>
@@ -617,9 +599,7 @@
             </div>
         </section>
 
-        <!-- ====================================================== -->
-        <!-- TAB 2: PLAY-IN STAGE (คัด 10 เหลือ 8)                    -->
-        <!-- ====================================================== -->
+        <!-- TAB 2: PLAY-IN STAGE -->
         <section id="tab-playin" class="tab-panel hidden space-y-6">
             <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
                 <div class="apl-header-blue px-5 py-3 flex flex-wrap items-center justify-between gap-2">
@@ -634,25 +614,149 @@
             </div>
         </section>
 
-        <!-- ====================================================== -->
-        <!-- TAB 3: SWISS STAGE (ผังสาย 8 ทีม)                       -->
-        <!-- ====================================================== -->
-        <section id="tab-swiss" class="tab-panel hidden space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0B1026]/90 border border-indigo-500/30 rounded-2xl px-4 py-3 hide-in-poster">
-                <div class="text-xs sm:text-sm text-slate-300">
-                    <span class="text-cyan-400 font-bold">Swiss Stage (8 ทีม):</span> ชนะครบ 2 Series เข้ารอบ 4 ทีมสุดท้าย • แพ้ครบ 2 Series ตกรอบ • คลิกที่การ์ดคู่แข่งเพื่อกรอกสกอร์เหย้า-เยือน + GG
+        <!-- TAB 3: SWISS STAGE (MATCHING ORIGINAL BRACKET FLOW) -->
+        <section id="tab-swiss" class="tab-panel hidden space-y-5">
+            <!-- Top Helper Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0B1026]/95 border border-cyan-500/35 rounded-xl px-4 py-2.5 hide-in-poster">
+                <div class="text-xs sm:text-sm text-slate-200">
+                    คลิกที่ <strong class="text-cyan-300">คู่แข่งขันในผัง</strong> เพื่อกรอกสกอร์ 2 นัด + โกลเด้นโกล ระบบจะส่งผู้ชนะ/ผู้แพ้ไหลตามเส้นเชื่อมอัตโนมัติ
                 </div>
-                <button onclick="syncSwissFromStages()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold shadow-lg transition flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-arrows-rotate"></i> ดึง 6 ทีมท็อปลีก + 2 ทีมเพลย์อิน
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="simulateSwissStage()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> สุ่มจำลองผล Swiss Stage
+                    </button>
+                    <button type="button" onclick="clearSwissResultsOnly()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/70 text-rose-300 border border-rose-500/30 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-eraser"></i> ล้างผลเฉพาะ Swiss
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="swiss-pools-grid"></div>
+            <!-- 4-Column Swiss Bracket Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <!-- Col 1: ROUND 1 (0 - 0) -->
+                <div class="lg:col-span-3 swiss-conn-right">
+                    <div class="apl-bracket-box border-2 border-[#00A8FF]/75 rounded-xl overflow-hidden flex">
+                        <div class="vertical-tag-blue px-1.5 py-3 text-[10px] font-extrabold tracking-widest text-white uppercase flex items-center justify-center shrink-0">
+                            ROUND 1
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="apl-header-blue px-3.5 py-2.5 text-center">
+                                <div class="font-esports text-2xl font-bold tracking-wider text-white leading-none">0 - 0 <span class="text-xs font-sans font-semibold">(2 นัด + GG)</span></div>
+                            </div>
+                            <div id="swiss-r1-list" class="p-2.5 space-y-2"></div>
+                            <div class="px-3 py-2 bg-[#050A1F]/90 border-t border-cyan-500/25 text-center text-[10px] font-bold tracking-wider text-cyan-300 uppercase">
+                                OPENING MATCHES • 8 TEAMS
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 2: ROUND 2 (1 - 0 HIGH & 0 - 1 LOW) -->
+                <div class="lg:col-span-3 swiss-conn-right swiss-conn-left space-y-6">
+                    <!-- 1 - 0 HIGH -->
+                    <div class="apl-bracket-box border-2 border-[#9D00FF]/75 rounded-xl overflow-hidden flex">
+                        <div class="vertical-tag-purple px-1.5 py-3 text-[10px] font-extrabold tracking-widest text-white uppercase flex items-center justify-center shrink-0">
+                            HIGH
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="apl-header-purple px-3.5 py-2 text-center">
+                                <div class="font-esports text-2xl font-bold tracking-wider text-white leading-none">1 - 0 <span class="text-xs font-sans font-semibold">(2 นัด + GG)</span></div>
+                            </div>
+                            <div id="swiss-high-list" class="p-2.5 space-y-2"></div>
+                            <div class="px-3 py-1.5 bg-[#050A1F]/90 border-t border-purple-500/25 text-center text-[10px] font-bold tracking-wider text-purple-300 uppercase">
+                                ROUND 2 • WINNERS BRACKET
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 0 - 1 LOW -->
+                    <div class="apl-bracket-box border-2 border-[#00A8FF]/65 rounded-xl overflow-hidden flex">
+                        <div class="vertical-tag-blue px-1.5 py-3 text-[10px] font-extrabold tracking-widest text-white uppercase flex items-center justify-center shrink-0">
+                            LOW
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="apl-header-blue px-3.5 py-2 text-center">
+                                <div class="font-esports text-2xl font-bold tracking-wider text-white leading-none">0 - 1 <span class="text-xs font-sans font-semibold">(2 นัด + GG)</span></div>
+                            </div>
+                            <div id="swiss-low-list" class="p-2.5 space-y-2"></div>
+                            <div class="px-3 py-1.5 bg-[#050A1F]/90 border-t border-cyan-500/25 text-center text-[10px] font-bold tracking-wider text-cyan-300 uppercase">
+                                ROUND 2 • ELIMINATION RISK
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 3: ROUND 3 (2-0 QUALIFIED, 1-1 DECIDER, 0-2 ELIMINATED) -->
+                <div class="lg:col-span-3 swiss-conn-right swiss-conn-left space-y-4">
+                    <!-- 2 - 0 QUALIFIED -->
+                    <div class="apl-bracket-box border-2 border-[#00A8FF]/75 rounded-xl overflow-hidden">
+                        <div class="apl-header-blue px-3.5 py-2 text-center">
+                            <div class="font-esports text-2xl font-bold tracking-wider text-white leading-none">2 - 0 • QUALIFIED</div>
+                            <div class="text-[10px] text-cyan-100">เข้ารอบ FINAL FOUR ทันที (2 ทีม)</div>
+                        </div>
+                        <div id="swiss-qual-20" class="p-2.5 space-y-2"></div>
+                    </div>
+
+                    <!-- 1 - 1 DECIDER -->
+                    <div class="apl-bracket-box border-2 border-[#9D00FF]/75 rounded-xl overflow-hidden flex">
+                        <div class="vertical-tag-purple px-1 py-2 text-[10px] font-extrabold tracking-widest text-white uppercase flex items-center justify-center shrink-0">
+                            ROUND 3
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="apl-header-purple px-3.5 py-2 text-center">
+                                <div class="font-esports text-2xl font-bold tracking-wider text-white leading-none">1 - 1 <span class="text-xs font-sans font-semibold">(รอบตัดสิน)</span></div>
+                            </div>
+                            <div id="swiss-decider-11" class="p-2.5 space-y-2"></div>
+                            <div class="px-3 py-1.5 bg-[#050A1F]/90 border-t border-purple-500/25 text-center text-[10px] font-bold tracking-wider text-purple-300 uppercase">
+                                DECIDER SERIES • WIN OR GO HOME
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 0 - 2 ELIMINATED -->
+                    <div class="apl-bracket-box border-2 border-[#FF0055]/75 rounded-xl overflow-hidden">
+                        <div class="apl-header-red px-3.5 py-2 text-center">
+                            <div class="font-esports text-2xl font-bold tracking-wider text-white leading-none">0 - 2</div>
+                            <div class="text-[10px] text-rose-100">2 TEAMS ELIMINATED (ตกรอบ)</div>
+                        </div>
+                        <div id="swiss-elim-02" class="p-2.5 space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Col 4: 2-1 QUALIFIED & 1-2 ELIMINATED -->
+                <div class="lg:col-span-3 swiss-conn-left space-y-6">
+                    <!-- 2 - 1 QUALIFIED -->
+                    <div class="apl-bracket-box border-2 border-[#00A8FF]/75 rounded-xl overflow-hidden">
+                        <div class="apl-header-blue px-3.5 py-2.5 text-center">
+                            <div class="font-esports text-2xl font-bold tracking-wider text-white leading-none">2 - 1 • QUALIFIED</div>
+                            <div class="text-[10px] text-cyan-100">ตามเข้ารอบ FINAL FOUR (2 ทีม)</div>
+                        </div>
+                        <div id="swiss-qual-21" class="p-2.5 space-y-2"></div>
+                    </div>
+
+                    <!-- 1 - 2 ELIMINATED -->
+                    <div class="apl-bracket-box border-2 border-[#FF0055]/75 rounded-xl overflow-hidden">
+                        <div class="apl-header-red px-3.5 py-2.5 text-center">
+                            <div class="font-esports text-2xl font-bold tracking-wider text-white leading-none">1 - 2</div>
+                            <div class="text-[10px] text-rose-100">2 TEAMS ELIMINATED (ตกรอบ)</div>
+                        </div>
+                        <div id="swiss-elim-12" class="p-2.5 space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bracket Legend -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                <span>THAI SUPER LEAGUE • SWISS STAGE FORMAT</span>
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-400 inline-block"></span> QUALIFIED (2-0 / 2-1)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500 inline-block"></span> ACTIVE BRACKET</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> ELIMINATED (0-2 / 1-2)</span>
+                </div>
+            </div>
         </section>
 
-        <!-- ====================================================== -->
-        <!-- TAB 4: FINAL FOUR & GRAND FINAL                        -->
-        <!-- ====================================================== -->
+        <!-- TAB 4: FINAL FOUR -->
         <section id="tab-finalfour" class="tab-panel hidden space-y-6">
             <div class="apl-bracket-box border-2 border-[#FFD700]/70 rounded-2xl overflow-hidden">
                 <div class="apl-header-gold px-5 py-3 flex flex-wrap items-center justify-between gap-2">
@@ -683,8 +787,31 @@
             finalfour: 'FINAL FOUR'
         };
 
+        function createInitialSwissBracket() {
+            return {
+                r1: [
+                    { id: 'sw-r1-1', num: '1', label: 'SWISS R1 #1', t1: 'เนส', t2: 'แซม', m1: [null, null], m2: [null, null], gg: '', locked: false },
+                    { id: 'sw-r1-2', num: '2', label: 'SWISS R1 #2', t1: 'ฟลิม', t2: 'ท้อป', m1: [null, null], m2: [null, null], gg: '', locked: false },
+                    { id: 'sw-r1-3', num: '3', label: 'SWISS R1 #3', t1: 'กาน', t2: 'เต้ย', m1: [null, null], m2: [null, null], gg: '', locked: false },
+                    { id: 'sw-r1-4', num: '4', label: 'SWISS R1 #4', t1: 'ปอ', t2: 'ต่อ', m1: [null, null], m2: [null, null], gg: '', locked: false }
+                ],
+                high: [
+                    { id: 'sw-hi-1', num: '5', label: 'HIGH 1-0 #1', t1: 'ผู้ชนะคู่ 1', t2: 'ผู้ชนะคู่ 4', m1: [null, null], m2: [null, null], gg: '', locked: false },
+                    { id: 'sw-hi-2', num: '6', label: 'HIGH 1-0 #2', t1: 'ผู้ชนะคู่ 2', t2: 'ผู้ชนะคู่ 3', m1: [null, null], m2: [null, null], gg: '', locked: false }
+                ],
+                low: [
+                    { id: 'sw-lo-1', num: '7', label: 'LOW 0-1 #1', t1: 'ผู้แพ้คู่ 1', t2: 'ผู้แพ้คู่ 4', m1: [null, null], m2: [null, null], gg: '', locked: false },
+                    { id: 'sw-lo-2', num: '8', label: 'LOW 0-1 #2', t1: 'ผู้แพ้คู่ 2', t2: 'ผู้แพ้คู่ 3', m1: [null, null], m2: [null, null], gg: '', locked: false }
+                ],
+                decider11: [
+                    { id: 'sw-11-1', num: '9', label: 'DECIDER 1-1 #1', t1: 'ทีม 1-1 (A)', t2: 'ทีม 1-1 (D)', m1: [null, null], m2: [null, null], gg: '', locked: false },
+                    { id: 'sw-11-2', num: '10', label: 'DECIDER 1-1 #2', t1: 'ทีม 1-1 (B)', t2: 'ทีม 1-1 (C)', m1: [null, null], m2: [null, null], gg: '', locked: false }
+                ]
+            };
+        }
+
         let appState = {
-            activeTab: 'overview',
+            activeTab: 'swiss',
             activeWeek: 1,
             teams: [...DEFAULT_TEAMS],
             leagueSeries: [],
@@ -692,37 +819,7 @@
                 { id: 'pi-1', label: 'PLAY-IN A (#7 vs #10)', t1: 'ท้อป', t2: 'เจมส์', m1: [null, null], m2: [null, null], gg: '', locked: false },
                 { id: 'pi-2', label: 'PLAY-IN B (#8 vs #9)', t1: 'ต่อ', t2: 'ปอ', m1: [null, null], m2: [null, null], gg: '', locked: false }
             ],
-            swissPools: [
-                {
-                    id: 'pool-0-0',
-                    record: '0-0 (เปิดหัว)',
-                    accent: 'blue',
-                    matches: [
-                        { id: 'sw-00-1', label: 'MATCH 1', t1: 'แซม', t2: 'เจมส์', m1: [null, null], m2: [null, null], gg: '', locked: false },
-                        { id: 'sw-00-2', label: 'MATCH 2', t1: 'ฟลิม', t2: 'นิว', m1: [null, null], m2: [null, null], gg: '', locked: false },
-                        { id: 'sw-00-3', label: 'MATCH 3', t1: 'เนส', t2: 'เต้ย', m1: [null, null], m2: [null, null], gg: '', locked: false },
-                        { id: 'sw-00-4', label: 'MATCH 4', t1: 'กาน', t2: 'ปอ', m1: [null, null], m2: [null, null], gg: '', locked: false }
-                    ]
-                },
-                {
-                    id: 'pool-1-0',
-                    record: '1-0 (ชิงตั๋วเข้ารอบ 2-0)',
-                    accent: 'purple',
-                    matches: [
-                        { id: 'sw-10-1', label: 'HIGH MATCH 1', t1: 'ผู้ชนะ M1', t2: 'ผู้ชนะ M2', m1: [null, null], m2: [null, null], gg: '', locked: false },
-                        { id: 'sw-10-2', label: 'HIGH MATCH 2', t1: 'ผู้ชนะ M3', t2: 'ผู้ชนะ M4', m1: [null, null], m2: [null, null], gg: '', locked: false }
-                    ]
-                },
-                {
-                    id: 'pool-0-1',
-                    record: '0-1 (สายหนีตาย 0-2)',
-                    accent: 'red',
-                    matches: [
-                        { id: 'sw-01-1', label: 'LOW MATCH 1', t1: 'ผู้แพ้ M1', t2: 'ผู้แพ้ M2', m1: [null, null], m2: [null, null], gg: '', locked: false },
-                        { id: 'sw-01-2', label: 'LOW MATCH 2', t1: 'ผู้แพ้ M3', t2: 'ผู้แพ้ M4', m1: [null, null], m2: [null, null], gg: '', locked: false }
-                    ]
-                }
-            ],
+            swiss: createInitialSwissBracket(),
             finalSeries: [
                 { id: 'sf-1', label: 'SEMIFINAL 1', t1: 'SEED 1', t2: 'SEED 4', m1: [null, null], m2: [null, null], gg: '', locked: false },
                 { id: 'sf-2', label: 'SEMIFINAL 2', t1: 'SEED 2', t2: 'SEED 3', m1: [null, null], m2: [null, null], gg: '', locked: false },
@@ -733,9 +830,7 @@
         let modalTarget = null;
         let modalGGValue = '';
 
-        // ==========================================================
-        // SOUND FX (WEB AUDIO API) & GRAPHIC FLASH HELPERS
-        // ==========================================================
+        // SOUND FX (WEB AUDIO API)
         let soundEnabled = true;
         let audioCtx = null;
 
@@ -744,47 +839,32 @@
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (!Ctx) return null;
             if (!audioCtx) audioCtx = new Ctx();
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
-            }
+            if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
             return audioCtx;
         }
 
         function playTone(freq, duration = 0.12, type = 'triangle', gainPeak = 0.08, delay = 0, slideToFreq = null) {
             const ctx = getAudioContext();
             if (!ctx) return;
-
             const startAt = ctx.currentTime + delay;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-
             osc.type = type;
             osc.frequency.setValueAtTime(freq, startAt);
-            if (slideToFreq) {
-                osc.frequency.exponentialRampToValueAtTime(slideToFreq, startAt + duration);
-            }
-
+            if (slideToFreq) osc.frequency.exponentialRampToValueAtTime(slideToFreq, startAt + duration);
             gain.gain.setValueAtTime(0.0001, startAt);
             gain.gain.linearRampToValueAtTime(gainPeak, startAt + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
-
             osc.connect(gain);
             gain.connect(ctx.destination);
-
             osc.start(startAt);
             osc.stop(startAt + duration + 0.02);
         }
 
         const SoundFX = {
-            click() {
-                playTone(680, 0.06, 'sine', 0.06, 0, 880);
-            },
-            tab() {
-                playTone(520, 0.08, 'triangle', 0.07, 0, 760);
-            },
-            tick() {
-                playTone(360 + Math.random() * 180, 0.045, 'square', 0.035, 0);
-            },
+            click() { playTone(680, 0.06, 'sine', 0.06, 0, 880); },
+            tab() { playTone(520, 0.08, 'triangle', 0.07, 0, 760); },
+            tick() { playTone(360 + Math.random() * 180, 0.045, 'square', 0.035, 0); },
             drawDone() {
                 playTone(523.25, 0.11, 'triangle', 0.08, 0);
                 playTone(659.25, 0.11, 'triangle', 0.08, 0.08);
@@ -794,9 +874,7 @@
                 playTone(587.33, 0.09, 'sine', 0.08, 0);
                 playTone(880, 0.16, 'sine', 0.08, 0.07);
             },
-            reset() {
-                playTone(320, 0.14, 'sawtooth', 0.06, 0, 170);
-            }
+            reset() { playTone(320, 0.14, 'sawtooth', 0.06, 0, 170); }
         };
 
         function toggleSoundFX() {
@@ -804,9 +882,7 @@
             const label = document.getElementById('sound-toggle-label');
             const icon = document.getElementById('sound-toggle-icon');
             if (label) label.textContent = soundEnabled ? 'เสียง FX: เปิด' : 'เสียง FX: ปิด';
-            if (icon) {
-                icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
-            }
+            if (icon) icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
             if (soundEnabled) SoundFX.save();
             showToast(soundEnabled ? 'เปิดเอฟเฟคเสียงแล้ว' : 'ปิดเอฟเฟคเสียงแล้ว');
         }
@@ -847,7 +923,12 @@
             if (!h.startsWith('#state=')) return;
             try {
                 const decoded = decodeURIComponent(escape(atob(h.slice(7))));
-                appState = { ...appState, ...JSON.parse(decoded) };
+                const parsed = JSON.parse(decoded);
+                appState = {
+                    ...appState,
+                    ...parsed,
+                    swiss: parsed.swiss && parsed.swiss.r1 ? parsed.swiss : createInitialSwissBracket()
+                };
             } catch (e) {}
         }
 
@@ -891,7 +972,7 @@
         function getSeriesOutcome(s) {
             const hasM1 = s.m1[0] !== null && s.m1[0] !== '' && s.m1[1] !== null && s.m1[1] !== '';
             const hasM2 = s.m2[0] !== null && s.m2[0] !== '' && s.m2[1] !== null && s.m2[1] !== '';
-            if (!hasM1 && !hasM2 && !s.gg) return { played: false, winner: null, pts1: 0, pts2: 0, gf1: 0, ga1: 0, gf2: 0, ga2: 0, legs1: 0, legs2: 0 };
+            if (!hasM1 && !hasM2 && !s.gg) return { played: false, winner: null, loser: null, winnerName: null, loserName: null, pts1: 0, pts2: 0, gf1: 0, ga1: 0, gf2: 0, ga2: 0, legs1: 0, legs2: 0 };
 
             const a1 = hasM1 ? Number(s.m1[0]) : 0;
             const b1 = hasM1 ? Number(s.m1[1]) : 0;
@@ -914,6 +995,10 @@
             else if (legs1 > legs2) winner = 't1';
             else if (legs2 > legs1) winner = 't2';
 
+            const loser = winner === 't1' ? 't2' : (winner === 't2' ? 't1' : null);
+            const winnerName = winner === 't1' ? s.t1 : (winner === 't2' ? s.t2 : null);
+            const loserName = loser === 't1' ? s.t1 : (loser === 't2' ? s.t2 : null);
+
             let pts1 = 0, pts2 = 0;
             if (legs1 === 2 && legs2 === 0) { pts1 = 3; pts2 = 0; }
             else if (legs2 === 2 && legs1 === 0) { pts1 = 0; pts2 = 3; }
@@ -926,6 +1011,9 @@
             return {
                 played: true,
                 winner,
+                loser,
+                winnerName,
+                loserName,
                 pts1,
                 pts2,
                 gf1: a1 + a2,
@@ -971,11 +1059,13 @@
         function getPlayedPairsSet() {
             const set = new Set();
             const add = (a, b) => {
-                if (a && b) set.add([a, b].sort().join('__'));
+                if (a && b && !a.startsWith('ผู้ชนะ') && !a.startsWith('ผู้แพ้') && !a.startsWith('ทีม 1-1')) {
+                    set.add([a, b].sort().join('__'));
+                }
             };
             appState.leagueSeries.forEach(s => add(s.t1, s.t2));
             appState.playinSeries.forEach(s => add(s.t1, s.t2));
-            appState.swissPools.forEach(p => p.matches.forEach(s => add(s.t1, s.t2)));
+            Object.values(appState.swiss).flat().forEach(s => add(s.t1, s.t2));
             return set;
         }
 
@@ -1002,6 +1092,46 @@
                 if (dup === 0) break;
             }
             return { pairs: bestPairs, dup: bestDup };
+        }
+
+        function propagateSwissBracket() {
+            const sw = appState.swiss;
+            const r1Out = sw.r1.map(getSeriesOutcome);
+            const w1 = r1Out[0].winnerName || 'ผู้ชนะคู่ 1';
+            const l1 = r1Out[0].loserName || 'ผู้แพ้คู่ 1';
+            const w2 = r1Out[1].winnerName || 'ผู้ชนะคู่ 2';
+            const l2 = r1Out[1].loserName || 'ผู้แพ้คู่ 2';
+            const w3 = r1Out[2].winnerName || 'ผู้ชนะคู่ 3';
+            const l3 = r1Out[2].loserName || 'ผู้แพ้คู่ 3';
+            const w4 = r1Out[3].winnerName || 'ผู้ชนะคู่ 4';
+            const l4 = r1Out[3].loserName || 'ผู้แพ้คู่ 4';
+
+            if (!sw.high[0].locked) { sw.high[0].t1 = w1; sw.high[0].t2 = w4; }
+            if (!sw.high[1].locked) { sw.high[1].t1 = w2; sw.high[1].t2 = w3; }
+
+            if (!sw.low[0].locked) { sw.low[0].t1 = l1; sw.low[0].t2 = l4; }
+            if (!sw.low[1].locked) { sw.low[1].t1 = l2; sw.low[1].t2 = l3; }
+
+            const hiOut = sw.high.map(getSeriesOutcome);
+            const loOut = sw.low.map(getSeriesOutcome);
+
+            const qual20 = [hiOut[0].winnerName, hiOut[1].winnerName].filter(Boolean);
+            const elim02 = [loOut[0].loserName, loOut[1].loserName].filter(Boolean);
+
+            const pool11 = [
+                hiOut[0].loserName || 'ทีม 1-1 (A)',
+                hiOut[1].loserName || 'ทีม 1-1 (B)',
+                loOut[1].winnerName || 'ทีม 1-1 (C)',
+                loOut[0].winnerName || 'ทีม 1-1 (D)'
+            ];
+            if (!sw.decider11[0].locked) { sw.decider11[0].t1 = pool11[0]; sw.decider11[0].t2 = pool11[3]; }
+            if (!sw.decider11[1].locked) { sw.decider11[1].t1 = pool11[1]; sw.decider11[1].t2 = pool11[2]; }
+
+            const d11Out = sw.decider11.map(getSeriesOutcome);
+            const qual21 = [d11Out[0].winnerName, d11Out[1].winnerName].filter(Boolean);
+            const elim12 = [d11Out[0].loserName, d11Out[1].loserName].filter(Boolean);
+
+            return { qual20, elim02, qual21, elim12 };
         }
 
         function animateSeriesShuffle(seriesList, assignFn, bannerPrefix) {
@@ -1057,19 +1187,14 @@
                     return `สุ่มรอบเพลย์อินแล้ว (คู่ซ้ำ: ${dup})`;
                 }, 'PLAY-IN DRAW');
             } else if (appState.activeTab === 'swiss') {
-                const all = appState.swissPools.flatMap(p => p.matches);
-                animateSeriesShuffle(all, () => {
-                    let totalDup = 0;
-                    appState.swissPools.forEach(pool => {
-                        const free = pool.matches.filter(s => !s.locked);
-                        const names = free.flatMap(s => [s.t1, s.t2]);
-                        const { pairs, dup } = pairWithoutRematch(names, played);
-                        totalDup += dup;
-                        free.forEach((s, i) => {
-                            if (pairs[i]) { s.t1 = pairs[i][0]; s.t2 = pairs[i][1]; }
-                        });
+                const r1Free = appState.swiss.r1.filter(s => !s.locked);
+                animateSeriesShuffle(r1Free, () => {
+                    const pool8 = shuffleArray(appState.teams).slice(0, 8);
+                    const { pairs, dup } = pairWithoutRematch(pool8, played);
+                    r1Free.forEach((s, i) => {
+                        if (pairs[i]) { s.t1 = pairs[i][0]; s.t2 = pairs[i][1]; }
                     });
-                    return `สุ่ม Swiss Stage ครบทุกกลุ่มแล้ว (คู่ซ้ำ: ${totalDup})`;
+                    return `สุ่มสายเปิดหัว 0-0 (8 ทีม) แล้ว (คู่ซ้ำ: ${dup})`;
                 }, 'SWISS DRAW');
             } else if (appState.activeTab === 'finalfour') {
                 animateSeriesShuffle(appState.finalSeries, () => {
@@ -1089,6 +1214,38 @@
             }
         }
 
+        function simulateSwissStage() {
+            SoundFX.drawDone();
+            const pickWinner = (s) => {
+                if (s.locked) return;
+                const w = Math.random() < 0.5 ? 't1' : 't2';
+                s.m1 = w === 't1' ? [2, 1] : [1, 2];
+                s.m2 = w === 't1' ? [2, 0] : [0, 2];
+                s.gg = '';
+            };
+            appState.swiss.r1.forEach(pickWinner);
+            propagateSwissBracket();
+            appState.swiss.high.forEach(pickWinner);
+            appState.swiss.low.forEach(pickWinner);
+            propagateSwissBracket();
+            appState.swiss.decider11.forEach(pickWinner);
+            saveStateToHash();
+            renderAllViews();
+            showToast('สุ่มจำลองผล Swiss Stage ครบทุกสายแล้ว');
+        }
+
+        function clearSwissResultsOnly() {
+            SoundFX.reset();
+            Object.values(appState.swiss).flat().forEach(s => {
+                s.m1 = [null, null];
+                s.m2 = [null, null];
+                s.gg = '';
+            });
+            saveStateToHash();
+            renderAllViews();
+            showToast('ล้างผลเฉพาะ Swiss Stage เรียบร้อย');
+        }
+
         function unlockAllCurrentTab() {
             SoundFX.click();
             if (appState.activeTab === 'league') {
@@ -1096,7 +1253,7 @@
             } else if (appState.activeTab === 'playin') {
                 appState.playinSeries.forEach(s => s.locked = false);
             } else if (appState.activeTab === 'swiss') {
-                appState.swissPools.forEach(p => p.matches.forEach(s => s.locked = false));
+                Object.values(appState.swiss).flat().forEach(s => s.locked = false);
             } else if (appState.activeTab === 'finalfour') {
                 appState.finalSeries.forEach(s => s.locked = false);
             }
@@ -1139,52 +1296,21 @@
             showToast('ซิงก์อันดับ #7–#10 เข้ารอบเพลย์อินแล้ว');
         }
 
-        function syncSwissFromStages() {
-            SoundFX.save();
-            const { rows } = computeStandings();
-            const top6 = rows.slice(0, 6).map(r => r.team);
-            const pi0 = getSeriesOutcome(appState.playinSeries[0]);
-            const pi1 = getSeriesOutcome(appState.playinSeries[1]);
-            const w1 = pi0.winner === 't1' ? appState.playinSeries[0].t1 : (pi0.winner === 't2' ? appState.playinSeries[0].t2 : 'ผู้ชนะ Play-In A');
-            const w2 = pi1.winner === 't1' ? appState.playinSeries[1].t1 : (pi1.winner === 't2' ? appState.playinSeries[1].t2 : 'ผู้ชนะ Play-In B');
-            const eight = [...top6, w1, w2];
-
-            const pool0 = appState.swissPools[0];
-            if (pool0) {
-                pool0.matches.forEach((m, idx) => {
-                    if (!m.locked) {
-                        m.t1 = eight[idx * 2] || `ทีม ${idx * 2 + 1}`;
-                        m.t2 = eight[idx * 2 + 1] || `ทีม ${idx * 2 + 2}`;
-                    }
-                });
-            }
-            saveStateToHash();
-            renderAllViews();
-            showToast('ดึง 8 ทีมเข้าสู่ Swiss Stage เรียบร้อย');
-        }
-
         function syncFinalFourFromSwiss() {
             SoundFX.save();
-            const pool0 = appState.swissPools[0];
-            const winners = (pool0?.matches || []).map(m => {
-                const o = getSeriesOutcome(m);
-                if (o.winner === 't1') return m.t1;
-                if (o.winner === 't2') return m.t2;
-                return null;
-            }).filter(Boolean);
-
-            const four = winners.length >= 4 ? winners.slice(0, 4) : appState.teams.slice(0, 4);
-            if (!appState.finalSeries[0].locked) {
+            const { qual20, qual21 } = propagateSwissBracket();
+            const four = [...qual20, ...qual21];
+            if (four.length >= 2 && !appState.finalSeries[0].locked) {
                 appState.finalSeries[0].t1 = four[0] || 'SEED 1';
                 appState.finalSeries[0].t2 = four[3] || 'SEED 4';
             }
-            if (!appState.finalSeries[1].locked) {
+            if (four.length >= 3 && !appState.finalSeries[1].locked) {
                 appState.finalSeries[1].t1 = four[1] || 'SEED 2';
                 appState.finalSeries[1].t2 = four[2] || 'SEED 3';
             }
             saveStateToHash();
             renderAllViews();
-            showToast('ดึง 4 ทีมเข้าสู่รอบรองชนะเลิศแล้ว');
+            showToast('ดึง 4 ทีมเข้ารอบจาก Swiss Stage แล้ว');
         }
 
         function findSeriesById(id) {
@@ -1192,8 +1318,8 @@
                 || appState.playinSeries.find(s => s.id === id)
                 || appState.finalSeries.find(s => s.id === id);
             if (found) return found;
-            for (const p of appState.swissPools) {
-                found = p.matches.find(s => s.id === id);
+            for (const list of Object.values(appState.swiss)) {
+                found = list.find(s => s.id === id);
                 if (found) return found;
             }
             return null;
@@ -1294,6 +1420,46 @@
             renderAllViews();
         }
 
+        function renderCompactBracketCard(s) {
+            const out = getSeriesOutcome(s);
+            const scoreBadge = out.played
+                ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">${out.legs1}-${out.legs2}</span>`
+                : `<span class="text-[10px] font-bold text-slate-400">VS</span>`;
+
+            return `
+                <div data-series-card onclick="openSeriesModal('${s.id}')" class="apl-match-row rounded-lg px-2.5 py-2 border ${s.locked ? 'border-amber-400/70' : 'border-indigo-500/25'} cursor-pointer">
+                    <div class="flex items-center justify-between gap-1.5 text-xs font-bold">
+                        <span class="truncate flex-1 ${out.winner === 't1' ? 'text-emerald-300' : 'text-white'}">${s.t1}</span>
+                        <span class="shrink-0">${scoreBadge}</span>
+                        <span class="truncate flex-1 text-right ${out.winner === 't2' ? 'text-emerald-300' : 'text-white'}">${s.t2}</span>
+                        <button type="button" onclick="toggleSeriesLock('${s.id}', event)" class="hide-in-poster ml-1 text-[10px] px-1.5 py-0.5 rounded cursor-pointer ${s.locked ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-white'}" title="ล็อกคู่">
+                            <i class="fa-solid ${s.locked ? 'fa-lock' : 'fa-lock-open'}"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOutcomeSlotCard(seedLabel, teamName, mode) {
+            const hasTeam = Boolean(teamName);
+            const badgeCls = mode === 'qual'
+                ? 'bg-cyan-500/25 text-cyan-300 border-cyan-500/40'
+                : 'bg-rose-500/25 text-rose-300 border-rose-500/40';
+            const tagText = mode === 'qual' ? seedLabel : 'OUT';
+
+            return `
+                <div class="rounded-lg px-3 py-2 bg-[#070B19]/95 border border-indigo-500/25 flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-1.5 py-0.5 rounded border text-[10px] font-extrabold shrink-0 ${badgeCls}">${tagText}</span>
+                        <span class="font-bold truncate ${hasTeam ? 'text-white' : 'text-slate-400 italic'}">
+                            ${hasTeam ? teamName : (mode === 'qual' ? 'รอกันเข้ารอบ...' : 'รอกันตกรอบ...')}
+                        </span>
+                    </div>
+                    <i class="fa-solid ${mode === 'qual' ? 'fa-trophy text-amber-400' : 'fa-skull text-rose-400/80'} text-[11px] shrink-0"></i>
+                </div>
+            `;
+        }
+
         function renderSeriesRowCard(s, playedSet) {
             const out = getSeriesOutcome(s);
             const rematch = isRematchPair(s.t1, s.t2, playedSet);
@@ -1335,6 +1501,7 @@
 
         function renderAllViews() {
             const played = getPlayedPairsSet();
+            const { qual20, elim02, qual21, elim12 } = propagateSwissBracket();
 
             document.getElementById('overview-teams-grid').innerHTML = appState.teams.map((t, i) => `
                 <div class="px-3.5 py-2.5 rounded-xl bg-[#070B19] border border-indigo-500/30 flex items-center justify-between">
@@ -1381,22 +1548,29 @@
             document.getElementById('playin-matches-grid').innerHTML =
                 appState.playinSeries.map(s => renderSeriesRowCard(s, played)).join('');
 
-            document.getElementById('swiss-pools-grid').innerHTML = appState.swissPools.map(pool => {
-                const hdrCls = pool.accent === 'purple' ? 'apl-header-purple' : (pool.accent === 'red' ? 'apl-header-red' : 'apl-header-blue');
-                const brdCls = pool.accent === 'purple' ? 'border-[#9D00FF]/70' : (pool.accent === 'red' ? 'border-[#FF0055]/70' : 'border-[#00A8FF]/70');
-                return `
-                    <div class="apl-bracket-box border-2 ${brdCls} rounded-2xl overflow-hidden">
-                        <div class="${hdrCls} px-4 py-3 flex items-center justify-between">
-                            <span class="font-esports text-2xl font-bold tracking-wider text-white uppercase">${pool.record}</span>
-                            <span class="text-xs font-bold bg-black/35 px-2 py-0.5 rounded text-white">${pool.matches.length} SERIES</span>
-                        </div>
-                        <div class="p-3.5 space-y-3">
-                            ${pool.matches.map(m => renderSeriesRowCard(m, played)).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            // Swiss Bracket Columns
+            document.getElementById('swiss-r1-list').innerHTML = appState.swiss.r1.map(renderCompactBracketCard).join('');
+            document.getElementById('swiss-high-list').innerHTML = appState.swiss.high.map(renderCompactBracketCard).join('');
+            document.getElementById('swiss-low-list').innerHTML = appState.swiss.low.map(renderCompactBracketCard).join('');
+            document.getElementById('swiss-decider-11').innerHTML = appState.swiss.decider11.map(renderCompactBracketCard).join('');
 
+            document.getElementById('swiss-qual-20').innerHTML = [0, 1].map(i =>
+                renderOutcomeSlotCard(`SEED ${i + 1}`, qual20[i], 'qual')
+            ).join('');
+
+            document.getElementById('swiss-elim-02').innerHTML = [0, 1].map(i =>
+                renderOutcomeSlotCard('OUT', elim02[i], 'elim')
+            ).join('');
+
+            document.getElementById('swiss-qual-21').innerHTML = [0, 1].map(i =>
+                renderOutcomeSlotCard(`SEED ${i + 3}`, qual21[i], 'qual')
+            ).join('');
+
+            document.getElementById('swiss-elim-12').innerHTML = [0, 1].map(i =>
+                renderOutcomeSlotCard('OUT', elim12[i], 'elim')
+            ).join('');
+
+            // Final Four
             const sf1Out = getSeriesOutcome(appState.finalSeries[0]);
             const sf2Out = getSeriesOutcome(appState.finalSeries[1]);
             if (!appState.finalSeries[2].locked) {
@@ -1468,7 +1642,7 @@
         if (!appState.leagueSeries || appState.leagueSeries.length === 0) {
             buildLeagueSeries();
         }
-        switchTab(appState.activeTab || 'overview');
+        switchTab(appState.activeTab || 'swiss');
         renderAllViews();
     </script>
 </body>
