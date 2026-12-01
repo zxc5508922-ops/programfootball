@@ -128,6 +128,14 @@
             pointer-events: none;
         }
 
+        .flame-pedestal {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.24) 0%, transparent 60%),
+                radial-gradient(circle at 50% 100%, rgba(255, 69, 0, 0.22) 0%, transparent 65%),
+                linear-gradient(180deg, rgba(25, 19, 10, 0.95) 0%, rgba(12, 14, 32, 0.97) 100%);
+            box-shadow: 0 0 35px rgba(255, 200, 0, 0.22), inset 0 1px 0 rgba(255, 224, 102, 0.35);
+        }
+
         .apl-match-row {
             background: linear-gradient(90deg, rgba(20, 28, 58, 0.95) 0%, rgba(13, 18, 40, 0.95) 50%, rgba(20, 28, 58, 0.95) 100%);
             border-bottom: 1px solid rgba(56, 75, 130, 0.4);
@@ -210,6 +218,15 @@
             100% {
                 box-shadow: none;
             }
+        }
+
+        @keyframes flamePulse {
+            0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 10px rgba(255, 180, 0, 0.65)); }
+            50% { transform: scale(1.07) translateY(-2px); filter: drop-shadow(0 0 18px rgba(255, 90, 0, 0.9)); }
+        }
+
+        .flame-icon-anim {
+            animation: flamePulse 2.2s ease-in-out infinite;
         }
 
         .fx-flash-card {
@@ -400,10 +417,13 @@
                 <button type="button" onclick="switchTab('finalfour')" data-tab="finalfour" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-crown"></i> รอบ 4 ทีมสุดท้าย & ชิงแชมป์
                 </button>
+                <button type="button" onclick="switchTab('hallofflame')" data-tab="hallofflame" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-fire text-amber-400"></i> HALL OF FLAME
+                </button>
             </nav>
 
             <!-- MATCHUP DRAW BAR -->
-            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#0B1126]/95 border border-cyan-500/35 hide-in-poster">
+            <div id="matchup-draw-bar" class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#0B1126]/95 border border-cyan-500/35 hide-in-poster">
                 <div id="draw-banner-info" class="text-xs text-slate-200 flex items-center gap-2">
                     <i class="fa-solid fa-dice text-amber-400"></i>
                     <span><strong>ระบบสุ่มจับคู่:</strong> ห้ามเจอตัวเอง • ไม่ซ้ำหน้าในรอบเดียว • กันคู่ที่เคยเจอกันแล้วอัตโนมัติ</span>
@@ -756,6 +776,70 @@
             </div>
         </section>
 
+        <!-- TAB 5: HALL OF FLAME -->
+        <section id="tab-hallofflame" class="tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Current / Spotlight Champion Pedestal -->
+                <div class="lg:col-span-5 flame-pedestal border-2 border-[#FFD700]/80 rounded-2xl overflow-hidden">
+                    <div class="apl-header-gold px-5 py-3 flex items-center justify-between">
+                        <span class="font-esports text-2xl font-bold tracking-wider text-slate-950 uppercase">
+                            <i class="fa-solid fa-fire mr-1"></i> REIGNING FLAME • แชมป์ปัจจุบัน
+                        </span>
+                        <span class="text-xs font-extrabold bg-slate-950/85 text-amber-300 px-2.5 py-0.5 rounded">SEASON 2</span>
+                    </div>
+
+                    <div id="hall-spotlight-card" class="p-6 text-center space-y-4"></div>
+                </div>
+
+                <!-- Add / Record Hall of Flame Entry -->
+                <div class="lg:col-span-7 apl-bracket-box border-2 border-[#9D00FF]/70 rounded-2xl overflow-hidden hide-in-poster">
+                    <div class="apl-header-purple px-5 py-3 flex items-center justify-between">
+                        <span class="font-esports text-2xl font-bold tracking-wider text-white uppercase">
+                            <i class="fa-solid fa-award mr-1"></i> RECORD CHAMPION • บันทึกแชมป์เข้าหอเกียรติยศ
+                        </span>
+                        <button type="button" onclick="promoteCurrentGrandFinalWinner()" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition cursor-pointer">
+                            <i class="fa-solid fa-trophy"></i> ดึงแชมป์จาก Grand Final
+                        </button>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div>
+                            <label class="block text-xs font-bold text-cyan-300 mb-1">ฤดูกาล / รายการ</label>
+                            <input type="text" id="hof-season-input" value="Season 2" placeholder="เช่น Season 2 หรือ Cup พิเศษ" class="w-full px-3.5 py-2 rounded-xl bg-[#070B19] border border-indigo-500/40 text-white font-semibold focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-amber-300 mb-1">ทีมแชมป์ (CHAMPION)</label>
+                            <select id="hof-champ-select" class="w-full px-3.5 py-2 rounded-xl bg-[#070B19] border border-amber-400/50 text-white font-bold focus:outline-none focus:border-amber-300"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">รองแชมป์ (RUNNER-UP)</label>
+                            <select id="hof-runner-select" class="w-full px-3.5 py-2 rounded-xl bg-[#070B19] border border-indigo-500/40 text-white font-semibold focus:outline-none focus:border-cyan-400"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-purple-300 mb-1">คำจารึก / MVP / หมายเหตุ</label>
+                            <input type="text" id="hof-note-input" placeholder="เช่น ไร้พ่ายรอบน็อกเอาต์ • MVP กาน" class="w-full px-3.5 py-2 rounded-xl bg-[#070B19] border border-indigo-500/40 text-white focus:outline-none focus:border-purple-400">
+                        </div>
+                        <div class="sm:col-span-2 flex justify-end pt-1">
+                            <button type="button" onclick="addHallOfFlameEntry()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-extrabold shadow-lg transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-fire-flame-curved"></i> บันทึกลง HALL OF FLAME
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hall of Flame Wall of Champions -->
+            <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
+                <div class="apl-header-blue px-5 py-3 flex items-center justify-between">
+                    <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                        <i class="fa-solid fa-medal mr-1"></i> WALL OF CHAMPIONS • ทำเนียบแชมป์ทั้งหมด
+                    </span>
+                    <span id="hof-count-badge" class="text-xs font-bold bg-black/35 px-2.5 py-1 rounded text-cyan-100">0 TITLES</span>
+                </div>
+                <div id="hall-entries-grid" class="p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
     </main>
 
     <script>
@@ -769,7 +853,8 @@
             league: 'LEAGUE STAGE',
             playin: 'PLAY-IN STAGE',
             swiss: 'SWISS STAGE',
-            finalfour: 'FINAL FOUR'
+            finalfour: 'FINAL FOUR',
+            hallofflame: 'HALL OF FLAME'
         };
 
         function createDefaultPlayIn() {
@@ -813,6 +898,15 @@
                 { id: 'sf-1', label: 'SEMIFINAL 1', t1: 'SEED 1', t2: 'SEED 4', m1: [null, null], m2: [null, null], gg: '', locked: false },
                 { id: 'sf-2', label: 'SEMIFINAL 2', t1: 'SEED 2', t2: 'SEED 3', m1: [null, null], m2: [null, null], gg: '', locked: false },
                 { id: 'gf-1', label: 'GRAND FINAL', t1: 'WINNER SF1', t2: 'WINNER SF2', m1: [null, null], m2: [null, null], gg: '', locked: false }
+            ],
+            hallOfFlame: [
+                {
+                    id: 'hof-s1',
+                    season: 'Season 1',
+                    champion: 'เนส',
+                    runnerUp: 'ฟลิม',
+                    note: 'แชมป์เปิดตำนาน Thai Super League'
+                }
             ]
         };
 
@@ -924,7 +1018,8 @@
                     swiss: parsed.swiss && Array.isArray(parsed.swiss.r1) ? parsed.swiss : createInitialSwissBracket(),
                     finalSeries: Array.isArray(parsed.finalSeries) && parsed.finalSeries.length === 3
                         ? parsed.finalSeries
-                        : appState.finalSeries
+                        : appState.finalSeries,
+                    hallOfFlame: Array.isArray(parsed.hallOfFlame) ? parsed.hallOfFlame : appState.hallOfFlame
                 };
             } catch (e) {
                 history.replaceState(null, '', location.pathname);
@@ -1117,7 +1212,6 @@
             return [a.trim(), b.trim()].sort().join('__');
         }
 
-        // League stage checks only other league weeks; other stages check all matches
         function getPlayedPairsSet(excludeSeriesIds = [], leagueOnlyWeek = null) {
             const excluded = new Set(excludeSeriesIds);
             const set = new Set();
@@ -1458,6 +1552,148 @@
             showToast('ดึง 4 ทีมเข้ารอบจาก Swiss Stage แล้ว');
         }
 
+        function promoteCurrentGrandFinalWinner() {
+            const gf = appState.finalSeries[2];
+            const out = getSeriesOutcome(gf);
+            if (!out.played || !out.winnerName) {
+                SoundFX.click();
+                showToast('ยังไม่มีผลตัดสินคู่ GRAND FINAL');
+                return;
+            }
+            SoundFX.save();
+            const champSel = document.getElementById('hof-champ-select');
+            const runnerSel = document.getElementById('hof-runner-select');
+            if (champSel) champSel.value = out.winnerName;
+            if (runnerSel && out.loserName) runnerSel.value = out.loserName;
+            showToast(`ดึงแชมป์ ${out.winnerName} จาก Grand Final แล้ว กด "บันทึกลง HALL OF FLAME" เพื่อจารึก`);
+        }
+
+        function addHallOfFlameEntry() {
+            const season = (document.getElementById('hof-season-input')?.value || '').trim() || 'Season 2';
+            const champion = document.getElementById('hof-champ-select')?.value || '';
+            const runnerUp = document.getElementById('hof-runner-select')?.value || '';
+            const note = (document.getElementById('hof-note-input')?.value || '').trim() || 'แชมป์ประจำฤดูกาล';
+
+            if (!champion) {
+                showToast('กรุณาเลือกทีมแชมป์ก่อนครับ');
+                return;
+            }
+
+            SoundFX.drawDone();
+            if (!Array.isArray(appState.hallOfFlame)) appState.hallOfFlame = [];
+            appState.hallOfFlame.unshift({
+                id: 'hof-' + Date.now(),
+                season,
+                champion,
+                runnerUp: runnerUp === champion ? '' : runnerUp,
+                note
+            });
+            const noteEl = document.getElementById('hof-note-input');
+            if (noteEl) noteEl.value = '';
+            saveStateToHash();
+            renderHallOfFlame();
+            showToast(`จารึก ${champion} (${season}) ลง HALL OF FLAME แล้ว`);
+        }
+
+        function removeHallOfFlameEntry(id) {
+            SoundFX.reset();
+            appState.hallOfFlame = (appState.hallOfFlame || []).filter(item => item.id !== id);
+            saveStateToHash();
+            renderHallOfFlame();
+            showToast('ลบรายการออกจากทำเนียบแล้ว');
+        }
+
+        function getTitleCountByTeam(teamName) {
+            return (appState.hallOfFlame || []).filter(item => item.champion === teamName).length;
+        }
+
+        function renderHallOfFlame() {
+            const list = Array.isArray(appState.hallOfFlame) ? appState.hallOfFlame : [];
+
+            const champSel = document.getElementById('hof-champ-select');
+            const runnerSel = document.getElementById('hof-runner-select');
+            if (champSel && runnerSel) {
+                const prevChamp = champSel.value;
+                const prevRunner = runnerSel.value;
+                const opts = appState.teams.map(t => `<option value="${t}">${t}</option>`).join('');
+                champSel.innerHTML = opts;
+                runnerSel.innerHTML = `<option value="">— ไม่ระบุ —</option>` + opts;
+                if (prevChamp && appState.teams.includes(prevChamp)) champSel.value = prevChamp;
+                if (prevRunner) runnerSel.value = prevRunner;
+            }
+
+            const gfOut = getSeriesOutcome(appState.finalSeries[2]);
+            const latest = list[0] || null;
+            const spotlightChamp = gfOut.played && gfOut.winnerName ? gfOut.winnerName : (latest?.champion || 'ยังไม่ประกาศแชมป์');
+            const spotlightRunner = gfOut.played && gfOut.loserName ? gfOut.loserName : (latest?.runnerUp || '-');
+            const spotlightSeason = gfOut.played && gfOut.winnerName ? 'Season 2 (GRAND FINAL)' : (latest?.season || 'SEASON 2');
+            const spotlightNote = gfOut.played && gfOut.winnerName
+                ? `คว้าแชมป์ด้วยสกอร์ Series ${gfOut.legs1}-${gfOut.legs2}`
+                : (latest?.note || 'เปลวไฟแห่งแชมป์รอผู้ครองบัลลังก์');
+            const totalTitles = spotlightChamp !== 'ยังไม่ประกาศแชมป์' ? Math.max(1, getTitleCountByTeam(spotlightChamp)) : 0;
+
+            const spotEl = document.getElementById('hall-spotlight-card');
+            if (spotEl) {
+                spotEl.innerHTML = `
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/50 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                        <i class="fa-solid fa-fire flame-icon-anim"></i> ${spotlightSeason}
+                    </div>
+                    <div class="py-2">
+                        <div class="text-5xl text-amber-300 mb-2 flame-icon-anim"><i class="fa-solid fa-crown"></i></div>
+                        <div class="font-esports text-5xl sm:text-6xl font-bold tracking-wider text-white uppercase leading-none">${spotlightChamp}</div>
+                        <div class="text-xs font-bold text-amber-300 mt-2">
+                            ${totalTitles > 0 ? `ครองแชมป์รวม ${totalTitles} สมัย` : 'รอผลการแข่งขันรอบชิงชนะเลิศ'}
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#070B19]/90 border border-amber-500/30 text-xs space-y-1">
+                        <div class="text-slate-400">รองแชมป์: <span class="text-white font-bold">${spotlightRunner || '-'}</span></div>
+                        <div class="text-amber-200/90 italic">"${spotlightNote}"</div>
+                    </div>
+                `;
+            }
+
+            const badgeEl = document.getElementById('hof-count-badge');
+            if (badgeEl) badgeEl.textContent = `${list.length} ${list.length === 1 ? 'TITLE' : 'TITLES'}`;
+
+            const gridEl = document.getElementById('hall-entries-grid');
+            if (gridEl) {
+                if (list.length === 0) {
+                    gridEl.innerHTML = `<div class="md:col-span-2 xl:col-span-3 text-center py-8 text-sm text-slate-400">ยังไม่มีข้อมูลแชมป์ในทำเนียบ สามารถเพิ่มแชมป์จากฟอร์มด้านบนได้เลยครับ</div>`;
+                } else {
+                    gridEl.innerHTML = list.map((item, idx) => {
+                        const isTop = idx === 0;
+                        return `
+                            <div class="apl-match-row rounded-xl p-4 border ${isTop ? 'border-amber-400/75' : 'border-indigo-500/30'} flex flex-col justify-between gap-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${isTop ? 'bg-amber-400 text-slate-950' : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'}">
+                                        <i class="fa-solid fa-fire mr-1"></i>${item.season}
+                                    </span>
+                                    <button type="button" onclick="removeHallOfFlameEntry('${item.id}')" class="hide-in-poster text-xs text-slate-400 hover:text-rose-400 transition cursor-pointer" title="ลบรายการนี้">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/50 flex items-center justify-center text-amber-300 text-xl shrink-0">
+                                        <i class="fa-solid fa-trophy"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">CHAMPION</div>
+                                        <div class="font-esports text-3xl font-bold tracking-wider text-white leading-none truncate">${item.champion}</div>
+                                        <div class="text-xs text-slate-400 mt-0.5 truncate">รองแชมป์: <span class="text-slate-200 font-semibold">${item.runnerUp || '-'}</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="text-xs text-slate-300 bg-[#070B19]/80 border border-indigo-500/20 rounded-lg px-3 py-2">
+                                    "${item.note || 'แชมป์ประจำฤดูกาล'}"
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
         function findSeriesById(id) {
             let found = appState.leagueSeries.find(s => s.id === id)
                 || appState.playinSeries.find(s => s.id === id)
@@ -1743,6 +1979,7 @@
             }
 
             setHtml('finalfour-grid', appState.finalSeries.map(s => renderSeriesRowCard(s)).join(''));
+            renderHallOfFlame();
         }
 
         function selectWeek(w) {
@@ -1758,6 +1995,11 @@
             appState.activeTab = validTab;
             const titleEl = document.getElementById('main-banner-title');
             if (titleEl) titleEl.textContent = TAB_TITLES[validTab];
+
+            const drawBar = document.getElementById('matchup-draw-bar');
+            if (drawBar) {
+                drawBar.classList.toggle('hidden', validTab === 'hallofflame');
+            }
 
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
                 const isAct = btn.dataset.tab === validTab;
