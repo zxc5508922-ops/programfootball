@@ -23,4 +23,968 @@
       --muted: #94a3b8;
     }
 
-    * {
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(0, 229, 255, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 12%, rgba(59, 130, 246, 0.14), transparent 38%),
+        linear-gradient(180deg, #050811 0%, #080e1c 55%, #050811 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(13, 20, 38, 0.94), rgba(8, 13, 26, 0.97));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.3rem, 3vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0;
+      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 55%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 3px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: 'Prompt', sans-serif;
+      border: 1px solid var(--border);
+      background: rgba(17, 25, 46, 0.95);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #0284c7, #00c4e6);
+      color: #04101d;
+      font-weight: 700;
+      border: none;
+    }
+
+    button.gold {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #1c1202;
+      font-weight: 700;
+      border: none;
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    button.locked-btn {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 11px;
+      background: rgba(12, 18, 34, 0.88);
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(59, 130, 246, 0.22));
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .draw-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(12, 18, 34, 0.9);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+
+    .panel {
+      display: none;
+      background: rgba(12, 18, 34, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .panel.active { display: block; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--accent);
+    }
+
+    /* Classic Clean Standings Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      background: rgba(8, 13, 26, 0.9);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.88rem;
+    }
+
+    th:nth-child(2), td:nth-child(2) { text-align: left; }
+
+    th {
+      font-family: 'Chakra Petch', sans-serif;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    tr.top-six { background: rgba(16, 185, 129, 0.08); }
+    tr.playin-zone { background: rgba(251, 191, 36, 0.08); }
+
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 12px;
+    }
+
+    .match-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .match-card.shuffling {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .match-card.locked {
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    .match-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tag-ok {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .tag-warn {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    .team-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(6, 9, 19, 0.55);
+      margin-bottom: 6px;
+    }
+
+    .team-label {
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-box {
+      width: 50px;
+      padding: 4px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #060913;
+      color: #fff;
+      text-align: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+    }
+
+    .match-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .small-btn {
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      border-radius: 7px;
+    }
+
+    .swiss-pools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .pool-box {
+      background: rgba(8, 13, 26, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .pool-head {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    body.poster-mode .actions,
+    body.poster-mode .tabs,
+    body.poster-mode .draw-strip,
+    body.poster-mode .no-poster {
+      display: none !important;
+    }
+
+    .exit-poster {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 120;
+      background: var(--gold);
+      color: #111827;
+      font-weight: 700;
+      border: none;
+    }
+
+    body.poster-mode .exit-poster { display: inline-block; }
+  </style>
+</head>
+<body>
+  <button class="exit-poster" onclick="togglePosterMode()">ออกจากโหมดโปสเตอร์</button>
+
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1 class="brand-title">10-TEAM TOURNAMENT MANAGER</h1>
+        <div class="brand-sub">League (9 Wks) • Play-In (#7-#10) • 8-Team Swiss Stage • Final Four</div>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="copyShareLink()">แชร์ลิงก์ผลสด</button>
+        <button class="gold" onclick="togglePosterMode()">โหมดแคปโปสเตอร์</button>
+        <button class="danger" onclick="resetAll()">รีเซ็ตทั้งหมด</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="league" onclick="switchTab('league')">1. LEAGUE STAGE</button>
+      <button class="tab-btn" data-tab="playin" onclick="switchTab('playin')">2. PLAY-IN (#7-#10)</button>
+      <button class="tab-btn" data-tab="swiss" onclick="switchTab('swiss')">3. SWISS STAGE (8 ทีม)</button>
+      <button class="tab-btn" data-tab="final" onclick="switchTab('final')">4. FINAL FOUR</button>
+    </div>
+
+    <div class="draw-strip">
+      <div id="drawStatus"><strong>สุ่มจับคู่:</strong> พร้อมใช้งาน — สุ่มตามรอบ ล็อกคู่ที่ต้องการ และหลีกเลี่ยงการเจอกันซ้ำ</div>
+      <div class="actions">
+        <button class="gold" onclick="drawCurrentRound()">🎲 สุ่มจับคู่รอบนี้</button>
+        <button class="no-poster" onclick="unlockAllCurrent()">🔓 ปลดล็อกทั้งหมด</button>
+      </div>
+    </div>
+
+    <!-- 1. LEAGUE -->
+    <section class="panel active" id="panel-league">
+      <div class="section-head">
+        <h2 class="section-title">LEAGUE STANDINGS (10 TEAMS)</h2>
+        <div class="actions no-poster">
+          <button onclick="shuffleTeamOrder()">สลับรายชื่อทีม</button>
+          <button onclick="buildLeagueSchedule()">สร้างตาราง 9 สัปดาห์</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>TEAM</th>
+              <th>P</th>
+              <th>W</th>
+              <th>D</th>
+              <th>L</th>
+              <th>GF</th>
+              <th>GA</th>
+              <th>GD</th>
+              <th>PTS</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <h3 class="section-title">WEEKLY MATCHES</h3>
+        <div class="actions no-poster">
+          <button class="small-btn" onclick="stepWeek(-1)">◀ สัปดาห์ก่อน</button>
+          <span id="weekLabel" style="font-family:'Chakra Petch',sans-serif;font-weight:700;padding:0 6px;">WEEK 1 / 9</span>
+          <button class="small-btn" onclick="stepWeek(1)">สัปดาห์ถัดไป ▶</button>
+        </div>
+      </div>
+      <div class="matches-grid" id="leagueMatchesGrid"></div>
+    </section>
+
+    <!-- 2. PLAY-IN -->
+    <section class="panel" id="panel-playin">
+      <div class="section-head">
+        <h2 class="section-title">PLAY-IN STAGE (#7-#10)</h2>
+        <div class="actions no-poster">
+          <button onclick="pullPlayInTeams()">ดึงอันดับ #7-#10 จากตารางลีก</button>
+        </div>
+      </div>
+      <div class="matches-grid" id="playinGrid"></div>
+    </section>
+
+    <!-- 3. SWISS -->
+    <section class="panel" id="panel-swiss">
+      <div class="section-head">
+        <h2 class="section-title">8-TEAM SWISS STAGE</h2>
+        <div class="actions no-poster">
+          <button onclick="pullSwissTeams()">รวม 6 ทีมท็อปลีก + 2 ทีมจาก Play-In</button>
+        </div>
+      </div>
+      <div class="swiss-pools" id="swissGrid"></div>
+    </section>
+
+    <!-- 4. FINAL FOUR -->
+    <section class="panel" id="panel-final">
+      <div class="section-head">
+        <h2 class="section-title">FINAL FOUR</h2>
+        <div class="actions no-poster">
+          <button onclick="pullFinalFour()">ดึง 4 ทีมเข้ารอบจาก Swiss Stage</button>
+        </div>
+      </div>
+      <div class="matches-grid" id="finalGrid"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_TEAMS = [
+      'ทีมที่ 1', 'ทีมที่ 2', 'ทีมที่ 3', 'ทีมที่ 4', 'ทีมที่ 5',
+      'ทีมที่ 6', 'ทีมที่ 7', 'ทีมที่ 8', 'ทีมที่ 9', 'ทีมที่ 10'
+    ];
+
+    let state = {
+      tab: 'league',
+      week: 1,
+      teams: [...DEFAULT_TEAMS],
+      leagueMatches: [],
+      playinMatches: [
+        { id: 'pi-1', title: 'PLAY-IN 1', home: 'อันดับ 7', away: 'อันดับ 10', hScore: 0, aScore: 0, gg: '', locked: false },
+        { id: 'pi-2', title: 'PLAY-IN 2', home: 'อันดับ 8', away: 'อันดับ 9', hScore: 0, aScore: 0, gg: '', locked: false }
+      ],
+      swissPools: [
+        {
+          id: 'sw-0-0',
+          record: '0-0',
+          matches: [
+            { id: 's00-1', title: 'SWISS 0-0 #1', home: 'ทีม #1', away: 'ทีม #8', hScore: 0, aScore: 0, gg: '', locked: false },
+            { id: 's00-2', title: 'SWISS 0-0 #2', home: 'ทีม #2', away: 'ทีม #7', hScore: 0, aScore: 0, gg: '', locked: false },
+            { id: 's00-3', title: 'SWISS 0-0 #3', home: 'ทีม #3', away: 'ทีม #6', hScore: 0, aScore: 0, gg: '', locked: false },
+            { id: 's00-4', title: 'SWISS 0-0 #4', home: 'ทีม #4', away: 'ทีม #5', hScore: 0, aScore: 0, gg: '', locked: false }
+          ]
+        },
+        {
+          id: 'sw-1-0',
+          record: '1-0',
+          matches: [
+            { id: 's10-1', title: 'SWISS 1-0 #1', home: 'ผู้ชนะ 1', away: 'ผู้ชนะ 2', hScore: 0, aScore: 0, gg: '', locked: false },
+            { id: 's10-2', title: 'SWISS 1-0 #2', home: 'ผู้ชนะ 3', away: 'ผู้ชนะ 4', hScore: 0, aScore: 0, gg: '', locked: false }
+          ]
+        },
+        {
+          id: 'sw-0-1',
+          record: '0-1',
+          matches: [
+            { id: 's01-1', title: 'SWISS 0-1 #1', home: 'ผู้แพ้ 1', away: 'ผู้แพ้ 2', hScore: 0, aScore: 0, gg: '', locked: false },
+            { id: 's01-2', title: 'SWISS 0-1 #2', home: 'ผู้แพ้ 3', away: 'ผู้แพ้ 4', hScore: 0, aScore: 0, gg: '', locked: false }
+          ]
+        }
+      ],
+      finalMatches: [
+        { id: 'sf-1', title: 'SEMIFINAL 1', home: 'SF1 HOME', away: 'SF1 AWAY', hScore: 0, aScore: 0, gg: '', locked: false },
+        { id: 'sf-2', title: 'SEMIFINAL 2', home: 'SF2 HOME', away: 'SF2 AWAY', hScore: 0, aScore: 0, gg: '', locked: false },
+        { id: 'gf-1', title: 'GRAND FINAL', home: 'FINALIST A', away: 'FINALIST B', hScore: 0, aScore: 0, gg: '', locked: false }
+      ]
+    };
+
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._nt);
+      window._nt = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function saveState() {
+      try {
+        const enc = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+        history.replaceState(null, '', '#state=' + enc);
+      } catch (e) {}
+    }
+
+    function loadState() {
+      const h = location.hash || '';
+      if (!h.startsWith('#state=')) return;
+      try {
+        const dec = decodeURIComponent(escape(atob(h.slice(7))));
+        state = { ...state, ...JSON.parse(dec) };
+      } catch (e) {}
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildLeagueSchedule() {
+      const list = [...state.teams];
+      const matches = [];
+      const half = list.length / 2;
+
+      for (let w = 0; w < 9; w++) {
+        for (let i = 0; i < half; i++) {
+          const t1 = list[i];
+          const t2 = list[list.length - 1 - i];
+          matches.push({
+            id: `lg-w${w + 1}-${i + 1}`,
+            week: w + 1,
+            title: `WEEK ${w + 1} #${i + 1}`,
+            home: w % 2 === 0 ? t1 : t2,
+            away: w % 2 === 0 ? t2 : t1,
+            hScore: 0,
+            aScore: 0,
+            gg: '',
+            locked: false
+          });
+        }
+        const fixed = list[0];
+        const rest = list.slice(1);
+        rest.unshift(rest.pop());
+        list.splice(0, list.length, fixed, ...rest);
+      }
+
+      state.leagueMatches = matches;
+      saveState();
+      render();
+      notify('สร้างตารางลีก 9 สัปดาห์เรียบร้อย');
+    }
+
+    function shuffleTeamOrder() {
+      state.teams = shuffleArr(state.teams);
+      buildLeagueSchedule();
+    }
+
+    function getHistoryPairs() {
+      const set = new Set();
+      const add = (a, b) => { if (a && b) set.add([a, b].sort().join('||')); };
+      state.leagueMatches.forEach(m => add(m.home, m.away));
+      state.playinMatches.forEach(m => add(m.home, m.away));
+      state.swissPools.forEach(p => p.matches.forEach(m => add(m.home, m.away)));
+      return set;
+    }
+
+    function hasPlayedBefore(a, b, set) {
+      if (!a || !b) return false;
+      return set.has([a, b].sort().join('||'));
+    }
+
+    function smartPair(names, playedSet) {
+      let best = [];
+      let minDup = Infinity;
+      for (let k = 0; k < 80; k++) {
+        const pool = shuffleArr(names);
+        const pairs = [];
+        let dup = 0;
+        for (let i = 0; i < pool.length - 1; i += 2) {
+          if (hasPlayedBefore(pool[i], pool[i + 1], playedSet)) dup++;
+          pairs.push([pool[i], pool[i + 1]]);
+        }
+        if (dup < minDup) {
+          minDup = dup;
+          best = pairs;
+        }
+        if (dup === 0) break;
+      }
+      return { pairs: best, dup: minDup };
+    }
+
+    function rollMatches(targets, assignFn, statusLabel) {
+      const cards = document.querySelectorAll('.match-card');
+      cards.forEach(c => c.classList.add('shuffling'));
+      let count = 0;
+      const timer = setInterval(() => {
+        count++;
+        targets.forEach(m => {
+          if (!m.locked) {
+            const p = shuffleArr(state.teams);
+            m.home = p[0];
+            m.away = p[1];
+          }
+        });
+        renderMatches();
+        if (count >= 7) {
+          clearInterval(timer);
+          const msg = assignFn();
+          cards.forEach(c => c.classList.remove('shuffling'));
+          saveState();
+          render();
+          document.getElementById('drawStatus').innerHTML = `<strong>${statusLabel}:</strong> ${msg}`;
+          notify('สุ่มจับคู่เรียบร้อย');
+        }
+      }, 85);
+    }
+
+    function drawCurrentRound() {
+      const played = getHistoryPairs();
+
+      if (state.tab === 'league') {
+        const wkMatches = state.leagueMatches.filter(m => m.week === state.week);
+        rollMatches(wkMatches, () => {
+          const free = wkMatches.filter(m => !m.locked);
+          const names = free.flatMap(m => [m.home, m.away]);
+          const { pairs, dup } = smartPair(names, played);
+          free.forEach((m, idx) => {
+            if (pairs[idx]) { m.home = pairs[idx][0]; m.away = pairs[idx][1]; }
+          });
+          return `สุ่มสัปดาห์ที่ ${state.week} แล้ว (คู่ซ้ำ: ${dup})`;
+        }, 'LEAGUE DRAW');
+      } else if (state.tab === 'playin') {
+        rollMatches(state.playinMatches, () => {
+          const free = state.playinMatches.filter(m => !m.locked);
+          const names = free.flatMap(m => [m.home, m.away]);
+          const { pairs, dup } = smartPair(names, played);
+          free.forEach((m, idx) => {
+            if (pairs[idx]) { m.home = pairs[idx][0]; m.away = pairs[idx][1]; }
+          });
+          return `สุ่มรอบ Play-In แล้ว (คู่ซ้ำ: ${dup})`;
+        }, 'PLAY-IN DRAW');
+      } else if (state.tab === 'swiss') {
+        const all = state.swissPools.flatMap(p => p.matches);
+        rollMatches(all, () => {
+          let totalDup = 0;
+          state.swissPools.forEach(pool => {
+            const free = pool.matches.filter(m => !m.locked);
+            const names = free.flatMap(m => [m.home, m.away]);
+            const { pairs, dup } = smartPair(names, played);
+            totalDup += dup;
+            free.forEach((m, idx) => {
+              if (pairs[idx]) { m.home = pairs[idx][0]; m.away = pairs[idx][1]; }
+            });
+          });
+          return `สุ่ม Swiss Stage ครบทุกกลุ่มแล้ว (คู่ซ้ำ: ${totalDup})`;
+        }, 'SWISS DRAW');
+      } else if (state.tab === 'final') {
+        rollMatches(state.finalMatches, () => {
+          const sfFree = state.finalMatches.slice(0, 2).filter(m => !m.locked);
+          const names = shuffleArr(sfFree.flatMap(m => [m.home, m.away]));
+          sfFree.forEach((m, idx) => {
+            if (names[idx * 2] && names[idx * 2 + 1]) {
+              m.home = names[idx * 2];
+              m.away = names[idx * 2 + 1];
+            }
+          });
+          return 'สุ่มสายรอบรองชนะเลิศ Final Four แล้ว';
+        }, 'FINAL FOUR DRAW');
+      }
+    }
+
+    function unlockAllCurrent() {
+      if (state.tab === 'league') {
+        state.leagueMatches.forEach(m => { if (m.week === state.week) m.locked = false; });
+      } else if (state.tab === 'playin') {
+        state.playinMatches.forEach(m => m.locked = false);
+      } else if (state.tab === 'swiss') {
+        state.swissPools.forEach(p => p.matches.forEach(m => m.locked = false));
+      } else if (state.tab === 'final') {
+        state.finalMatches.forEach(m => m.locked = false);
+      }
+      saveState();
+      render();
+      notify('ปลดล็อกทั้งหมดในรอบนี้แล้ว');
+    }
+
+    function calcStandings() {
+      const map = new Map();
+      state.teams.forEach(t => map.set(t, { team: t, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 }));
+
+      state.leagueMatches.forEach(m => {
+        if (!map.has(m.home) || !map.has(m.away)) return;
+        const h = map.get(m.home);
+        const a = map.get(m.away);
+        const hs = Number(m.hScore) || 0;
+        const as = Number(m.aScore) || 0;
+        if (hs === 0 && as === 0 && !m.gg) return;
+
+        h.p++; a.p++;
+        h.gf += hs; h.ga += as;
+        a.gf += as; a.ga += hs;
+
+        let win = null;
+        if (m.gg === 'HOME') win = 'HOME';
+        else if (m.gg === 'AWAY') win = 'AWAY';
+        else if (hs > as) win = 'HOME';
+        else if (as > hs) win = 'AWAY';
+
+        if (win === 'HOME') { h.w++; a.l++; h.pts += 3; }
+        else if (win === 'AWAY') { a.w++; h.l++; a.pts += 3; }
+        else { h.d++; a.d++; h.pts += 1; a.pts += 1; }
+      });
+
+      const arr = Array.from(map.values());
+      arr.forEach(r => r.gd = r.gf - r.ga);
+      arr.sort((x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || x.team.localeCompare(y.team, 'th'));
+      return arr;
+    }
+
+    function winnerOf(m) {
+      if (m.gg === 'HOME') return m.home;
+      if (m.gg === 'AWAY') return m.away;
+      if (Number(m.hScore) > Number(m.aScore)) return m.home;
+      if (Number(m.aScore) > Number(m.hScore)) return m.away;
+      return null;
+    }
+
+    function pullPlayInTeams() {
+      const s = calcStandings();
+      if (!state.playinMatches[0].locked) {
+        state.playinMatches[0].home = s[6]?.team || 'อันดับ 7';
+        state.playinMatches[0].away = s[9]?.team || 'อันดับ 10';
+      }
+      if (!state.playinMatches[1].locked) {
+        state.playinMatches[1].home = s[7]?.team || 'อันดับ 8';
+        state.playinMatches[1].away = s[8]?.team || 'อันดับ 9';
+      }
+      saveState();
+      render();
+      notify('ดึงอันดับ #7-#10 เข้ารอบ Play-In แล้ว');
+    }
+
+    function pullSwissTeams() {
+      const top6 = calcStandings().slice(0, 6).map(r => r.team);
+      const w1 = winnerOf(state.playinMatches[0]) || 'ผู้ชนะ Play-In 1';
+      const w2 = winnerOf(state.playinMatches[1]) || 'ผู้ชนะ Play-In 2';
+      const eight = [...top6, w1, w2];
+      const pool0 = state.swissPools[0];
+      if (pool0) {
+        pool0.matches.forEach((m, i) => {
+          if (!m.locked) {
+            m.home = eight[i * 2] || `ทีม ${i * 2 + 1}`;
+            m.away = eight[i * 2 + 1] || `ทีม ${i * 2 + 2}`;
+          }
+        });
+      }
+      saveState();
+      render();
+      notify('รวม 8 ทีมเข้าสู่ Swiss Stage แล้ว');
+    }
+
+    function pullFinalFour() {
+      const wins = (state.swissPools[0]?.matches || []).map(winnerOf).filter(Boolean);
+      const top4 = wins.length >= 4 ? wins.slice(0, 4) : state.teams.slice(0, 4);
+      if (!state.finalMatches[0].locked) {
+        state.finalMatches[0].home = top4[0] || 'SF1 HOME';
+        state.finalMatches[0].away = top4[3] || 'SF1 AWAY';
+      }
+      if (!state.finalMatches[1].locked) {
+        state.finalMatches[1].home = top4[1] || 'SF2 HOME';
+        state.finalMatches[1].away = top4[2] || 'SF2 AWAY';
+      }
+      saveState();
+      render();
+      notify('อัปเดตสาย Final Four แล้ว');
+    }
+
+    function findMatch(id) {
+      let m = state.leagueMatches.find(x => x.id === id)
+        || state.playinMatches.find(x => x.id === id)
+        || state.finalMatches.find(x => x.id === id);
+      if (m) return m;
+      for (const p of state.swissPools) {
+        m = p.matches.find(x => x.id === id);
+        if (m) return m;
+      }
+      return null;
+    }
+
+    function setScore(id, side, val) {
+      const m = findMatch(id);
+      if (!m) return;
+      if (side === 'home') m.hScore = Math.max(0, Number(val) || 0);
+      else m.aScore = Math.max(0, Number(val) || 0);
+      saveState();
+      renderStandings();
+    }
+
+    function setGG(id, side) {
+      const m = findMatch(id);
+      if (!m) return;
+      m.gg = m.gg === side ? '' : side;
+      saveState();
+      render();
+    }
+
+    function toggleLock(id) {
+      const m = findMatch(id);
+      if (!m) return;
+      m.locked = !m.locked;
+      saveState();
+      render();
+    }
+
+    function stepWeek(d) {
+      state.week = Math.min(9, Math.max(1, state.week + d));
+      saveState();
+      render();
+    }
+
+    function cardHtml(m, playedSet) {
+      const dup = hasPlayedBefore(m.home, m.away, playedSet);
+      return `
+        <div class="match-card ${m.locked ? 'locked' : ''}">
+          <div class="match-meta">
+            <span>${m.title || 'MATCH'}</span>
+            <span class="${dup ? 'tag-warn' : 'tag-ok'}">${dup ? 'เคยเจอกันแล้ว' : 'ยังไม่เจอกัน'}</span>
+          </div>
+          <div class="team-line">
+            <span class="team-label">${m.home}</span>
+            <input class="score-box" type="number" min="0" value="${m.hScore}" onchange="setScore('${m.id}', 'home', this.value)" />
+          </div>
+          <div class="team-line">
+            <span class="team-label">${m.away}</span>
+            <input class="score-box" type="number" min="0" value="${m.aScore}" onchange="setScore('${m.id}', 'away', this.value)" />
+          </div>
+          <div class="match-actions">
+            <button class="small-btn ${m.gg === 'HOME' ? 'gold' : ''}" onclick="setGG('${m.id}', 'HOME')">GG เจ้าบ้าน</button>
+            <button class="small-btn ${m.gg === 'AWAY' ? 'gold' : ''}" onclick="setGG('${m.id}', 'AWAY')">GG ทีมเยือน</button>
+            <button class="small-btn ${m.locked ? 'locked-btn' : ''}" onclick="toggleLock('${m.id}')">${m.locked ? '🔒 ล็อก' : '🔓 ล็อกคู่'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStandings() {
+      const rows = calcStandings();
+      document.getElementById('standingsBody').innerHTML = rows.map((r, i) => {
+        const rank = i + 1;
+        const rowCls = rank <= 6 ? 'top-six' : (rank >= 7 ? 'playin-zone' : '');
+        return `
+          <tr class="${rowCls}">
+            <td><strong>#${rank}</strong></td>
+            <td><strong>${r.team}</strong></td>
+            <td>${r.p}</td>
+            <td>${r.w}</td>
+            <td>${r.d}</td>
+            <td>${r.l}</td>
+            <td>${r.gf}</td>
+            <td>${r.ga}</td>
+            <td>${r.gd > 0 ? '+' + r.gd : r.gd}</td>
+            <td><strong style="color:var(--accent);">${r.pts}</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderMatches() {
+      const played = getHistoryPairs();
+      document.getElementById('weekLabel').textContent = `WEEK ${state.week} / 9`;
+      document.getElementById('leagueMatchesGrid').innerHTML =
+        state.leagueMatches.filter(m => m.week === state.week).map(m => cardHtml(m, played)).join('');
+
+      document.getElementById('playinGrid').innerHTML =
+        state.playinMatches.map(m => cardHtml(m, played)).join('');
+
+      document.getElementById('swissGrid').innerHTML = state.swissPools.map(p => `
+        <div class="pool-box">
+          <div class="pool-head">
+            <span>RECORD ${p.record}</span>
+            <span>${p.matches.length} MATCHES</span>
+          </div>
+          <div class="matches-grid" style="grid-template-columns:1fr;">
+            ${p.matches.map(m => cardHtml(m, played)).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const sf1w = winnerOf(state.finalMatches[0]);
+      const sf2w = winnerOf(state.finalMatches[1]);
+      if (sf1w && !state.finalMatches[2].locked) state.finalMatches[2].home = sf1w;
+      if (sf2w && !state.finalMatches[2].locked) state.finalMatches[2].away = sf2w;
+
+      document.getElementById('finalGrid').innerHTML =
+        state.finalMatches.map(m => cardHtml(m, played)).join('');
+    }
+
+    function render() {
+      renderStandings();
+      renderMatches();
+    }
+
+    function switchTab(t) {
+      state.tab = t;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + t).classList.add('active');
+      saveState();
+    }
+
+    function copyShareLink() {
+      saveState();
+      navigator.clipboard?.writeText(location.href).then(() => notify('คัดลอกลิงก์ผลสดแล้ว'))
+        .catch(() => notify('คัดลอกลิงก์จากแถบที่อยู่ด้านบนได้เลย'));
+    }
+
+    function togglePosterMode() {
+      document.body.classList.toggle('poster-mode');
+    }
+
+    function resetAll() {
+      if (!confirm('ต้องการรีเซ็ตข้อมูลทั้งหมดใช่หรือไม่?')) return;
+      history.replaceState(null, '', location.pathname);
+      location.reload();
+    }
+
+    loadState();
+    if (!state.leagueMatches || state.leagueMatches.length === 0) {
+      buildLeagueSchedule();
+    } else {
+      switchTab(state.tab || 'league');
+      render();
+    }
+  </script>
+</body>
+</html>
