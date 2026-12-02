@@ -2,8 +2,12 @@
 <html lang="th" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THAI SUPER LEAGUE - SWISS STAGE & TOURNAMENT HUB (SS5)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#070B19">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TSL SS5">
+    <title>THAI SUPER LEAGUE SS5 — TOURNAMENT APP</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +32,6 @@
     <style>
         :root {
             --bg-deep: #070B19;
-            --bg-indigo: #131033;
             --neon-blue: #00A8FF;
             --neon-purple: #9D00FF;
             --neon-red: #FF0055;
@@ -40,6 +43,7 @@
             background-color: var(--bg-deep);
             color: #ffffff;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .esports-bg {
@@ -208,16 +212,9 @@
         }
 
         @keyframes scoreFlashFX {
-            0% {
-                box-shadow: 0 0 0 rgba(255, 215, 0, 0);
-                border-color: rgba(255, 215, 0, 0.9);
-            }
-            40% {
-                box-shadow: 0 0 28px rgba(255, 215, 0, 0.75), 0 0 14px rgba(0, 168, 255, 0.6);
-            }
-            100% {
-                box-shadow: none;
-            }
+            0% { box-shadow: 0 0 0 rgba(255, 215, 0, 0); border-color: rgba(255, 215, 0, 0.9); }
+            40% { box-shadow: 0 0 28px rgba(255, 215, 0, 0.75), 0 0 14px rgba(0, 168, 255, 0.6); }
+            100% { box-shadow: none; }
         }
 
         @keyframes flamePulse {
@@ -225,26 +222,12 @@
             50% { transform: scale(1.07) translateY(-2px); filter: drop-shadow(0 0 18px rgba(255, 90, 0, 0.9)); }
         }
 
-        .flame-icon-anim {
-            animation: flamePulse 2.2s ease-in-out infinite;
-        }
+        .flame-icon-anim { animation: flamePulse 2.2s ease-in-out infinite; }
+        .fx-flash-card { animation: scoreFlashFX 0.95s ease-out; }
 
-        .fx-flash-card {
-            animation: scoreFlashFX 0.95s ease-out;
-        }
-
-        body.poster-mode .hide-in-poster {
-            display: none !important;
-        }
-
-        body.poster-mode .poster-only-banner {
-            display: flex !important;
-        }
-
-        body.poster-mode .apl-bracket-box::after {
-            animation: none;
-            opacity: 0;
-        }
+        body.poster-mode .hide-in-poster { display: none !important; }
+        body.poster-mode .poster-only-banner { display: flex !important; }
+        body.poster-mode .apl-bracket-box::after { animation: none; opacity: 0; }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #070B19; }
@@ -264,6 +247,8 @@
     </div>
 
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" onchange="handleImportJsonFile(event)">
 
     <div class="poster-only-banner hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-950/95 border border-cyan-400/70 px-5 py-2.5 rounded-full shadow-2xl items-center gap-4 backdrop-blur-md">
         <span class="text-xs font-semibold text-cyan-300"><i class="fa-solid fa-camera"></i> โหมดโปสเตอร์พร้อมแคปภาพส่งลงกลุ่ม</span>
@@ -362,10 +347,10 @@
                         </div>
                     </div>
                     <div class="leading-tight">
-                        <div class="text-[10px] font-bold tracking-[0.2em] text-cyan-400 uppercase">THAI SUPER LEAGUE</div>
+                        <div class="text-[10px] font-bold tracking-[0.2em] text-cyan-400 uppercase">THAI SUPER LEAGUE APP</div>
                         <div class="text-sm font-extrabold tracking-wider text-white flex items-center gap-2">
                             <span>10 TEAMS EDITION</span>
-                            <span class="px-1.5 py-0.5 text-[10px] bg-purple-600/40 border border-purple-400/50 rounded text-purple-200">#OUTPLAY</span>
+                            <span id="save-status-badge" class="px-1.5 py-0.5 text-[10px] bg-emerald-500/20 border border-emerald-400/50 rounded text-emerald-300">AUTO-SAVED</span>
                         </div>
                     </div>
                 </div>
@@ -381,47 +366,66 @@
                     </div>
                 </div>
 
-                <div class="order-2 lg:order-3 flex flex-wrap items-center gap-2 hide-in-poster">
-                    <button type="button" onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white border border-cyan-300/40 text-xs font-bold shadow-lg shadow-cyan-500/25 transition flex items-center gap-1.5 cursor-pointer">
+                <div class="order-2 lg:order-3 flex flex-wrap items-center gap-1.5 sm:gap-2 hide-in-poster">
+                    <button id="install-app-btn" type="button" onclick="triggerInstallPrompt()" class="hidden px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 border border-emerald-200/50 text-xs font-extrabold shadow-lg transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-download"></i>
+                        <span>ติดตั้งแอพ</span>
+                    </button>
+                    <button type="button" onclick="exportStateJson()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-indigo-950/70 text-indigo-200 border border-indigo-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="ส่งออกไฟล์ JSON">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span class="hidden sm:inline">ส่งออก</span>
+                    </button>
+                    <button type="button" onclick="document.getElementById('import-json-input')?.click()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-indigo-950/70 text-indigo-200 border border-indigo-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="นำเข้าไฟล์ JSON">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span class="hidden sm:inline">นำเข้า</span>
+                    </button>
+                    <button type="button" onclick="copyShareLink()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white border border-cyan-300/40 text-xs font-bold shadow-lg shadow-cyan-500/25 transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-share-nodes"></i>
-                        <span>คัดลอกลิงก์แชร์ผลล่าสุด</span>
+                        <span class="hidden md:inline">แชร์ลิงก์</span>
                     </button>
-                    <button id="music-toggle-btn" type="button" onclick="toggleMusicBGM()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-purple-950/70 text-purple-300 border border-purple-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <button id="music-toggle-btn" type="button" onclick="toggleMusicBGM()" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-purple-950/70 text-purple-300 border border-purple-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                         <i id="music-toggle-icon" class="fa-solid fa-music"></i>
-                        <span id="music-toggle-label">ดนตรี: เปิด</span>
+                        <span id="music-toggle-label" class="hidden xl:inline">ดนตรี: เปิด</span>
                     </button>
-                    <button id="sound-toggle-btn" type="button" onclick="toggleSoundFX()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-cyan-950/70 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <button id="sound-toggle-btn" type="button" onclick="toggleSoundFX()" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-cyan-950/70 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                         <i id="sound-toggle-icon" class="fa-solid fa-volume-high"></i>
-                        <span id="sound-toggle-label">เสียง FX: เปิด</span>
+                        <span id="sound-toggle-label" class="hidden xl:inline">FX: เปิด</span>
                     </button>
-                    <button type="button" onclick="togglePosterMode()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white border border-purple-400/40 text-xs font-bold shadow-lg shadow-purple-600/25 transition flex items-center gap-1.5 cursor-pointer">
+                    <button type="button" onclick="togglePosterMode()" class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white border border-purple-400/40 text-xs font-bold shadow-lg transition flex items-center gap-1.5 cursor-pointer" title="ซ่อนปุ่มควบคุม">
                         <i class="fa-solid fa-camera"></i>
-                        <span class="hidden sm:inline">ซ่อนปุ่มควบคุม</span>
                     </button>
-                    <button type="button" onclick="confirmResetAll()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/80 text-rose-400 border border-rose-500/30 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                    <button type="button" onclick="confirmResetAll()" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/80 text-rose-400 border border-rose-500/30 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer" title="รีเซ็ต">
                         <i class="fa-solid fa-rotate-left"></i>
-                        <span class="hidden md:inline">รีเซ็ต</span>
                     </button>
                 </div>
             </div>
 
             <nav class="flex overflow-x-auto gap-2 pt-2 pb-1 no-scrollbar hide-in-poster justify-start lg:justify-center" id="nav-tabs">
-                <button type="button" onclick="switchTab('overview')" data-tab="overview" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                <button type="button" onclick="switchTab('overview')" data-tab="overview" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-book-open"></i> ภาพรวม & กติกา
                 </button>
-                <button type="button" onclick="switchTab('league')" data-tab="league" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-ranking-star"></i> รอบลีก (9 สัปดาห์)
+                <button type="button" onclick="switchTab('teams')" data-tab="teams" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-users-gear"></i> ทีม & ซีซัน
                 </button>
-                <button type="button" onclick="switchTab('playin')" data-tab="playin" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-fire-flame-curved"></i> รอบเพลย์อิน (คัด 10 เหลือ 8)
+                <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard ทีม
                 </button>
-                <button type="button" onclick="switchTab('swiss')" data-tab="swiss" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-sitemap"></i> ผังสาย SWISS STAGE
+                <button type="button" onclick="switchTab('h2h')" data-tab="h2h" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-code-compare"></i> H2H สถิติ
                 </button>
-                <button type="button" onclick="switchTab('finalfour')" data-tab="finalfour" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-crown"></i> รอบ 4 ทีมสุดท้าย & ชิงแชมป์
+                <button type="button" onclick="switchTab('league')" data-tab="league" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-ranking-star"></i> ลีก (9 สัปดาห์)
                 </button>
-                <button type="button" onclick="switchTab('hallofflame')" data-tab="hallofflame" class="nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                <button type="button" onclick="switchTab('playin')" data-tab="playin" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-fire-flame-curved"></i> เพลย์อิน
+                </button>
+                <button type="button" onclick="switchTab('swiss')" data-tab="swiss" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-sitemap"></i> SWISS STAGE
+                </button>
+                <button type="button" onclick="switchTab('finalfour')" data-tab="finalfour" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-crown"></i> 4 ทีมสุดท้าย
+                </button>
+                <button type="button" onclick="switchTab('hallofflame')" data-tab="hallofflame" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-fire text-amber-400"></i> HALL OF FLAME
                 </button>
             </nav>
@@ -538,11 +542,122 @@
                     <div class="font-esports text-2xl font-bold tracking-wider text-white uppercase">
                         <i class="fa-solid fa-users text-cyan-400 mr-1"></i> PARTICIPATING TEAMS • รายชื่อ 10 ทีมเข้าแข่งขัน
                     </div>
-                    <button type="button" onclick="switchTab('league')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold shadow-lg transition cursor-pointer">
-                        เริ่มกรอกผลรอบลีก <i class="fa-solid fa-arrow-right ml-1"></i>
+                    <button type="button" onclick="switchTab('teams')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold shadow-lg transition cursor-pointer">
+                        แก้ไขรายชื่อทีม & ซีซัน <i class="fa-solid fa-arrow-right ml-1"></i>
                     </button>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="overview-teams-grid"></div>
+            </div>
+        </section>
+
+        <!-- TAB TEAMS & SEASONS -->
+        <section id="tab-teams" class="tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 apl-bracket-box border-2 border-[#00A8FF]/75 rounded-2xl overflow-hidden">
+                    <div class="apl-header-blue px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                            <i class="fa-solid fa-users-gear mr-1"></i> EDIT 10 TEAMS • แก้ไขรายชื่อ 10 ทีม
+                        </span>
+                        <span class="text-xs font-extrabold bg-black/35 px-2.5 py-1 rounded text-cyan-100">10 SLOTS</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div id="team-edit-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                            <button type="button" onclick="resetDefaultTeamsList()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 text-xs font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-rotate-left"></i> คืนค่า 10 ทีมเริ่มต้น
+                            </button>
+                            <button type="button" onclick="applyEditedTeamsAndRebuildLeague()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs sm:text-sm font-extrabold shadow-lg transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-check-double"></i> บันทึกรายชื่อ & สร้างตารางลีกใหม่
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="apl-bracket-box border-2 border-[#9D00FF]/75 rounded-2xl overflow-hidden">
+                        <div class="apl-header-purple px-5 py-3 flex items-center justify-between">
+                            <span class="font-esports text-2xl font-bold tracking-wider text-white uppercase">
+                                <i class="fa-solid fa-folder-open mr-1"></i> SEASON PROFILES • บันทึก/กู้คืนตามซีซัน
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-cyan-300 mb-1">ชื่อซีซัน / โปรไฟล์ที่ต้องการบันทึก</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="season-profile-name" value="Season 5" placeholder="เช่น Season 5, Season 6" class="flex-1 px-3.5 py-2 rounded-xl bg-[#070B19] border border-indigo-500/40 text-white text-sm font-semibold focus:outline-none focus:border-cyan-400">
+                                    <button type="button" onclick="saveCurrentSeasonProfile()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 text-xs font-extrabold shadow transition cursor-pointer shrink-0">
+                                        <i class="fa-solid fa-floppy-disk"></i> บันทึกซีซันนี้
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="text-xs font-bold text-purple-300">รายชื่อซีซันที่บันทึกไว้ในเครื่อง:</div>
+                                <div id="season-profiles-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="apl-bracket-box border border-indigo-500/35 rounded-2xl p-4">
+                        <div class="text-xs font-bold text-cyan-300 mb-2">วางรายชื่อทีเดียว 10 บรรทัด (ทางลัด):</div>
+                        <textarea id="bulk-teams-textarea" rows="5" placeholder="วางชื่อทีม 10 บรรทัด เช่น&#10;แซม&#10;ฟลิม&#10;เนส..." class="w-full px-3 py-2 rounded-xl bg-[#070B19] border border-indigo-500/40 text-white text-xs focus:outline-none focus:border-cyan-400"></textarea>
+                        <div class="flex justify-end mt-2">
+                            <button type="button" onclick="applyBulkTeamsTextarea()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-600 text-white text-xs font-bold transition cursor-pointer">
+                                นำเข้า 10 บรรทัดเข้าช่องรายชื่อ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel hidden space-y-6">
+            <div class="apl-bracket-box border-2 border-[#00A8FF]/75 rounded-2xl overflow-hidden">
+                <div class="apl-header-blue px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                        <i class="fa-solid fa-chart-line mr-1"></i> TEAM DASHBOARD • รายละเอียดรายทีมแบบเจาะลึก
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <label for="dashboard-team-select" class="text-xs font-bold text-cyan-100">เลือกทีม:</label>
+                        <select id="dashboard-team-select" onchange="renderTeamDashboard()" class="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-300/50 text-white text-xs sm:text-sm font-extrabold focus:outline-none"></select>
+                    </div>
+                </div>
+                <div id="team-dashboard-content" class="p-5 space-y-6"></div>
+            </div>
+        </section>
+
+        <!-- TAB H2H -->
+        <section id="tab-h2h" class="tab-panel hidden space-y-6">
+            <div class="apl-bracket-box border-2 border-[#9D00FF]/75 rounded-2xl overflow-hidden">
+                <div class="apl-header-purple px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                        <i class="fa-solid fa-code-compare mr-1"></i> HEAD-TO-HEAD • สถิติการเจอกันตรง (H2H)
+                    </span>
+                    <span class="text-xs font-bold bg-black/35 px-2.5 py-1 rounded text-purple-100">LEAGUE • PLAY-IN • SWISS • FINAL</span>
+                </div>
+
+                <div class="p-5 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center bg-[#070B19] border border-indigo-500/35 rounded-2xl p-4">
+                        <div class="sm:col-span-5">
+                            <label class="block text-[11px] font-bold text-cyan-300 uppercase mb-1">ทีมฝั่งซ้าย (TEAM A)</label>
+                            <select id="h2h-team-a" onchange="renderH2HComparison()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0C1229] border border-cyan-500/50 text-white font-extrabold text-sm focus:outline-none"></select>
+                        </div>
+                        <div class="sm:col-span-1 text-center">
+                            <button type="button" onclick="swapH2HTeams()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-purple-600 text-white text-xs font-bold transition cursor-pointer" title="สลับฝั่งทีม">
+                                <i class="fa-solid fa-right-left"></i>
+                            </button>
+                        </div>
+                        <div class="sm:col-span-5">
+                            <label class="block text-[11px] font-bold text-purple-300 uppercase mb-1">ทีมฝั่งขวา (TEAM B)</label>
+                            <select id="h2h-team-b" onchange="renderH2HComparison()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0C1229] border border-purple-500/50 text-white font-extrabold text-sm focus:outline-none"></select>
+                        </div>
+                    </div>
+
+                    <div id="h2h-result-container" class="space-y-5"></div>
+                </div>
             </div>
         </section>
 
@@ -844,6 +959,7 @@
     </main>
 
     <script>
+        const STORAGE_KEY = 'tsl_ss5_app_state_v2';
         const DEFAULT_TEAMS = [
             'แซม', 'ฟลิม', 'เนส', 'กาน', 'ท้อป',
             'ต่อ', 'ปอ', 'เต้ย', 'นิว', 'เจมส์'
@@ -851,6 +967,9 @@
 
         const TAB_TITLES = {
             overview: 'OVERVIEW & RULES',
+            teams: 'TEAMS & SEASONS',
+            dashboard: 'TEAM DASHBOARD',
+            h2h: 'H2H STATS',
             league: 'LEAGUE STAGE',
             playin: 'PLAY-IN STAGE',
             swiss: 'SWISS STAGE',
@@ -892,6 +1011,13 @@
             activeTab: 'swiss',
             activeWeek: 1,
             teams: [...DEFAULT_TEAMS],
+            seasonProfiles: [
+                {
+                    name: 'Season 5',
+                    teams: [...DEFAULT_TEAMS],
+                    savedAt: 'ค่าเริ่มต้น SS5'
+                }
+            ],
             leagueSeries: [],
             playinSeries: createDefaultPlayIn(),
             swiss: createInitialSwissBracket(),
@@ -918,8 +1044,8 @@
         let audioCtx = null;
         let bgmTimer = null;
         let bgmStep = 0;
+        let deferredInstallPrompt = null;
 
-        // Synthwave / Esports progression (Am -> F -> C -> G)
         const BGM_CHORDS = [
             [220.00, 261.63, 329.63],
             [174.61, 220.00, 261.63],
@@ -927,6 +1053,49 @@
             [196.00, 246.94, 293.66]
         ];
         const BGM_ARP = [0, 1, 2, 1, 2, 1, 0, 1];
+
+        function setupPwaManifest() {
+            const manifest = {
+                name: 'THAI SUPER LEAGUE SS5',
+                short_name: 'TSL SS5',
+                start_url: './',
+                display: 'standalone',
+                background_color: '#070B19',
+                theme_color: '#070B19',
+                icons: []
+            };
+            try {
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = url;
+                document.head.appendChild(link);
+            } catch (e) {}
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                const btn = document.getElementById('install-app-btn');
+                if (btn) btn.classList.remove('hidden');
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                const btn = document.getElementById('install-app-btn');
+                if (btn) btn.classList.add('hidden');
+                showToast('ติดตั้งแอพ THAI SUPER LEAGUE SS5 เรียบร้อยแล้ว');
+            });
+        }
+
+        function triggerInstallPrompt() {
+            if (!deferredInstallPrompt) return;
+            SoundFX.click();
+            deferredInstallPrompt.prompt();
+            deferredInstallPrompt.userChoice.finally(() => {
+                deferredInstallPrompt = null;
+            });
+        }
 
         function getAudioContext() {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1049,7 +1218,7 @@
             soundEnabled = !soundEnabled;
             const label = document.getElementById('sound-toggle-label');
             const icon = document.getElementById('sound-toggle-icon');
-            if (label) label.textContent = soundEnabled ? 'เสียง FX: เปิด' : 'เสียง FX: ปิด';
+            if (label) label.textContent = soundEnabled ? 'FX: เปิด' : 'FX: ปิด';
             if (icon) icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
             if (soundEnabled) SoundFX.save();
             showToast(soundEnabled ? 'เปิดเอฟเฟคเสียงแล้ว' : 'ปิดเอฟเฟคเสียงแล้ว');
@@ -1080,37 +1249,488 @@
             }, 2200);
         }
 
+        function pulseSaveBadge() {
+            const badge = document.getElementById('save-status-badge');
+            if (!badge) return;
+            badge.textContent = 'SAVED';
+            badge.className = 'px-1.5 py-0.5 text-[10px] bg-cyan-500/25 border border-cyan-400/60 rounded text-cyan-200';
+            clearTimeout(pulseSaveBadge._t);
+            pulseSaveBadge._t = setTimeout(() => {
+                badge.textContent = 'AUTO-SAVED';
+                badge.className = 'px-1.5 py-0.5 text-[10px] bg-emerald-500/20 border border-emerald-400/50 rounded text-emerald-300';
+            }, 900);
+        }
+
+        function sanitizeTeamsList(rawList) {
+            const cleaned = (Array.isArray(rawList) ? rawList : [])
+                .map(n => String(n || '').trim())
+                .filter(Boolean);
+            const unique = Array.from(new Set(cleaned));
+            for (let i = 0; unique.length < 10; i++) {
+                const fallback = DEFAULT_TEAMS[i] || `ทีม ${i + 1}`;
+                if (!unique.includes(fallback)) unique.push(fallback);
+            }
+            return unique.slice(0, 10);
+        }
+
+        function normalizeLoadedState(parsed) {
+            if (!parsed || typeof parsed !== 'object') return false;
+            const teams = sanitizeTeamsList(parsed.teams);
+            const profiles = Array.isArray(parsed.seasonProfiles) && parsed.seasonProfiles.length > 0
+                ? parsed.seasonProfiles
+                : [{ name: 'Season 5', teams: [...teams], savedAt: 'บันทึกอัตโนมัติ' }];
+
+            appState = {
+                ...appState,
+                ...parsed,
+                teams,
+                seasonProfiles: profiles,
+                leagueSeries: Array.isArray(parsed.leagueSeries) ? parsed.leagueSeries : [],
+                playinSeries: Array.isArray(parsed.playinSeries) && parsed.playinSeries.length === 2
+                    ? parsed.playinSeries
+                    : createDefaultPlayIn(),
+                swiss: parsed.swiss && Array.isArray(parsed.swiss.r1) ? parsed.swiss : createInitialSwissBracket(),
+                finalSeries: Array.isArray(parsed.finalSeries) && parsed.finalSeries.length === 3
+                    ? parsed.finalSeries
+                    : appState.finalSeries,
+                hallOfFlame: Array.isArray(parsed.hallOfFlame) ? parsed.hallOfFlame : appState.hallOfFlame
+            };
+            return true;
+        }
+
         function saveStateToHash() {
             try {
-                const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
+                const jsonStr = JSON.stringify(appState);
+                localStorage.setItem(STORAGE_KEY, jsonStr);
+                const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
                 history.replaceState(null, '', '#state=' + encoded);
+                pulseSaveBadge();
             } catch (e) {}
         }
 
         function loadStateFromHash() {
             const h = location.hash || '';
-            if (!h.startsWith('#state=')) return;
-            try {
-                const decoded = decodeURIComponent(escape(atob(h.slice(7))));
-                const parsed = JSON.parse(decoded);
-                if (!parsed || typeof parsed !== 'object') return;
-                appState = {
-                    ...appState,
-                    ...parsed,
-                    teams: Array.isArray(parsed.teams) && parsed.teams.length >= 2 ? parsed.teams : [...DEFAULT_TEAMS],
-                    leagueSeries: Array.isArray(parsed.leagueSeries) ? parsed.leagueSeries : [],
-                    playinSeries: Array.isArray(parsed.playinSeries) && parsed.playinSeries.length === 2
-                        ? parsed.playinSeries
-                        : createDefaultPlayIn(),
-                    swiss: parsed.swiss && Array.isArray(parsed.swiss.r1) ? parsed.swiss : createInitialSwissBracket(),
-                    finalSeries: Array.isArray(parsed.finalSeries) && parsed.finalSeries.length === 3
-                        ? parsed.finalSeries
-                        : appState.finalSeries,
-                    hallOfFlame: Array.isArray(parsed.hallOfFlame) ? parsed.hallOfFlame : appState.hallOfFlame
-                };
-            } catch (e) {
-                history.replaceState(null, '', location.pathname);
+            if (h.startsWith('#state=')) {
+                try {
+                    const decoded = decodeURIComponent(escape(atob(h.slice(7))));
+                    const parsed = JSON.parse(decoded);
+                    if (normalizeLoadedState(parsed)) {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                        return;
+                    }
+                } catch (e) {
+                    history.replaceState(null, '', location.pathname);
+                }
             }
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) normalizeLoadedState(JSON.parse(saved));
+            } catch (e) {}
+        }
+
+        function exportStateJson() {
+            SoundFX.save();
+            saveStateToHash();
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `thai-super-league-ss5-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('ส่งออกไฟล์ข้อมูล SS5 (JSON) แล้ว');
+        }
+
+        function handleImportJsonFile(ev) {
+            const file = ev?.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || ''));
+                    if (!normalizeLoadedState(parsed)) {
+                        showToast('ไฟล์ JSON ไม่ถูกต้องครับ');
+                        return;
+                    }
+                    if (!Array.isArray(appState.leagueSeries) || appState.leagueSeries.length !== 45 || hasDuplicateLeagueMatchups()) {
+                        buildLeagueSeries();
+                    }
+                    saveStateToHash();
+                    switchTab(appState.activeTab || 'swiss');
+                    renderAllViews();
+                    SoundFX.drawDone();
+                    showToast('นำเข้าข้อมูล SS5 เรียบร้อยแล้ว');
+                } catch (err) {
+                    showToast('ไม่สามารถอ่านไฟล์ JSON ได้');
+                }
+                ev.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function renderTeamsAndSeasonsPage() {
+            const grid = document.getElementById('team-edit-inputs-grid');
+            if (grid) {
+                grid.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+                    const val = appState.teams[idx] || '';
+                    return `
+                        <div class="flex items-center gap-2.5 bg-[#070B19] border border-indigo-500/35 rounded-xl px-3 py-2">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-extrabold flex items-center justify-center shrink-0">#${idx + 1}</span>
+                            <input type="text" data-team-slot="${idx}" value="${val}" placeholder="ชื่อทีมที่ ${idx + 1}" class="team-slot-input flex-1 bg-transparent text-white text-sm font-bold focus:outline-none">
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const profList = document.getElementById('season-profiles-list');
+            if (profList) {
+                const profiles = Array.isArray(appState.seasonProfiles) ? appState.seasonProfiles : [];
+                if (profiles.length === 0) {
+                    profList.innerHTML = `<div class="text-xs text-slate-400 py-3">ยังไม่มีโปรไฟล์ซีซันที่บันทึกไว้</div>`;
+                } else {
+                    profList.innerHTML = profiles.map((p, i) => `
+                        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#070B19] border border-indigo-500/30">
+                            <div class="min-w-0">
+                                <div class="text-sm font-extrabold text-white truncate">${p.name}</div>
+                                <div class="text-[11px] text-slate-400 truncate">${(p.teams || []).join(' • ')}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="loadSeasonProfile(${i})" class="px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition cursor-pointer">
+                                    โหลด
+                                </button>
+                                <button type="button" onclick="deleteSeasonProfile(${i})" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs transition cursor-pointer" title="ลบโปรไฟล์">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function collectEditedTeamsFromInputs() {
+            const inputs = Array.from(document.querySelectorAll('.team-slot-input'));
+            const raw = inputs.map(el => el.value.trim());
+            const nonEmpty = raw.filter(Boolean);
+            const unique = Array.from(new Set(nonEmpty));
+            for (let i = 0; unique.length < 10; i++) {
+                const candidate = raw[i] || DEFAULT_TEAMS[i] || `ทีม ${i + 1}`;
+                if (!unique.includes(candidate)) unique.push(candidate);
+            }
+            return unique.slice(0, 10);
+        }
+
+        function applyEditedTeamsAndRebuildLeague() {
+            appState.teams = collectEditedTeamsFromInputs();
+            buildLeagueSeries();
+            appState.playinSeries = createDefaultPlayIn();
+            appState.swiss = createInitialSwissBracket();
+            saveStateToHash();
+            renderAllViews();
+            SoundFX.drawDone();
+            showToast('อัปเดตรายชื่อ 10 ทีมและสร้างตารางลีกใหม่แล้ว');
+        }
+
+        function resetDefaultTeamsList() {
+            SoundFX.click();
+            appState.teams = [...DEFAULT_TEAMS];
+            renderTeamsAndSeasonsPage();
+            showToast('คืนค่ารายชื่อ 10 ทีมเริ่มต้นแล้ว (กด "บันทึกรายชื่อ" เพื่อสร้างตารางลีกใหม่)');
+        }
+
+        function applyBulkTeamsTextarea() {
+            const ta = document.getElementById('bulk-teams-textarea');
+            if (!ta) return;
+            const lines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            if (lines.length < 2) {
+                showToast('กรุณาวางรายชื่ออย่างน้อย 2 บรรทัดครับ');
+                return;
+            }
+            appState.teams = sanitizeTeamsList(lines);
+            renderTeamsAndSeasonsPage();
+            SoundFX.save();
+            showToast('นำเข้ารายชื่อลงช่องแก้ไขเรียบร้อยแล้ว');
+        }
+
+        function saveCurrentSeasonProfile() {
+            const nameInput = document.getElementById('season-profile-name');
+            const name = (nameInput?.value || '').trim() || `Season ${appState.seasonProfiles.length + 1}`;
+            const currentTeams = collectEditedTeamsFromInputs();
+            appState.teams = currentTeams;
+
+            const existingIdx = appState.seasonProfiles.findIndex(p => p.name.toLowerCase() === name.toLowerCase());
+            const entry = {
+                name,
+                teams: [...currentTeams],
+                savedAt: new Date().toLocaleDateString('th-TH')
+            };
+            if (existingIdx >= 0) appState.seasonProfiles[existingIdx] = entry;
+            else appState.seasonProfiles.unshift(entry);
+
+            saveStateToHash();
+            renderTeamsAndSeasonsPage();
+            SoundFX.save();
+            showToast(`บันทึกโปรไฟล์ "${name}" แล้ว`);
+        }
+
+        function loadSeasonProfile(index) {
+            const p = appState.seasonProfiles[index];
+            if (!p) return;
+            appState.teams = sanitizeTeamsList(p.teams);
+            const nameInput = document.getElementById('season-profile-name');
+            if (nameInput) nameInput.value = p.name;
+            buildLeagueSeries();
+            appState.playinSeries = createDefaultPlayIn();
+            appState.swiss = createInitialSwissBracket();
+            saveStateToHash();
+            renderAllViews();
+            SoundFX.drawDone();
+            showToast(`โหลดโปรไฟล์ "${p.name}" เรียบร้อย`);
+        }
+
+        function deleteSeasonProfile(index) {
+            SoundFX.reset();
+            appState.seasonProfiles.splice(index, 1);
+            saveStateToHash();
+            renderTeamsAndSeasonsPage();
+            showToast('ลบโปรไฟล์ซีซันแล้ว');
+        }
+
+        function collectAllSeriesForTeam(teamName) {
+            const items = [];
+            appState.leagueSeries.forEach(s => {
+                if (s.t1 === teamName || s.t2 === teamName) {
+                    items.push({ stage: `League W${s.week}`, series: s });
+                }
+            });
+            appState.playinSeries.forEach(s => {
+                if (s.t1 === teamName || s.t2 === teamName) {
+                    items.push({ stage: 'Play-In', series: s });
+                }
+            });
+            Object.entries(appState.swiss).forEach(([key, list]) => {
+                list.forEach(s => {
+                    if (s.t1 === teamName || s.t2 === teamName) {
+                        items.push({ stage: `Swiss (${key.toUpperCase()})`, series: s });
+                    }
+                });
+            });
+            appState.finalSeries.forEach(s => {
+                if (s.t1 === teamName || s.t2 === teamName) {
+                    items.push({ stage: 'Final Four', series: s });
+                }
+            });
+            return items;
+        }
+
+        function renderTeamDashboard() {
+            const select = document.getElementById('dashboard-team-select');
+            const container = document.getElementById('team-dashboard-content');
+            if (!select || !container) return;
+
+            const prevVal = select.value;
+            select.innerHTML = appState.teams.map(t => `<option value="${t}">${t}</option>`).join('');
+            const selectedTeam = (prevVal && appState.teams.includes(prevVal)) ? prevVal : appState.teams[0];
+            select.value = selectedTeam;
+
+            const { rows } = computeStandings();
+            const rankIdx = rows.findIndex(r => r.team === selectedTeam);
+            const leagueRow = rankIdx >= 0 ? rows[rankIdx] : { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 };
+            const rankNum = rankIdx >= 0 ? rankIdx + 1 : '-';
+
+            const { qual20, elim02, qual21, elim12 } = propagateSwissBracket();
+            let swissStatus = 'ยังไม่อยู่ในสาย Swiss';
+            if (qual20.includes(selectedTeam)) swissStatus = 'ผ่านเข้ารอบ 4 ทีมสุดท้าย (สถิติ 2-0)';
+            else if (qual21.includes(selectedTeam)) swissStatus = 'ผ่านเข้ารอบ 4 ทีมสุดท้าย (สถิติ 2-1)';
+            else if (elim02.includes(selectedTeam)) swissStatus = 'ตกรอบ Swiss (สถิติ 0-2)';
+            else if (elim12.includes(selectedTeam)) swissStatus = 'ตกรอบ Swiss (สถิติ 1-2)';
+            else {
+                const inSw = Object.values(appState.swiss).flat().some(s => s.t1 === selectedTeam || s.t2 === selectedTeam);
+                if (inSw) swissStatus = 'กำลังแข่งขันในสาย Swiss Stage';
+            }
+
+            const titlesCount = getTitleCountByTeam(selectedTeam);
+            const allTeamMatches = collectAllSeriesForTeam(selectedTeam);
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-[#070B19] border border-cyan-500/40">
+                        <div class="text-[11px] font-bold text-cyan-300 uppercase">อันดับรอบลีก</div>
+                        <div class="font-esports text-4xl font-bold text-white mt-1">#${rankNum} <span class="text-lg text-cyan-300">(${leagueRow.pts} PTS)</span></div>
+                        <div class="text-xs text-slate-400 mt-1">W ${leagueRow.w} • D ${leagueRow.d} • L ${leagueRow.l}</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#070B19] border border-purple-500/40">
+                        <div class="text-[11px] font-bold text-purple-300 uppercase">ประตูได้-เสีย (ลีก)</div>
+                        <div class="font-esports text-4xl font-bold text-white mt-1">${leagueRow.gf} : ${leagueRow.ga}</div>
+                        <div class="text-xs text-slate-400 mt-1">ผลต่าง GD: <span class="font-bold text-white">${leagueRow.gd > 0 ? '+' + leagueRow.gd : leagueRow.gd}</span></div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#070B19] border border-indigo-500/40">
+                        <div class="text-[11px] font-bold text-indigo-300 uppercase">สถานะ SWISS STAGE</div>
+                        <div class="text-sm font-extrabold text-white mt-2 leading-snug">${swissStatus}</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#070B19] border border-amber-400/45">
+                        <div class="text-[11px] font-bold text-amber-300 uppercase">แชมป์สะสม (HALL OF FLAME)</div>
+                        <div class="font-esports text-4xl font-bold text-amber-300 mt-1">${titlesCount} <span class="text-base text-white">สมัย</span></div>
+                        <div class="text-xs text-slate-400 mt-1">รวม Series ทั้งหมด ${allTeamMatches.length} คู่</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-esports text-2xl font-bold text-white uppercase mb-3">
+                        <i class="fa-solid fa-list-check text-cyan-400 mr-1"></i> ประวัติการแข่งขันทั้งหมดของ ${selectedTeam}
+                    </h3>
+                    <div class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+                        ${allTeamMatches.map(({ stage, series }) => {
+                            const out = getSeriesOutcome(series);
+                            const isT1 = series.t1 === selectedTeam;
+                            const opp = isT1 ? series.t2 : series.t1;
+                            const myLegs = isT1 ? out.legs1 : out.legs2;
+                            const oppLegs = isT1 ? out.legs2 : out.legs1;
+                            let resLabel = 'รอแข่ง';
+                            let resCls = 'bg-slate-800 text-slate-300';
+                            if (out.played) {
+                                if (out.winnerName === selectedTeam) {
+                                    resLabel = 'ชนะ';
+                                    resCls = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                                } else if (out.loserName === selectedTeam) {
+                                    resLabel = 'แพ้';
+                                    resCls = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
+                                } else {
+                                    resLabel = 'เสมอ 1-1';
+                                    resCls = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                                }
+                            }
+                            return `
+                                <div onclick="openSeriesModal('${series.id}')" class="apl-match-row rounded-xl px-4 py-3 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-2 cursor-pointer">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[11px] font-bold shrink-0">${stage}</span>
+                                        <span class="text-sm font-extrabold text-white truncate">พบกับ ${opp}</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="font-esports text-xl font-bold text-cyan-300">${out.played ? `${myLegs} - ${oppLegs}` : 'VS'}</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${resCls}">${resLabel}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function swapH2HTeams() {
+            const a = document.getElementById('h2h-team-a');
+            const b = document.getElementById('h2h-team-b');
+            if (!a || !b) return;
+            SoundFX.click();
+            const tmp = a.value;
+            a.value = b.value;
+            b.value = tmp;
+            renderH2HComparison();
+        }
+
+        function renderH2HComparison() {
+            const selA = document.getElementById('h2h-team-a');
+            const selB = document.getElementById('h2h-team-b');
+            const box = document.getElementById('h2h-result-container');
+            if (!selA || !selB || !box) return;
+
+            const prevA = selA.value;
+            const prevB = selB.value;
+            const opts = appState.teams.map(t => `<option value="${t}">${t}</option>`).join('');
+            selA.innerHTML = opts;
+            selB.innerHTML = opts;
+
+            const teamA = (prevA && appState.teams.includes(prevA)) ? prevA : appState.teams[0];
+            let teamB = (prevB && appState.teams.includes(prevB)) ? prevB : (appState.teams[1] || appState.teams[0]);
+            if (teamA === teamB && appState.teams.length > 1) {
+                teamB = appState.teams.find(t => t !== teamA) || teamA;
+            }
+            selA.value = teamA;
+            selB.value = teamB;
+
+            if (teamA === teamB) {
+                box.innerHTML = `<div class="p-6 rounded-xl bg-[#070B19] border border-amber-400/40 text-center text-sm text-amber-200">กรุณาเลือก 2 ทีมที่แตกต่างกันเพื่อเปรียบเทียบสถิติ H2H</div>`;
+                return;
+            }
+
+            const allMatches = [
+                ...appState.leagueSeries.map(s => ({ stage: `League W${s.week}`, s })),
+                ...appState.playinSeries.map(s => ({ stage: 'Play-In', s })),
+                ...Object.entries(appState.swiss).flatMap(([k, list]) => list.map(s => ({ stage: `Swiss (${k.toUpperCase()})`, s }))),
+                ...appState.finalSeries.map(s => ({ stage: 'Final Four', s }))
+            ];
+
+            const headToHead = allMatches.filter(({ s }) =>
+                (s.t1 === teamA && s.t2 === teamB) || (s.t1 === teamB && s.t2 === teamA)
+            );
+
+            let winA = 0, winB = 0, drawSeries = 0, gfA = 0, gfB = 0, ggA = 0, ggB = 0;
+
+            headToHead.forEach(({ s }) => {
+                const out = getSeriesOutcome(s);
+                const aIsT1 = s.t1 === teamA;
+                gfA += aIsT1 ? out.gf1 : out.gf2;
+                gfB += aIsT1 ? out.gf2 : out.gf1;
+
+                if (!s.week && s.gg) {
+                    const ggWonByA = (aIsT1 && s.gg === 't1') || (!aIsT1 && s.gg === 't2');
+                    if (ggWonByA) ggA++; else ggB++;
+                }
+
+                if (!out.played) return;
+                if (out.winnerName === teamA) winA++;
+                else if (out.winnerName === teamB) winB++;
+                else drawSeries++;
+            });
+
+            box.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center bg-[#070B19] border border-indigo-500/35 rounded-2xl p-5 text-center">
+                    <div>
+                        <div class="text-xs font-bold text-cyan-400 uppercase">TEAM A</div>
+                        <div class="font-esports text-4xl font-bold text-white">${teamA}</div>
+                        <div class="font-esports text-5xl font-bold text-emerald-400 mt-1">${winA} <span class="text-base text-slate-300">SERIES WIN</span></div>
+                        <div class="text-xs text-slate-400 mt-1">ประตูรวม: <strong class="text-white">${gfA}</strong> • ชนะ GG: <strong class="text-amber-300">${ggA}</strong></div>
+                    </div>
+                    <div class="space-y-2 py-2">
+                        <div class="inline-block px-3 py-1 rounded-full bg-purple-600/30 border border-purple-400/50 text-xs font-extrabold text-purple-200">
+                            พบกันทั้งหมด ${headToHead.length} SERIES
+                        </div>
+                        <div class="text-xs text-slate-300">เสมอ 1-1: <strong class="text-amber-300">${drawSeries}</strong> Series</div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-purple-400 uppercase">TEAM B</div>
+                        <div class="font-esports text-4xl font-bold text-white">${teamB}</div>
+                        <div class="font-esports text-5xl font-bold text-cyan-400 mt-1">${winB} <span class="text-base text-slate-300">SERIES WIN</span></div>
+                        <div class="text-xs text-slate-400 mt-1">ประตูรวม: <strong class="text-white">${gfB}</strong> • ชนะ GG: <strong class="text-amber-300">${ggB}</strong></div>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h3 class="font-esports text-2xl font-bold text-white uppercase">ประวัติการพบกันระหว่าง ${teamA} vs ${teamB}</h3>
+                    ${headToHead.length === 0
+                        ? `<div class="p-4 rounded-xl bg-[#070B19] border border-indigo-500/25 text-xs text-slate-400">ยังไม่มีประวัติคู่พบกันของทั้งสองทีมในระบบ</div>`
+                        : headToHead.map(({ stage, s }) => {
+                            const out = getSeriesOutcome(s);
+                            const aIsT1 = s.t1 === teamA;
+                            const legsA = aIsT1 ? out.legs1 : out.legs2;
+                            const legsB = aIsT1 ? out.legs2 : out.legs1;
+                            return `
+                                <div onclick="openSeriesModal('${s.id}')" class="apl-match-row rounded-xl px-4 py-3 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-2 cursor-pointer">
+                                    <span class="px-2.5 py-0.5 rounded bg-purple-600/30 border border-purple-400/40 text-purple-200 text-xs font-bold">${stage}</span>
+                                    <div class="font-extrabold text-sm text-white">
+                                        <span class="${out.winnerName === teamA ? 'text-emerald-300' : ''}">${teamA}</span>
+                                        <span class="mx-2 font-esports text-xl text-cyan-300">${out.played ? `${legsA} - ${legsB}` : 'VS'}</span>
+                                        <span class="${out.winnerName === teamB ? 'text-emerald-300' : ''}">${teamB}</span>
+                                    </div>
+                                    <span class="text-xs text-slate-400">${out.played ? (out.winnerName ? `${out.winnerName} ชนะ` : 'เสมอ 1-1') : 'รอผล'}</span>
+                                </div>
+                            `;
+                        }).join('')
+                    }
+                </div>
+            `;
         }
 
         function shuffleArray(arr) {
@@ -2070,6 +2690,9 @@
             }
 
             setHtml('finalfour-grid', appState.finalSeries.map(s => renderSeriesRowCard(s)).join(''));
+            renderTeamsAndSeasonsPage();
+            renderTeamDashboard();
+            renderH2HComparison();
             renderHallOfFlame();
         }
 
@@ -2089,14 +2712,15 @@
 
             const drawBar = document.getElementById('matchup-draw-bar');
             if (drawBar) {
-                drawBar.classList.toggle('hidden', validTab === 'hallofflame');
+                const showDraw = ['league', 'playin', 'swiss', 'finalfour'].includes(validTab);
+                drawBar.classList.toggle('hidden', !showDraw);
             }
 
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
                 const isAct = btn.dataset.tab === validTab;
                 btn.className = isAct
-                    ? 'nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25'
-                    : 'nav-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer bg-[#0C1229]/90 text-slate-300 border border-indigo-500/30 hover:border-cyan-400/60 hover:text-white';
+                    ? 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25'
+                    : 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition flex items-center gap-2 cursor-pointer bg-[#0C1229]/90 text-slate-300 border border-indigo-500/30 hover:border-cyan-400/60 hover:text-white';
             });
 
             document.querySelectorAll('.tab-panel').forEach(panel => {
@@ -2132,12 +2756,14 @@
             };
             document.getElementById('confirm-ok').onclick = () => {
                 SoundFX.reset();
+                localStorage.removeItem(STORAGE_KEY);
                 history.replaceState(null, '', location.pathname);
                 location.reload();
             };
         }
 
         function initApp() {
+            setupPwaManifest();
             loadStateFromHash();
             if (!Array.isArray(appState.leagueSeries) || appState.leagueSeries.length !== 45 || hasDuplicateLeagueMatchups()) {
                 buildLeagueSeries();
