@@ -743,6 +743,19 @@
                 </div>
                 <div id="playin-matches-grid" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-5"></div>
             </div>
+
+            <div class="apl-bracket-box border-2 border-[#9D00FF]/75 rounded-2xl overflow-hidden">
+                <div class="apl-header-purple px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                        <i class="fa-solid fa-shield-check mr-1"></i> TEAMS WAITING IN SWISS STAGE • ทีมที่เข้าไปรอใน SWISS STAGE แล้ว
+                    </span>
+                    <button type="button" onclick="switchTab('swiss')" class="px-3.5 py-1.5 rounded-lg bg-slate-950/75 hover:bg-slate-950 text-xs font-extrabold text-purple-200 border border-purple-300/40 transition flex items-center gap-1.5 cursor-pointer hide-in-poster">
+                        <span>ไปที่ผัง SWISS STAGE</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div id="playin-swiss-waiting-content" class="p-5 space-y-4"></div>
+            </div>
         </section>
 
         <!-- TAB 3: SWISS STAGE -->
@@ -1367,6 +1380,65 @@
                 ev.target.value = '';
             };
             reader.readAsText(file);
+        }
+
+        function renderPlayInSwissWaiting() {
+            const container = document.getElementById('playin-swiss-waiting-content');
+            if (!container) return;
+
+            const { rows, completedCount } = computeStandings();
+            const top6Teams = completedCount > 0
+                ? rows.slice(0, 6).map(r => r.team)
+                : appState.teams.slice(0, 6);
+
+            const piOut0 = getSeriesOutcome(appState.playinSeries[0]);
+            const piOut1 = getSeriesOutcome(appState.playinSeries[1]);
+            const winA = piOut0.played && piOut0.winnerName ? piOut0.winnerName : null;
+            const winB = piOut1.played && piOut1.winnerName ? piOut1.winnerName : null;
+
+            const waitingSlots = [
+                ...top6Teams.map((team, idx) => ({
+                    seed: `SEED #${idx + 1}`,
+                    team,
+                    statusLabel: completedCount > 0 ? 'อันดับ 1-6 ลีก (เข้ารอบแล้ว)' : 'รอสรุปลีก / รายชื่อเริ่มต้น',
+                    ready: true
+                })),
+                {
+                    seed: 'PLAY-IN A',
+                    team: winA || 'รอผลคู่เพลย์อิน A',
+                    statusLabel: winA ? `ชนะ ${appState.playinSeries[0].t1} vs ${appState.playinSeries[0].t2}` : `${appState.playinSeries[0].t1} vs ${appState.playinSeries[0].t2}`,
+                    ready: Boolean(winA)
+                },
+                {
+                    seed: 'PLAY-IN B',
+                    team: winB || 'รอผลคู่เพลย์อิน B',
+                    statusLabel: winB ? `ชนะ ${appState.playinSeries[1].t1} vs ${appState.playinSeries[1].t2}` : `${appState.playinSeries[1].t1} vs ${appState.playinSeries[1].t2}`,
+                    ready: Boolean(winB)
+                }
+            ];
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    ${waitingSlots.map((slot) => `
+                        <div class="rounded-xl p-3.5 bg-[#070B19]/95 border ${slot.ready ? 'border-emerald-400/55' : 'border-amber-400/45'} flex flex-col justify-between gap-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${slot.ready ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-300 border border-amber-400/40'}">
+                                    ${slot.seed}
+                                </span>
+                                <span class="text-[10px] font-bold ${slot.ready ? 'text-emerald-300' : 'text-amber-300'}">
+                                    ${slot.ready ? '<i class="fa-solid fa-circle-check mr-1"></i>พร้อมเข้าสาย' : '<i class="fa-solid fa-hourglass-half mr-1"></i>รอลุ้น'}
+                                </span>
+                            </div>
+                            <div class="font-esports text-3xl font-bold tracking-wider text-white leading-none truncate">
+                                ${slot.team}
+                            </div>
+                            <div class="text-[11px] text-slate-400 truncate">
+                                ${slot.statusLabel}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
         }
 
         function renderTeamsAndSeasonsPage() {
@@ -2663,6 +2735,7 @@
 
             const playinGrid = document.getElementById('playin-matches-grid');
             if (playinGrid) playinGrid.innerHTML = appState.playinSeries.map(s => renderSeriesRowCard(s)).join('');
+            renderPlayInSwissWaiting();
 
             const setHtml = (id, html) => {
                 const el = document.getElementById(id);
