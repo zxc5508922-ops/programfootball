@@ -169,9 +169,7 @@
         }
 
         @media (min-width: 1024px) {
-            .swiss-conn-right {
-                position: relative;
-            }
+            .swiss-conn-right { position: relative; }
             .swiss-conn-right::after {
                 content: "";
                 position: absolute;
@@ -181,9 +179,7 @@
                 height: 2px;
                 background: rgba(0, 168, 255, 0.55);
             }
-            .swiss-conn-left {
-                position: relative;
-            }
+            .swiss-conn-left { position: relative; }
             .swiss-conn-left::before {
                 content: "";
                 position: absolute;
@@ -193,9 +189,7 @@
                 height: 2px;
                 background: rgba(157, 0, 255, 0.55);
             }
-            .final-conn-right {
-                position: relative;
-            }
+            .final-conn-right { position: relative; }
             .final-conn-right::after {
                 content: "";
                 position: absolute;
@@ -205,9 +199,7 @@
                 height: 2px;
                 background: rgba(255, 215, 0, 0.65);
             }
-            .final-conn-left {
-                position: relative;
-            }
+            .final-conn-left { position: relative; }
             .final-conn-left::before {
                 content: "";
                 position: absolute;
@@ -241,6 +233,13 @@
             100% { box-shadow: none; }
         }
 
+        @keyframes epicMomentFX {
+            0% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 215, 0, 0); border-color: #FFD700; }
+            30% { transform: scale(1.015); box-shadow: 0 0 42px rgba(255, 215, 0, 0.9), 0 0 24px rgba(255, 69, 0, 0.75); }
+            70% { transform: scale(1.005); box-shadow: 0 0 28px rgba(157, 0, 255, 0.75); }
+            100% { transform: scale(1); box-shadow: none; }
+        }
+
         @keyframes flamePulse {
             0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 10px rgba(255, 180, 0, 0.65)); }
             50% { transform: scale(1.07) translateY(-2px); filter: drop-shadow(0 0 18px rgba(255, 90, 0, 0.9)); }
@@ -248,6 +247,17 @@
 
         .flame-icon-anim { animation: flamePulse 2.2s ease-in-out infinite; }
         .fx-flash-card { animation: scoreFlashFX 0.95s ease-out; }
+        .fx-epic-card { animation: epicMomentFX 1.45s ease-out; }
+
+        .poster-916-frame {
+            width: 100%;
+            max-width: 390px;
+            aspect-ratio: 9 / 16;
+            background:
+                radial-gradient(circle at 80% 15%, rgba(157, 0, 255, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 20% 85%, rgba(0, 168, 255, 0.3) 0%, transparent 50%),
+                linear-gradient(165deg, #060916 0%, #110F2E 55%, #1E0D3B 100%);
+        }
 
         body.poster-mode .hide-in-poster { display: none !important; }
         body.poster-mode .poster-only-banner { display: flex !important; }
@@ -279,6 +289,68 @@
         <button type="button" onclick="togglePosterMode()" class="px-3.5 py-1 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition cursor-pointer">
             ออกจากโหมดแคปภาพ
         </button>
+    </div>
+
+    <!-- 9:16 POSTER EXPORT MODAL -->
+    <div id="poster-916-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-[#0C1229] border-2 border-purple-500/60 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-[0_0_50px_rgba(157,0,255,0.35)] my-auto">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-purple-300">9:16 PORTRAIT POSTER • สำหรับส่งลงกลุ่ม</div>
+                    <h3 class="text-xl font-extrabold text-white">การ์ดสรุปแนวตั้ง 9:16</h3>
+                </div>
+                <button type="button" onclick="closePoster916Modal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="ปิดหน้าต่างโปสเตอร์">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-cyan-300 mb-1.5">เลือกรูปแบบการ์ด 9:16</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="poster-mode-standings" onclick="setPoster916Type('standings')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 cursor-pointer">
+                                ตารางคะแนนลีก
+                            </button>
+                            <button type="button" id="poster-mode-swiss" onclick="setPoster916Type('swiss')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">
+                                สาย Swiss & Final
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-[#070B19] border border-indigo-500/30 text-xs text-slate-300 space-y-2">
+                        <div class="font-bold text-amber-300"><i class="fa-solid fa-wand-sparkles"></i> วิธีแคปภาพให้เนียนที่สุด:</div>
+                        <p>กดปุ่ม <strong>"ซ่อนกรอบหน้าต่าง (แคป 9:16)"</strong> ด้านล่าง แล้วใช้เครื่องมือแคปภาพกรอบ 9:16 ส่งลงกลุ่มไลน์/เฟซบุ๊กได้ทันที หรือกดปุ่ม <strong>"ดาวน์โหลด PNG"</strong> เพื่อเซฟเป็นรูปภาพ</p>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <button type="button" onclick="downloadPoster916Png()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-extrabold shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-download"></i> ดาวน์โหลดรูปภาพ PNG (9:16)
+                        </button>
+                        <button type="button" onclick="enterClean916CapMode()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-expand"></i> ซ่อนกรอบหน้าต่างเพื่อแคป 9:16
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 flex justify-center">
+                    <div id="poster-916-card" class="poster-916-frame rounded-3xl border-2 border-cyan-400/60 p-5 flex flex-col justify-between shadow-2xl relative overflow-hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLEAN 9:16 STANDALONE CAP OVERLAY -->
+    <div id="clean-916-overlay" class="fixed inset-0 z-50 hidden bg-[#050711] flex-col items-center justify-center p-4">
+        <div id="clean-916-stage" class="poster-916-frame rounded-3xl border-2 border-cyan-400/60 p-5 flex flex-col justify-between shadow-2xl"></div>
+        <div class="mt-4 flex items-center gap-3">
+            <button type="button" onclick="downloadPoster916Png()" class="px-4 py-2 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+                <i class="fa-solid fa-download"></i> เซฟ PNG
+            </button>
+            <button type="button" onclick="exitClean916CapMode()" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600 cursor-pointer">
+                ออกจากหน้าแคป 9:16
+            </button>
+        </div>
     </div>
 
     <!-- SERIES SCORE MODAL -->
@@ -395,17 +467,25 @@
                         <i class="fa-solid fa-download"></i>
                         <span>ติดตั้งแอพ</span>
                     </button>
+                    <button id="undo-btn" type="button" onclick="undoLastAction()" disabled class="px-3 py-2 rounded-xl bg-slate-900/90 text-slate-500 border border-slate-700/60 text-xs font-bold transition flex items-center gap-1.5 cursor-not-allowed" title="ย้อนกลับ 1 ขั้นล่าสุด">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span class="hidden sm:inline">ย้อนกลับ</span>
+                    </button>
+                    <button type="button" onclick="openPoster916Modal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white border border-purple-300/40 text-xs font-extrabold shadow-lg transition flex items-center gap-1.5 cursor-pointer" title="การ์ดสรุปแนวตั้ง 9:16">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <span class="hidden sm:inline">9:16</span>
+                    </button>
                     <button type="button" onclick="exportStateJson()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-indigo-950/70 text-indigo-200 border border-indigo-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="ส่งออกไฟล์ JSON">
                         <i class="fa-solid fa-file-export"></i>
-                        <span class="hidden sm:inline">ส่งออก</span>
+                        <span class="hidden md:inline">ส่งออก</span>
                     </button>
                     <button type="button" onclick="document.getElementById('import-json-input')?.click()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-indigo-950/70 text-indigo-200 border border-indigo-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="นำเข้าไฟล์ JSON">
                         <i class="fa-solid fa-file-import"></i>
-                        <span class="hidden sm:inline">นำเข้า</span>
+                        <span class="hidden md:inline">นำเข้า</span>
                     </button>
                     <button type="button" onclick="copyShareLink()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white border border-cyan-300/40 text-xs font-bold shadow-lg shadow-cyan-500/25 transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-share-nodes"></i>
-                        <span class="hidden md:inline">แชร์ลิงก์</span>
+                        <span class="hidden xl:inline">แชร์ลิงก์</span>
                     </button>
                     <button id="music-toggle-btn" type="button" onclick="toggleMusicBGM()" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-purple-950/70 text-purple-300 border border-purple-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                         <i id="music-toggle-icon" class="fa-solid fa-music"></i>
@@ -415,7 +495,7 @@
                         <i id="sound-toggle-icon" class="fa-solid fa-volume-high"></i>
                         <span id="sound-toggle-label" class="hidden xl:inline">FX: เปิด</span>
                     </button>
-                    <button type="button" onclick="togglePosterMode()" class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white border border-purple-400/40 text-xs font-bold shadow-lg transition flex items-center gap-1.5 cursor-pointer" title="ซ่อนปุ่มควบคุม">
+                    <button type="button" onclick="togglePosterMode()" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-950/70 text-slate-200 border border-indigo-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="ซ่อนปุ่มควบคุม">
                         <i class="fa-solid fa-camera"></i>
                     </button>
                     <button type="button" onclick="confirmResetAll()" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/80 text-rose-400 border border-rose-500/30 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer" title="รีเซ็ต">
@@ -454,13 +534,16 @@
                 </button>
             </nav>
 
-            <!-- MATCHUP DRAW BAR -->
+            <!-- MATCHUP DRAW BAR + ROUND COMPLETENESS CHECK -->
             <div id="matchup-draw-bar" class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#0B1126]/95 border border-cyan-500/35 hide-in-poster">
-                <div id="draw-banner-info" class="text-xs text-slate-200 flex items-center gap-2">
-                    <i class="fa-solid fa-dice text-amber-400"></i>
-                    <span><strong>ระบบสุ่มจับคู่:</strong> ห้ามเจอตัวเอง • ไม่ซ้ำหน้าในรอบเดียว • กันคู่ที่เคยเจอกันแล้วอัตโนมัติ</span>
+                <div class="space-y-0.5 min-w-0 flex-1">
+                    <div id="draw-banner-info" class="text-xs text-slate-200 flex items-center gap-2 truncate">
+                        <i class="fa-solid fa-dice text-amber-400 shrink-0"></i>
+                        <span class="truncate"><strong>ระบบสุ่มจับคู่:</strong> ห้ามเจอตัวเอง • ไม่ซ้ำหน้าในรอบเดียว • กันคู่ที่เคยเจอกันแล้วอัตโนมัติ</span>
+                    </div>
+                    <div id="round-completeness-banner" class="text-[11px] font-semibold text-cyan-300 flex items-center gap-1.5"></div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
                     <button type="button" onclick="drawCurrentTabMatches()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 text-xs font-extrabold shadow transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-shuffle"></i> สุ่มจับคู่รอบนี้
                     </button>
@@ -917,7 +1000,7 @@
             </div>
         </section>
 
-        <!-- TAB 4: FINAL FOUR (HYBRID 1 + 2 + 4, WITH GG) -->
+        <!-- TAB 4: FINAL FOUR -->
         <section id="tab-finalfour" class="tab-panel hidden space-y-6">
             <div class="apl-bracket-box border-2 border-[#FFD700]/75 rounded-2xl overflow-hidden">
                 <div class="apl-header-gold px-5 py-3 flex flex-wrap items-center justify-between gap-2">
@@ -930,18 +1013,12 @@
                 </div>
 
                 <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                    <!-- 1: Left Bracket (SEMIFINAL 1 & SEMIFINAL 2) -->
                     <div class="lg:col-span-4 final-conn-right space-y-4" id="finalfour-semis-col"></div>
-
-                    <!-- 2: Center Stage (GRAND FINAL) -->
                     <div class="lg:col-span-5 final-conn-right final-conn-left" id="finalfour-gf-stage"></div>
-
-                    <!-- 2: Right Pedestal (CHAMPION STAGE) -->
                     <div class="lg:col-span-3 final-conn-left" id="finalfour-champion-pedestal"></div>
                 </div>
             </div>
 
-            <!-- 4: Bottom Summary Table (4-Team Path Matrix) -->
             <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
                 <div class="apl-header-blue px-5 py-3 flex flex-wrap items-center justify-between gap-2">
                     <span class="font-esports text-2xl font-bold tracking-wider text-white uppercase">
@@ -1107,6 +1184,10 @@
             ]
         };
 
+        let undoHistory = [];
+        let dashboardFilter = 'all';
+        let poster916Type = 'standings';
+
         let modalTarget = null;
         let modalGGValue = '';
         let soundEnabled = true;
@@ -1123,6 +1204,54 @@
             [196.00, 246.94, 293.66]
         ];
         const BGM_ARP = [0, 1, 2, 1, 2, 1, 0, 1];
+
+        function snapshotForUndo() {
+            const copy = {
+                activeTab: appState.activeTab,
+                activeWeek: appState.activeWeek,
+                teams: [...appState.teams],
+                leagueSeries: JSON.parse(JSON.stringify(appState.leagueSeries)),
+                playinSeries: JSON.parse(JSON.stringify(appState.playinSeries)),
+                swiss: JSON.parse(JSON.stringify(appState.swiss)),
+                finalSeries: JSON.parse(JSON.stringify(appState.finalSeries)),
+                hallOfFlame: JSON.parse(JSON.stringify(appState.hallOfFlame || []))
+            };
+            undoHistory.push(JSON.stringify(copy));
+            if (undoHistory.length > 15) undoHistory.shift();
+            updateUndoButtonUI();
+        }
+
+        function updateUndoButtonUI() {
+            const btn = document.getElementById('undo-btn');
+            if (!btn) return;
+            const canUndo = undoHistory.length > 0;
+            btn.disabled = !canUndo;
+            btn.className = canUndo
+                ? 'px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/60 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer'
+                : 'px-3 py-2 rounded-xl bg-slate-900/90 text-slate-500 border border-slate-700/60 text-xs font-bold transition flex items-center gap-1.5 cursor-not-allowed';
+        }
+
+        function undoLastAction() {
+            if (undoHistory.length === 0) return;
+            const prevJson = undoHistory.pop();
+            try {
+                const prev = JSON.parse(prevJson);
+                appState.activeTab = prev.activeTab || appState.activeTab;
+                appState.activeWeek = prev.activeWeek || appState.activeWeek;
+                appState.teams = sanitizeTeamsList(prev.teams);
+                appState.leagueSeries = Array.isArray(prev.leagueSeries) ? prev.leagueSeries : appState.leagueSeries;
+                appState.playinSeries = Array.isArray(prev.playinSeries) ? prev.playinSeries : appState.playinSeries;
+                appState.swiss = prev.swiss || appState.swiss;
+                appState.finalSeries = Array.isArray(prev.finalSeries) ? prev.finalSeries : appState.finalSeries;
+                appState.hallOfFlame = Array.isArray(prev.hallOfFlame) ? prev.hallOfFlame : appState.hallOfFlame;
+                updateUndoButtonUI();
+                saveStateToHash();
+                switchTab(appState.activeTab);
+                renderAllViews();
+                SoundFX.save();
+                showToast('ย้อนกลับการแก้ไขล่าสุด 1 ขั้นเรียบร้อยแล้ว');
+            } catch (e) {}
+        }
 
         function setupPwaManifest() {
             const manifest = {
@@ -1277,6 +1406,12 @@
                 playTone(659.25, 0.11, 'triangle', 0.08, 0.08);
                 playTone(783.99, 0.18, 'triangle', 0.09, 0.16);
             },
+            epicFanfare() {
+                playTone(523.25, 0.12, 'triangle', 0.09, 0);
+                playTone(659.25, 0.12, 'triangle', 0.09, 0.09);
+                playTone(783.99, 0.14, 'triangle', 0.1, 0.18);
+                playTone(1046.5, 0.28, 'triangle', 0.11, 0.28);
+            },
             save() {
                 playTone(587.33, 0.09, 'sine', 0.08, 0);
                 playTone(880, 0.16, 'sine', 0.08, 0.07);
@@ -1294,29 +1429,41 @@
             showToast(soundEnabled ? 'เปิดเอฟเฟคเสียงแล้ว' : 'ปิดเอฟเฟคเสียงแล้ว');
         }
 
-        function flashMatchCardById(id) {
+        function flashMatchCardById(id, isEpic = false) {
             if (!id) return;
             requestAnimationFrame(() => {
                 const el = document.querySelector(`[data-series-card][onclick*="${id}"]`);
                 if (!el) return;
-                el.classList.remove('fx-flash-card');
+                el.classList.remove('fx-flash-card', 'fx-epic-card');
                 void el.offsetWidth;
-                el.classList.add('fx-flash-card');
+                el.classList.add(isEpic ? 'fx-epic-card' : 'fx-flash-card');
             });
         }
 
-        function showToast(message) {
+        function isEpicSeriesDecision(series, out) {
+            if (!series || !out || !out.played) return false;
+            const hasGG = !series.week && Boolean(series.gg);
+            const isFinalStage = Boolean(series.id && (series.id.startsWith('sf-') || series.id.startsWith('gf-')));
+            const isSwissDecider = Boolean(series.id && series.id.startsWith('sw-11-'));
+            return Boolean(hasGG || isFinalStage || isSwissDecider);
+        }
+
+        function showToast(message, isEpic = false) {
             const box = document.getElementById('toast-container');
             if (!box) return;
             const item = document.createElement('div');
-            item.className = 'px-4 py-2.5 rounded-xl bg-[#0C1229] border border-cyan-400/70 text-xs sm:text-sm font-semibold text-white shadow-xl backdrop-blur-md transition-all';
-            item.innerHTML = `<i class="fa-solid fa-circle-check text-cyan-400 mr-2"></i>${message}`;
+            item.className = isEpic
+                ? 'px-4 py-3 rounded-xl bg-gradient-to-r from-[#241605] via-[#170C2E] to-[#0C1229] border-2 border-amber-400 text-xs sm:text-sm font-extrabold text-amber-200 shadow-[0_0_25px_rgba(255,215,0,0.45)] backdrop-blur-md transition-all'
+                : 'px-4 py-2.5 rounded-xl bg-[#0C1229] border border-cyan-400/70 text-xs sm:text-sm font-semibold text-white shadow-xl backdrop-blur-md transition-all';
+            item.innerHTML = isEpic
+                ? `<i class="fa-solid fa-bolt text-amber-300 mr-2 flame-icon-anim"></i>${message}`
+                : `<i class="fa-solid fa-circle-check text-cyan-400 mr-2"></i>${message}`;
             box.appendChild(item);
             setTimeout(() => {
                 item.style.opacity = '0';
                 item.style.transform = 'translateY(8px)';
                 setTimeout(() => item.remove(), 220);
-            }, 2200);
+            }, isEpic ? 3000 : 2200);
         }
 
         function pulseSaveBadge() {
@@ -1426,6 +1573,8 @@
                     if (!Array.isArray(appState.leagueSeries) || appState.leagueSeries.length !== 45 || hasDuplicateLeagueMatchups()) {
                         buildLeagueSeries();
                     }
+                    undoHistory = [];
+                    updateUndoButtonUI();
                     saveStateToHash();
                     switchTab(appState.activeTab || 'swiss');
                     renderAllViews();
@@ -1443,12 +1592,259 @@
             if (ev) ev.stopPropagation();
             const s = findSeriesById(seriesId);
             if (!s || s.week) return;
-            SoundFX.save();
+            snapshotForUndo();
             s.gg = (s.gg === side) ? '' : side;
             saveStateToHash();
             renderAllViews();
-            flashMatchCardById(seriesId);
-            showToast(s.gg ? `บันทึกโกลเด้นโกลให้ ${s.gg === 't1' ? s.t1 : s.t2}` : 'ยกเลิกโกลเด้นโกลแล้ว');
+            if (s.gg) {
+                SoundFX.epicFanfare();
+                flashMatchCardById(seriesId, true);
+                showToast(`GOLDEN GOAL! ${s.gg === 't1' ? s.t1 : s.t2} คว้าชัยด้วยโกลเด้นโกล`, true);
+            } else {
+                SoundFX.save();
+                flashMatchCardById(seriesId, false);
+                showToast('ยกเลิกโกลเด้นโกลแล้ว');
+            }
+        }
+
+        function renderRoundCompletenessBanner() {
+            const el = document.getElementById('round-completeness-banner');
+            if (!el) return;
+
+            let label = '';
+            let done = 0;
+            let total = 0;
+
+            if (appState.activeTab === 'league') {
+                const wk = appState.leagueSeries.filter(s => s.week === appState.activeWeek);
+                total = wk.length;
+                done = wk.filter(s => getSeriesOutcome(s).played).length;
+                label = `WEEK ${appState.activeWeek}`;
+            } else if (appState.activeTab === 'playin') {
+                total = appState.playinSeries.length;
+                done = appState.playinSeries.filter(s => getSeriesOutcome(s).played).length;
+                label = 'PLAY-IN';
+            } else if (appState.activeTab === 'swiss') {
+                const allSw = Object.values(appState.swiss).flat();
+                total = allSw.length;
+                done = allSw.filter(s => getSeriesOutcome(s).played).length;
+                label = 'SWISS STAGE';
+            } else if (appState.activeTab === 'finalfour') {
+                total = appState.finalSeries.length;
+                done = appState.finalSeries.filter(s => getSeriesOutcome(s).played).length;
+                label = 'FINAL FOUR';
+            }
+
+            if (!total) {
+                el.innerHTML = '';
+                return;
+            }
+
+            const remaining = total - done;
+            if (remaining === 0) {
+                el.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span class="text-emerald-300">เช็กความครบถ้วน (${label}): กรอกผลครบทั้ง ${total}/${total} คู่ พร้อมข้ามรอบแล้ว</span>`;
+            } else {
+                el.innerHTML = `<i class="fa-solid fa-clipboard-list text-amber-300"></i><span class="text-amber-200">เช็กความครบถ้วน (${label}): กรอกแล้ว ${done}/${total} คู่ (ยังเหลืออีก ${remaining} คู่)</span>`;
+            }
+        }
+
+        function buildPoster916Markup(type) {
+            const { rows, completedCount } = computeStandings();
+            const { qual20, qual21 } = propagateSwissBracket();
+            const gfOut = getSeriesOutcome(appState.finalSeries[2]);
+            const champion = (gfOut.played && gfOut.winnerName) || appState.hallOfFlame?.[0]?.champion || 'TBD';
+            const nowStr = new Date().toLocaleDateString('th-TH', { day: '2-digit', month: 'short', year: '2-digit' });
+
+            if (type === 'swiss') {
+                const fourQual = [
+                    { tag: '2-0 #1', name: qual20[0] || '-' },
+                    { tag: '2-0 #2', name: qual20[1] || '-' },
+                    { tag: '2-1 #3', name: qual21[0] || '-' },
+                    { tag: '2-1 #4', name: qual21[1] || '-' }
+                ];
+                return `
+                    <div class="text-center border-b border-cyan-400/25 pb-3">
+                        <div class="text-[10px] font-extrabold tracking-[0.25em] text-cyan-300 uppercase">THAI SUPER LEAGUE • SS5</div>
+                        <div class="font-esports text-4xl font-bold text-white leading-none mt-0.5">SWISS & FINAL FOUR</div>
+                        <div class="text-[11px] text-amber-300 font-bold mt-1">กติกาโกลเด้นโกล (GG) รอบน็อกเอาต์</div>
+                    </div>
+
+                    <div class="space-y-2 my-2">
+                        <div class="text-[11px] font-extrabold text-cyan-300 uppercase">4 ทีมผ่านเข้ารอบ FINAL FOUR</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${fourQual.map(q => `
+                                <div class="rounded-xl bg-[#070B19]/90 border border-cyan-400/40 px-3 py-2">
+                                    <div class="text-[10px] font-extrabold text-cyan-300">${q.tag}</div>
+                                    <div class="font-esports text-2xl font-bold text-white truncate leading-tight">${q.name}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-extrabold text-purple-300 uppercase">สายรองชนะเลิศ & ชิงถ้วย</div>
+                        ${appState.finalSeries.map(s => {
+                            const o = getSeriesOutcome(s);
+                            return `
+                                <div class="rounded-xl bg-[#070B19]/90 border border-purple-400/35 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                    <span class="font-extrabold text-white truncate flex-1">${s.t1}</span>
+                                    <span class="font-esports text-xl font-bold text-amber-300 shrink-0">${o.played ? `${o.legs1}-${o.legs2}${s.gg ? '·GG' : ''}` : 'VS'}</span>
+                                    <span class="font-extrabold text-white truncate flex-1 text-right">${s.t2}</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="rounded-2xl bg-amber-400/15 border border-amber-300/60 p-3 text-center">
+                        <div class="text-[10px] font-extrabold text-amber-300 uppercase">CHAMPION / REIGNING FLAME</div>
+                        <div class="font-esports text-3xl font-bold text-white leading-none mt-0.5">${champion}</div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[10px] text-slate-400 border-t border-white/10 pt-2">
+                        <span>#OUTPLAY • 9:16 POSTER</span>
+                        <span>${nowStr}</span>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="text-center border-b border-cyan-400/25 pb-2.5">
+                    <div class="text-[10px] font-extrabold tracking-[0.25em] text-cyan-300 uppercase">THAI SUPER LEAGUE • SEASON 5</div>
+                    <div class="font-esports text-4xl font-bold text-white leading-none mt-0.5">LEAGUE STANDINGS</div>
+                    <div class="text-[11px] text-slate-300 mt-0.5">แข่งแล้ว ${completedCount}/45 Series • ลีกไม่มีโกลเด้นโกล</div>
+                </div>
+
+                <div class="space-y-1.5 my-2">
+                    ${rows.map((r, idx) => {
+                        const rank = idx + 1;
+                        const zoneCls = rank <= 6 ? 'border-emerald-400/45 text-emerald-300' : 'border-amber-400/45 text-amber-300';
+                        return `
+                            <div class="rounded-lg bg-[#070B19]/90 border ${zoneCls} px-2.5 py-1.5 flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="font-extrabold w-5 text-center">#${rank}</span>
+                                    <span class="font-extrabold text-white truncate">${r.team}</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 shrink-0 font-esports text-lg font-bold">
+                                    <span class="text-slate-400 text-xs font-sans">GD ${r.gd > 0 ? '+' + r.gd : r.gd}</span>
+                                    <span class="text-cyan-300">${r.pts} PTS</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div class="flex items-center justify-between text-[10px] text-slate-400 border-t border-white/10 pt-2">
+                    <span>1–6 SWISS • 7–10 PLAY-IN</span>
+                    <span>${nowStr}</span>
+                </div>
+            `;
+        }
+
+        function renderPoster916Previews() {
+            const html = buildPoster916Markup(poster916Type);
+            const card = document.getElementById('poster-916-card');
+            const stage = document.getElementById('clean-916-stage');
+            if (card) card.innerHTML = html;
+            if (stage) stage.innerHTML = html;
+
+            const btnSt = document.getElementById('poster-mode-standings');
+            const btnSw = document.getElementById('poster-mode-swiss');
+            if (btnSt && btnSw) {
+                btnSt.className = poster916Type === 'standings'
+                    ? 'py-2 px-3 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 cursor-pointer'
+                    : 'py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer';
+                btnSw.className = poster916Type === 'swiss'
+                    ? 'py-2 px-3 rounded-xl text-xs font-extrabold bg-purple-500 text-white cursor-pointer'
+                    : 'py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer';
+            }
+        }
+
+        function setPoster916Type(type) {
+            SoundFX.click();
+            poster916Type = type;
+            renderPoster916Previews();
+        }
+
+        function openPoster916Modal() {
+            SoundFX.click();
+            renderPoster916Previews();
+            const m = document.getElementById('poster-916-modal');
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closePoster916Modal() {
+            SoundFX.click();
+            const m = document.getElementById('poster-916-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function enterClean916CapMode() {
+            SoundFX.click();
+            closePoster916Modal();
+            renderPoster916Previews();
+            const ov = document.getElementById('clean-916-overlay');
+            if (!ov) return;
+            ov.classList.remove('hidden');
+            ov.classList.add('flex');
+        }
+
+        function exitClean916CapMode() {
+            SoundFX.click();
+            const ov = document.getElementById('clean-916-overlay');
+            if (!ov) return;
+            ov.classList.add('hidden');
+            ov.classList.remove('flex');
+        }
+
+        function downloadPoster916Png() {
+            SoundFX.save();
+            const html = buildPoster916Markup(poster916Type);
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">
+                    <foreignObject width="100%" height="100%">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="width:1080px;height:1920px;background:linear-gradient(165deg,#060916 0%,#110F2E 55%,#1E0D3B 100%);color:#fff;font-family:Kanit,Prompt,sans-serif;padding:56px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;">
+                            ${html}
+                        </div>
+                    </foreignObject>
+                </svg>
+            `;
+            try {
+                const img = new Image();
+                const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 1080;
+                    canvas.height = 1920;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    URL.revokeObjectURL(url);
+                    canvas.toBlob((pngBlob) => {
+                        if (!pngBlob) {
+                            showToast('สามารถแคปหน้าจอการ์ด 9:16 ได้โดยตรงครับ');
+                            return;
+                        }
+                        const pngUrl = URL.createObjectURL(pngBlob);
+                        const a = document.createElement('a');
+                        a.href = pngUrl;
+                        a.download = `tsl-ss5-poster-9x16-${poster916Type}.png`;
+                        a.click();
+                        URL.revokeObjectURL(pngUrl);
+                        showToast('ดาวน์โหลดการ์ด 9:16 (PNG) เรียบร้อยแล้ว');
+                    }, 'image/png');
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    showToast('สามารถแคปหน้าจอการ์ด 9:16 ได้โดยตรงครับ');
+                };
+                img.src = url;
+            } catch (e) {
+                showToast('สามารถแคปหน้าจอการ์ด 9:16 ได้โดยตรงครับ');
+            }
         }
 
         function renderPlayInSwissWaiting() {
@@ -1727,6 +2123,7 @@
         }
 
         function applyEditedTeamsAndRebuildLeague() {
+            snapshotForUndo();
             appState.teams = collectEditedTeamsFromInputs();
             buildLeagueSeries();
             appState.playinSeries = createDefaultPlayIn();
@@ -1782,6 +2179,7 @@
         function loadSeasonProfile(index) {
             const p = appState.seasonProfiles[index];
             if (!p) return;
+            snapshotForUndo();
             appState.teams = sanitizeTeamsList(p.teams);
             const nameInput = document.getElementById('season-profile-name');
             if (nameInput) nameInput.value = p.name;
@@ -1806,27 +2204,33 @@
             const items = [];
             appState.leagueSeries.forEach(s => {
                 if (s.t1 === teamName || s.t2 === teamName) {
-                    items.push({ stage: `League W${s.week}`, series: s });
+                    items.push({ stage: `League W${s.week}`, group: 'league', series: s });
                 }
             });
             appState.playinSeries.forEach(s => {
                 if (s.t1 === teamName || s.t2 === teamName) {
-                    items.push({ stage: 'Play-In', series: s });
+                    items.push({ stage: 'Play-In', group: 'knockout', series: s });
                 }
             });
             Object.entries(appState.swiss).forEach(([key, list]) => {
                 list.forEach(s => {
                     if (s.t1 === teamName || s.t2 === teamName) {
-                        items.push({ stage: `Swiss (${key.toUpperCase()})`, series: s });
+                        items.push({ stage: `Swiss (${key.toUpperCase()})`, group: 'knockout', series: s });
                     }
                 });
             });
             appState.finalSeries.forEach(s => {
                 if (s.t1 === teamName || s.t2 === teamName) {
-                    items.push({ stage: 'Final Four', series: s });
+                    items.push({ stage: 'Final Four', group: 'knockout', series: s });
                 }
             });
             return items;
+        }
+
+        function setDashboardFilter(filterKey) {
+            SoundFX.click();
+            dashboardFilter = filterKey;
+            renderTeamDashboard();
         }
 
         function renderTeamDashboard() {
@@ -1858,6 +2262,85 @@
             const titlesCount = getTitleCountByTeam(selectedTeam);
             const allTeamMatches = collectAllSeriesForTeam(selectedTeam);
 
+            let playedSeriesCount = 0;
+            let seriesWinCount = 0;
+            let ggWinCount = 0;
+            let totalGfAll = 0;
+            let totalGaAll = 0;
+            const oppCounter = new Map();
+            const formBadges = [];
+            const weeklyPtsSeries = [];
+            let runningPts = 0;
+
+            appState.leagueSeries
+                .filter(s => s.t1 === selectedTeam || s.t2 === selectedTeam)
+                .sort((a, b) => a.week - b.week)
+                .forEach(s => {
+                    const out = getSeriesOutcome(s);
+                    if (!out.played) return;
+                    const isT1 = s.t1 === selectedTeam;
+                    runningPts += isT1 ? out.pts1 : out.pts2;
+                    weeklyPtsSeries.push({ week: `W${s.week}`, pts: runningPts });
+                });
+
+            allTeamMatches.forEach(({ series }) => {
+                const isT1 = series.t1 === selectedTeam;
+                const opp = isT1 ? series.t2 : series.t1;
+                if (opp && !isPlaceholderName(opp)) {
+                    oppCounter.set(opp, (oppCounter.get(opp) || 0) + 1);
+                }
+
+                const out = getSeriesOutcome(series);
+                if (!out.played) return;
+                playedSeriesCount++;
+                totalGfAll += isT1 ? out.gf1 : out.gf2;
+                totalGaAll += isT1 ? out.ga1 : out.ga2;
+
+                if (!series.week && series.gg) {
+                    const wonByGG = (isT1 && series.gg === 't1') || (!isT1 && series.gg === 't2');
+                    if (wonByGG) ggWinCount++;
+                }
+
+                if (out.winnerName === selectedTeam) {
+                    seriesWinCount++;
+                    formBadges.push({ code: 'W', cls: 'bg-emerald-500 text-slate-950' });
+                } else if (out.loserName === selectedTeam) {
+                    formBadges.push({ code: 'L', cls: 'bg-rose-600 text-white' });
+                } else {
+                    formBadges.push({ code: 'D', cls: 'bg-amber-400 text-slate-950' });
+                }
+            });
+
+            const winRate = playedSeriesCount > 0 ? Math.round((seriesWinCount / playedSeriesCount) * 100) : 0;
+            const avgGf = playedSeriesCount > 0 ? (totalGfAll / playedSeriesCount).toFixed(1) : '0.0';
+            const avgGa = playedSeriesCount > 0 ? (totalGaAll / playedSeriesCount).toFixed(1) : '0.0';
+
+            let topRival = '-';
+            let topRivalCount = 0;
+            oppCounter.forEach((cnt, oppName) => {
+                if (cnt > topRivalCount) {
+                    topRivalCount = cnt;
+                    topRival = `${oppName} (${cnt} ครั้ง)`;
+                }
+            });
+
+            const maxPtsVal = Math.max(1, ...weeklyPtsSeries.map(x => x.pts));
+
+            const filteredMatches = allTeamMatches.filter(({ group, series }) => {
+                const played = getSeriesOutcome(series).played;
+                if (dashboardFilter === 'league') return group === 'league';
+                if (dashboardFilter === 'knockout') return group === 'knockout';
+                if (dashboardFilter === 'played') return played;
+                return true;
+            });
+
+            const filterButtons = [
+                { key: 'all', label: `ทั้งหมด (${allTeamMatches.length})` },
+                { key: 'league', label: 'เฉพาะรอบลีก' },
+                { key: 'knockout', label: 'เพลย์อิน / Swiss / Final' },
+                { key: 'played', label: 'เฉพาะคู่ที่แข่งแล้ว' }
+            ];
+
             container.innerHTML = `
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="p-4 rounded-xl bg-[#070B19] border border-cyan-500/40">
@@ -1877,48 +2360,133 @@
                     <div class="p-4 rounded-xl bg-[#070B19] border border-amber-400/45">
                         <div class="text-[11px] font-bold text-amber-300 uppercase">แชมป์สะสม (HALL OF FLAME)</div>
                         <div class="font-esports text-4xl font-bold text-amber-300 mt-1">${titlesCount} <span class="text-base text-white">สมัย</span></div>
-                        <div class="text-xs text-slate-400 mt-1">รวม Series ทั้งหมด ${allTeamMatches.length} คู่</div>
+                        <div class="text-xs text-slate-400 mt-1">Win Rate รวม: <strong class="text-emerald-300">${winRate}%</strong> (${seriesWinCount}/${playedSeriesCount})</div>
+                    </div>
+                </div>
+
+                <!-- SUB-STATS & FORM + WEEKLY POINTS CHART -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-5 p-4 rounded-xl bg-[#070B19] border border-indigo-500/35 space-y-3">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+                            <i class="fa-solid fa-gauge-high mr-1"></i> สถิติย่อย & ฟอร์มการเล่นล่าสุด
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700/60">
+                                <div class="text-[10px] text-slate-400">ยิงเฉลี่ย/Series</div>
+                                <div class="font-esports text-2xl font-bold text-emerald-300">${avgGf}</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700/60">
+                                <div class="text-[10px] text-slate-400">เสียเฉลี่ย/Series</div>
+                                <div class="font-esports text-2xl font-bold text-rose-300">${avgGa}</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700/60">
+                                <div class="text-[10px] text-slate-400">ชนะโกลเด้นโกล</div>
+                                <div class="font-esports text-2xl font-bold text-amber-300">${ggWinCount}</div>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-300 flex items-center justify-between pt-1">
+                            <span class="text-slate-400">คู่ที่เจอกันบ่อยสุด:</span>
+                            <span class="font-bold text-purple-200">${topRival}</span>
+                        </div>
+
+                        <div class="pt-1">
+                            <div class="text-[11px] font-bold text-slate-400 mb-1.5">ลำดับผลล่าสุด (W / D / L):</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${formBadges.length > 0
+                                    ? formBadges.slice(-12).map(b => `<span class="w-6 h-6 rounded-md text-xs font-extrabold flex items-center justify-center ${b.cls}">${b.code}</span>`).join('')
+                                    : `<span class="text-xs text-slate-500">ยังไม่มีผลการแข่งขัน</span>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 p-4 rounded-xl bg-[#070B19] border border-purple-500/35 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-purple-300">
+                                <i class="fa-solid fa-chart-column mr-1"></i> กราฟแต้มสะสมรายสัปดาห์ (รอบลีก)
+                            </div>
+                            <span class="text-[11px] font-bold text-cyan-300">รวม ${runningPts} แต้ม</span>
+                        </div>
+
+                        ${weeklyPtsSeries.length > 0 ? `
+                            <div class="grid grid-cols-9 gap-1.5 items-end h-32 pt-4 px-1 border-b border-indigo-500/25">
+                                ${Array.from({ length: 9 }, (_, i) => {
+                                    const wkLabel = `W${i + 1}`;
+                                    const found = weeklyPtsSeries.find(item => item.week === wkLabel);
+                                    const val = found ? found.pts : 0;
+                                    const pct = Math.max(8, Math.round((val / maxPtsVal) * 100));
+                                    return `
+                                        <div class="flex flex-col items-center justify-end h-full gap-1">
+                                            <span class="text-[10px] font-extrabold text-cyan-200">${found ? val : ''}</span>
+                                            <div class="w-full rounded-t-md bg-gradient-to-t from-purple-600 via-indigo-500 to-cyan-400 transition-all" style="height:${found ? pct : 6}%; opacity:${found ? '1' : '0.2'};"></div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                            <div class="grid grid-cols-9 gap-1.5 text-center text-[10px] font-bold text-slate-400 pt-1.5">
+                                ${Array.from({ length: 9 }, (_, i) => `<span>W${i + 1}</span>`).join('')}
+                            </div>
+                        ` : `
+                            <div class="h-32 flex items-center justify-center text-xs text-slate-400">
+                                ยังไม่มีผลแข่งขันรอบลีกของ ${selectedTeam} สำหรับแสดงกราฟแต้มสะสม
+                            </div>
+                        `}
                     </div>
                 </div>
 
                 <div>
-                    <h3 class="font-esports text-2xl font-bold text-white uppercase mb-3">
-                        <i class="fa-solid fa-list-check text-cyan-400 mr-1"></i> ประวัติการแข่งขันทั้งหมดของ ${selectedTeam}
-                    </h3>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="font-esports text-2xl font-bold text-white uppercase">
+                            <i class="fa-solid fa-list-check text-cyan-400 mr-1"></i> ประวัติการแข่งขันของ ${selectedTeam}
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5 hide-in-poster">
+                            ${filterButtons.map(fb => `
+                                <button type="button" onclick="setDashboardFilter('${fb.key}')" class="px-3 py-1 rounded-lg text-xs font-bold cursor-pointer transition ${dashboardFilter === fb.key ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700'}">
+                                    ${fb.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
                     <div class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
-                        ${allTeamMatches.map(({ stage, series }) => {
-                            const out = getSeriesOutcome(series);
-                            const isT1 = series.t1 === selectedTeam;
-                            const opp = isT1 ? series.t2 : series.t1;
-                            const myLegs = isT1 ? out.legs1 : out.legs2;
-                            const oppLegs = isT1 ? out.legs2 : out.legs1;
-                            let resLabel = 'รอแข่ง';
-                            let resCls = 'bg-slate-800 text-slate-300';
-                            if (out.played) {
-                                if (out.winnerName === selectedTeam) {
-                                    resLabel = 'ชนะ';
-                                    resCls = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-                                } else if (out.loserName === selectedTeam) {
-                                    resLabel = 'แพ้';
-                                    resCls = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
-                                } else {
-                                    resLabel = 'เสมอ 1-1';
-                                    resCls = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                        ${filteredMatches.length === 0
+                            ? `<div class="p-6 rounded-xl bg-[#070B19] border border-indigo-500/25 text-center text-xs text-slate-400">ไม่พบรายการแข่งขันตามตัวกรองที่เลือก</div>`
+                            : filteredMatches.map(({ stage, series }) => {
+                                const out = getSeriesOutcome(series);
+                                const isT1 = series.t1 === selectedTeam;
+                                const opp = isT1 ? series.t2 : series.t1;
+                                const myLegs = isT1 ? out.legs1 : out.legs2;
+                                const oppLegs = isT1 ? out.legs2 : out.legs1;
+                                const wonByGG = !series.week && series.gg && ((isT1 && series.gg === 't1') || (!isT1 && series.gg === 't2'));
+                                let resLabel = 'รอแข่ง';
+                                let resCls = 'bg-slate-800 text-slate-300';
+                                if (out.played) {
+                                    if (out.winnerName === selectedTeam) {
+                                        resLabel = wonByGG ? 'ชนะ (GG)' : 'ชนะ';
+                                        resCls = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                                    } else if (out.loserName === selectedTeam) {
+                                        resLabel = 'แพ้';
+                                        resCls = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
+                                    } else {
+                                        resLabel = 'เสมอ 1-1';
+                                        resCls = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                                    }
                                 }
-                            }
-                            return `
-                                <div onclick="openSeriesModal('${series.id}')" class="apl-match-row rounded-xl px-4 py-3 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-2 cursor-pointer">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[11px] font-bold shrink-0">${stage}</span>
-                                        <span class="text-sm font-extrabold text-white truncate">พบกับ ${opp}</span>
+                                return `
+                                    <div onclick="openSeriesModal('${series.id}')" class="apl-match-row rounded-xl px-4 py-3 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-2 cursor-pointer">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[11px] font-bold shrink-0">${stage}</span>
+                                            <span class="text-sm font-extrabold text-white truncate">พบกับ ${opp}</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <span class="font-esports text-xl font-bold text-cyan-300">${out.played ? `${myLegs} - ${oppLegs}` : 'VS'}</span>
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${resCls}">${resLabel}</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center gap-3">
-                                        <span class="font-esports text-xl font-bold text-cyan-300">${out.played ? `${myLegs} - ${oppLegs}` : 'VS'}</span>
-                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${resCls}">${resLabel}</span>
-                                    </div>
-                                </div>
-                            `;
-                        }).join('')}
+                                `;
+                            }).join('')
+                        }
                     </div>
                 </div>
             `;
@@ -2329,6 +2897,7 @@
         }
 
         function animateSeriesShuffle(seriesList, assignFn, bannerPrefix) {
+            snapshotForUndo();
             startMusicLoop();
             const cards = document.querySelectorAll('[data-series-card]');
             cards.forEach(c => c.classList.add('ring-2', 'ring-amber-400'));
@@ -2454,8 +3023,9 @@
         }
 
         function simulateSwissStage() {
+            snapshotForUndo();
             startMusicLoop();
-            SoundFX.drawDone();
+            SoundFX.epicFanfare();
             const pickWinner = (s) => {
                 if (s.locked) return;
                 const w = Math.random() < 0.5 ? 't1' : 't2';
@@ -2471,10 +3041,11 @@
             appState.swiss.decider11.forEach(pickWinner);
             saveStateToHash();
             renderAllViews();
-            showToast('สุ่มจำลองผล Swiss Stage ครบทุกสายแล้ว');
+            showToast('สุ่มจำลองผล Swiss Stage ครบทุกสายแล้ว', true);
         }
 
         function clearSwissResultsOnly() {
+            snapshotForUndo();
             SoundFX.reset();
             Object.values(appState.swiss).flat().forEach(s => {
                 s.m1 = [null, null];
@@ -2487,6 +3058,7 @@
         }
 
         function unlockAllCurrentTab() {
+            snapshotForUndo();
             SoundFX.click();
             if (appState.activeTab === 'league') {
                 appState.leagueSeries.forEach(s => { if (s.week === appState.activeWeek) s.locked = false; });
@@ -2503,6 +3075,7 @@
         }
 
         function simulateLeagueStage() {
+            snapshotForUndo();
             startMusicLoop();
             SoundFX.drawDone();
             appState.leagueSeries.forEach(s => {
@@ -2523,6 +3096,7 @@
         }
 
         function syncPlayInFromLeague() {
+            snapshotForUndo();
             SoundFX.save();
             const { rows, completedCount } = computeStandings();
             if (completedCount === 0) {
@@ -2551,7 +3125,8 @@
         }
 
         function syncFinalFourFromSwiss() {
-            SoundFX.save();
+            snapshotForUndo();
+            SoundFX.epicFanfare();
             const { qual20, qual21 } = propagateSwissBracket();
             const four = [...qual20, ...qual21];
             if (four.length >= 2 && !appState.finalSeries[0].locked) {
@@ -2564,7 +3139,7 @@
             }
             saveStateToHash();
             renderAllViews();
-            showToast('ดึง 4 ทีมเข้ารอบจาก Swiss Stage แล้ว');
+            showToast('ดึง 4 ทีมเข้ารอบ FINAL FOUR จาก Swiss Stage แล้ว!', true);
         }
 
         function promoteCurrentGrandFinalWinner() {
@@ -2575,12 +3150,12 @@
                 showToast('ยังไม่มีผลตัดสินคู่ GRAND FINAL');
                 return;
             }
-            SoundFX.save();
+            SoundFX.epicFanfare();
             const champSel = document.getElementById('hof-champ-select');
             const runnerSel = document.getElementById('hof-runner-select');
             if (champSel) champSel.value = out.winnerName;
             if (runnerSel && out.loserName) runnerSel.value = out.loserName;
-            showToast(`ดึงแชมป์ ${out.winnerName} จาก Grand Final แล้ว กด "บันทึกลง HALL OF FLAME" เพื่อจารึก`);
+            showToast(`ดึงแชมป์ ${out.winnerName} จาก Grand Final แล้ว กด "บันทึกลง HALL OF FLAME" เพื่อจารึก`, true);
         }
 
         function addHallOfFlameEntry() {
@@ -2594,8 +3169,9 @@
                 return;
             }
 
+            snapshotForUndo();
             startMusicLoop();
-            SoundFX.drawDone();
+            SoundFX.epicFanfare();
             if (!Array.isArray(appState.hallOfFlame)) appState.hallOfFlame = [];
             appState.hallOfFlame.unshift({
                 id: 'hof-' + Date.now(),
@@ -2608,10 +3184,11 @@
             if (noteEl) noteEl.value = '';
             saveStateToHash();
             renderHallOfFlame();
-            showToast(`จารึก ${champion} (${season}) ลง HALL OF FLAME แล้ว`);
+            showToast(`จารึกแชมป์ ${champion} (${season}) ลง HALL OF FLAME แล้ว!`, true);
         }
 
         function removeHallOfFlameEntry(id) {
+            snapshotForUndo();
             SoundFX.reset();
             appState.hallOfFlame = (appState.hallOfFlame || []).filter(item => item.id !== id);
             saveStateToHash();
@@ -2786,26 +3363,41 @@
 
         function saveSwissModalResult() {
             if (!modalTarget) return;
-            const targetId = modalTarget.id;
-            modalTarget.m1 = [
+            snapshotForUndo();
+            const target = modalTarget;
+            const targetId = target.id;
+            target.m1 = [
                 parseScoreInput(document.getElementById('modal-m1-t1').value),
                 parseScoreInput(document.getElementById('modal-m1-t2').value)
             ];
-            modalTarget.m2 = [
+            target.m2 = [
                 parseScoreInput(document.getElementById('modal-m2-t1').value),
                 parseScoreInput(document.getElementById('modal-m2-t2').value)
             ];
-            modalTarget.gg = modalTarget.week ? '' : modalGGValue;
+            target.gg = target.week ? '' : modalGGValue;
+
+            const out = getSeriesOutcome(target);
+            const epic = isEpicSeriesDecision(target, out);
+
             saveStateToHash();
             renderAllViews();
             closeSwissModal();
-            SoundFX.save();
-            flashMatchCardById(targetId);
-            showToast('บันทึกผลเรียบร้อยแล้ว');
+
+            if (epic) {
+                SoundFX.epicFanfare();
+                flashMatchCardById(targetId, true);
+                const winnerLabel = out.winnerName ? `• ผู้ชนะ: ${out.winnerName}` : '';
+                showToast(`ตัดสินผลนัดสำคัญ ${target.label || ''} ${winnerLabel}`, true);
+            } else {
+                SoundFX.save();
+                flashMatchCardById(targetId, false);
+                showToast('บันทึกผลเรียบร้อยแล้ว');
+            }
         }
 
         function clearSwissModalMatch() {
             if (!modalTarget) return;
+            snapshotForUndo();
             SoundFX.reset();
             modalTarget.m1 = [null, null];
             modalTarget.m2 = [null, null];
@@ -2820,6 +3412,7 @@
             if (ev) ev.stopPropagation();
             const s = findSeriesById(id);
             if (!s) return;
+            snapshotForUndo();
             SoundFX.click();
             s.locked = !s.locked;
             saveStateToHash();
@@ -3000,6 +3593,8 @@
             renderTeamDashboard();
             renderH2HComparison();
             renderHallOfFlame();
+            renderRoundCompletenessBanner();
+            renderPoster916Previews();
         }
 
         function selectWeek(w) {
@@ -3033,6 +3628,7 @@
                 panel.classList.toggle('hidden', panel.id !== `tab-${validTab}`);
             });
 
+            renderRoundCompletenessBanner();
             saveStateToHash();
         }
 
@@ -3074,6 +3670,7 @@
             if (!Array.isArray(appState.leagueSeries) || appState.leagueSeries.length !== 45 || hasDuplicateLeagueMatchups()) {
                 buildLeagueSeries();
             }
+            updateUndoButtonUI();
             updateMusicButtonUI();
             switchTab(appState.activeTab || 'swiss');
             renderAllViews();
