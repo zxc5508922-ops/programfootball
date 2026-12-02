@@ -193,6 +193,30 @@
                 height: 2px;
                 background: rgba(157, 0, 255, 0.55);
             }
+            .final-conn-right {
+                position: relative;
+            }
+            .final-conn-right::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: -20px;
+                width: 20px;
+                height: 2px;
+                background: rgba(255, 215, 0, 0.65);
+            }
+            .final-conn-left {
+                position: relative;
+            }
+            .final-conn-left::before {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: -20px;
+                width: 20px;
+                height: 2px;
+                background: rgba(255, 215, 0, 0.65);
+            }
         }
 
         @keyframes neonSweep {
@@ -440,7 +464,7 @@
                     <button type="button" onclick="drawCurrentTabMatches()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 text-xs font-extrabold shadow transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-shuffle"></i> สุ่มจับคู่รอบนี้
                     </button>
-                    <button type="button" onclick="unlockAllCurrentTab()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                    <button type="button" onclick="unlockAllCurrentTab()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-lock-open"></i> ปลดล็อกทั้งหมด
                     </button>
                 </div>
@@ -893,18 +917,51 @@
             </div>
         </section>
 
-        <!-- TAB 4: FINAL FOUR -->
+        <!-- TAB 4: FINAL FOUR (HYBRID 1 + 2 + 4) -->
         <section id="tab-finalfour" class="tab-panel hidden space-y-6">
-            <div class="apl-bracket-box border-2 border-[#FFD700]/70 rounded-2xl overflow-hidden">
+            <div class="apl-bracket-box border-2 border-[#FFD700]/75 rounded-2xl overflow-hidden">
                 <div class="apl-header-gold px-5 py-3 flex flex-wrap items-center justify-between gap-2">
                     <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-slate-950 uppercase">
-                        <i class="fa-solid fa-crown mr-1"></i> FINAL FOUR & GRAND FINAL • รอบ 4 ทีมสุดท้าย
+                        <i class="fa-solid fa-crown mr-1"></i> FINAL FOUR & GRAND FINAL • สายชิงถ้วย & แท่นแชมป์
                     </span>
-                    <button type="button" onclick="syncFinalFourFromSwiss()" class="px-3 py-1 rounded-lg bg-slate-950/80 hover:bg-slate-950 text-xs font-bold text-amber-300 transition cursor-pointer hide-in-poster">
+                    <button type="button" onclick="syncFinalFourFromSwiss()" class="px-3 py-1 rounded-lg bg-slate-950/85 hover:bg-slate-950 text-xs font-bold text-amber-300 transition cursor-pointer hide-in-poster">
                         <i class="fa-solid fa-bolt"></i> ดึง 4 ทีมเข้ารอบจาก Swiss
                     </button>
                 </div>
-                <div id="finalfour-grid" class="p-5 grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+
+                <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <!-- 1: Left Bracket (SEMIFINAL 1 & SEMIFINAL 2) -->
+                    <div class="lg:col-span-4 final-conn-right space-y-4" id="finalfour-semis-col"></div>
+
+                    <!-- 2: Center Stage (GRAND FINAL) -->
+                    <div class="lg:col-span-5 final-conn-right final-conn-left" id="finalfour-gf-stage"></div>
+
+                    <!-- 2: Right Pedestal (CHAMPION STAGE) -->
+                    <div class="lg:col-span-3 final-conn-left" id="finalfour-champion-pedestal"></div>
+                </div>
+            </div>
+
+            <!-- 4: Bottom Summary Table (4-Team Path Matrix) -->
+            <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
+                <div class="apl-header-blue px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-esports text-2xl font-bold tracking-wider text-white uppercase">
+                        <i class="fa-solid fa-route mr-1"></i> 4-TEAM PATH MATRIX • ตารางสรุปเส้นทาง 4 ทีมสุดท้าย
+                    </span>
+                    <span class="text-xs font-bold bg-black/35 px-2.5 py-1 rounded text-cyan-100">SEMIFINAL → FINAL → CHAMPION</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-[#050A1F] text-cyan-300 border-b border-indigo-500/30 text-[11px] uppercase tracking-wider">
+                                <th class="py-3 px-4">ทีม / สาย</th>
+                                <th class="py-3 px-4">รอบรองชนะเลิศ</th>
+                                <th class="py-3 px-4">สถานะปัจจุบัน</th>
+                                <th class="py-3 px-4 text-right">ผล Series ล่าสุด</th>
+                            </tr>
+                        </thead>
+                        <tbody id="finalfour-path-tbody" class="divide-y divide-indigo-500/20"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
@@ -1439,6 +1496,154 @@
                     `).join('')}
                 </div>
             `;
+        }
+
+        function renderFinalFourHybridView() {
+            const semisCol = document.getElementById('finalfour-semis-col');
+            const gfStage = document.getElementById('finalfour-gf-stage');
+            const champPedestal = document.getElementById('finalfour-champion-pedestal');
+            const pathTbody = document.getElementById('finalfour-path-tbody');
+            if (!semisCol || !gfStage || !champPedestal || !pathTbody) return;
+
+            const sf1 = appState.finalSeries[0];
+            const sf2 = appState.finalSeries[1];
+            const gf = appState.finalSeries[2];
+            const sf1Out = getSeriesOutcome(sf1);
+            const sf2Out = getSeriesOutcome(sf2);
+            const gfOut = getSeriesOutcome(gf);
+
+            const renderSemiCard = (s, out, badgeText) => {
+                const m1Str = (s.m1 && s.m1[0] !== null && s.m1[1] !== null) ? `${s.m1[0]}-${s.m1[1]}` : '-:-';
+                const m2Str = (s.m2 && s.m2[0] !== null && s.m2[1] !== null) ? `${s.m2[0]}-${s.m2[1]}` : '-:-';
+                const ggTag = s.gg === 't1' ? ` • GG ${s.t1}` : (s.gg === 't2' ? ` • GG ${s.t2}` : '');
+                return `
+                    <div data-series-card onclick="openSeriesModal('${s.id}')" class="rounded-xl bg-[#070B19]/95 border ${s.locked ? 'border-amber-400/80' : 'border-cyan-500/45'} p-3.5 cursor-pointer hover:border-cyan-300 transition">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-[10px] font-extrabold uppercase">${badgeText}</span>
+                            <div class="flex items-center gap-1.5 hide-in-poster">
+                                <button type="button" onclick="toggleSeriesLock('${s.id}', event)" class="px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${s.locked ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:text-white'}">
+                                    ${s.locked ? '🔒' : '🔓'}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-sm font-extrabold">
+                            <span class="truncate ${out.winner === 't1' ? 'text-emerald-300' : 'text-white'}">${s.t1}</span>
+                            <span class="font-esports text-xl text-cyan-300 shrink-0 px-2 py-0.5 rounded bg-slate-900 border border-indigo-500/30">${out.played ? `${out.legs1} - ${out.legs2}` : 'VS'}</span>
+                            <span class="truncate text-right ${out.winner === 't2' ? 'text-emerald-300' : 'text-white'}">${s.t2}</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1.5 flex items-center justify-between">
+                            <span>G1: ${m1Str} • G2: ${m2Str}${ggTag}</span>
+                            <span class="text-emerald-300 font-bold">${out.winnerName ? `ชนะ: ${out.winnerName}` : 'คลิกกรอกผล'}</span>
+                        </div>
+                    </div>
+                `;
+            };
+
+            semisCol.innerHTML = `
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-brackets-round"></i> SEMIFINALS • รอบรองชนะเลิศ
+                </div>
+                ${renderSemiCard(sf1, sf1Out, 'SEMIFINAL 1')}
+                ${renderSemiCard(sf2, sf2Out, 'SEMIFINAL 2')}
+            `;
+
+            const gfM1 = (gf.m1 && gf.m1[0] !== null && gf.m1[1] !== null) ? `${gf.m1[0]} - ${gf.m1[1]}` : '- : -';
+            const gfM2 = (gf.m2 && gf.m2[0] !== null && gf.m2[1] !== null) ? `${gf.m2[0]} - ${gf.m2[1]}` : '- : -';
+            const gfGG = gf.gg === 't1' ? `GOLDEN GOAL: ${gf.t1}` : (gf.gg === 't2' ? `GOLDEN GOAL: ${gf.t2}` : '');
+
+            gfStage.innerHTML = `
+                <div data-series-card onclick="openSeriesModal('${gf.id}')" class="rounded-2xl bg-gradient-to-b from-[#17122B] via-[#0B1026] to-[#070B19] border-2 ${gf.locked ? 'border-amber-300' : 'border-amber-400/75'} p-5 text-center cursor-pointer shadow-[0_0_30px_rgba(255,215,0,0.18)] hover:border-amber-300 transition">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-trophy"></i> GRAND FINAL STAGE
+                    </div>
+                    <div class="grid grid-cols-11 items-center gap-2 my-2">
+                        <div class="col-span-4 font-esports text-3xl sm:text-4xl font-bold tracking-wide truncate ${gfOut.winner === 't1' ? 'text-amber-300' : 'text-white'}">${gf.t1}</div>
+                        <div class="col-span-3">
+                            <div class="font-esports text-3xl sm:text-4xl font-bold text-amber-300 leading-none">
+                                ${gfOut.played ? `${gfOut.legs1} - ${gfOut.legs2}` : 'VS'}
+                            </div>
+                            <div class="text-[10px] font-bold text-slate-400 uppercase mt-1">SERIES</div>
+                        </div>
+                        <div class="col-span-4 font-esports text-3xl sm:text-4xl font-bold tracking-wide truncate ${gfOut.winner === 't2' ? 'text-amber-300' : 'text-white'}">${gf.t2}</div>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-amber-400/20 text-xs text-slate-300 space-y-1">
+                        <div>นัดที่ 1: <strong class="text-white">${gfM1}</strong> • นัดที่ 2: <strong class="text-white">${gfM2}</strong></div>
+                        ${gfGG ? `<div class="text-amber-300 font-extrabold text-[11px]"><i class="fa-solid fa-bolt"></i> ${gfGG}</div>` : `<div class="text-[11px] text-amber-200/80">คลิกการ์ดนี้เพื่อบันทึกผลนัดชิงชนะเลิศ</div>`}
+                    </div>
+                </div>
+            `;
+
+            const champName = gfOut.played && gfOut.winnerName ? gfOut.winnerName : null;
+            const runnerName = gfOut.played && gfOut.loserName ? gfOut.loserName : null;
+
+            champPedestal.innerHTML = `
+                <div class="flame-pedestal rounded-2xl border-2 border-amber-400/80 p-4 text-center space-y-3">
+                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">CHAMPION PEDESTAL</div>
+                    <div class="text-3xl text-amber-300 flame-icon-anim"><i class="fa-solid fa-crown"></i></div>
+                    <div class="font-esports text-4xl font-bold tracking-wider text-white leading-none truncate">
+                        ${champName || 'รอผลชิงแชมป์'}
+                    </div>
+                    <div class="text-[11px] text-slate-300 truncate">
+                        ${runnerName ? `รองแชมป์: <strong class="text-amber-200">${runnerName}</strong>` : 'ผู้ชนะ Grand Final จะขึ้นแท่นที่นี่'}
+                    </div>
+                    <button type="button" onclick="promoteCurrentGrandFinalWinner(); switchTab('hallofflame');" class="hide-in-poster w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 text-xs font-extrabold shadow transition cursor-pointer">
+                        <i class="fa-solid fa-fire mr-1"></i> ส่งขึ้น HALL OF FLAME
+                    </button>
+                </div>
+            `;
+
+            const { qual20, qual21 } = propagateSwissBracket();
+            const fourSeeds = [
+                { seed: 'SEED 1 (2-0)', team: qual20[0] || sf1.t1, sfMatch: sf1, sfOut: sf1Out, side: 't1' },
+                { seed: 'SEED 2 (2-0)', team: qual20[1] || sf2.t1, sfMatch: sf2, sfOut: sf2Out, side: 't1' },
+                { seed: 'SEED 3 (2-1)', team: qual21[0] || sf2.t2, sfMatch: sf2, sfOut: sf2Out, side: 't2' },
+                { seed: 'SEED 4 (2-1)', team: qual21[1] || sf1.t2, sfMatch: sf1, sfOut: sf1Out, side: 't2' }
+            ];
+
+            pathTbody.innerHTML = fourSeeds.map((item) => {
+                const tName = item.team;
+                const inSf1 = sf1.t1 === tName || sf1.t2 === tName;
+                const inSf2 = sf2.t1 === tName || sf2.t2 === tName;
+                const sfLabel = inSf1 ? 'SEMIFINAL 1' : (inSf2 ? 'SEMIFINAL 2' : item.sfMatch.label);
+
+                let statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300">รอบรองชนะเลิศ</span>';
+                let latestScore = 'รอแข่ง';
+
+                const isInGf = gf.t1 === tName || gf.t2 === tName;
+                if (gfOut.played && gfOut.winnerName === tName) {
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950"><i class="fa-solid fa-crown mr-1"></i>CHAMPION</span>';
+                    latestScore = `GRAND FINAL ${gfOut.legs1}-${gfOut.legs2}`;
+                } else if (gfOut.played && isInGf) {
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/25 text-purple-200 border border-purple-400/40">รองแชมป์</span>';
+                    latestScore = `GRAND FINAL ${gfOut.legs1}-${gfOut.legs2}`;
+                } else if (isInGf) {
+                    statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-cyan-500/25 text-cyan-300 border border-cyan-400/40">เข้าชิงชนะเลิศ</span>';
+                    latestScore = gfOut.played ? `${gfOut.legs1}-${gfOut.legs2}` : 'รอชิงชนะเลิศ';
+                } else {
+                    const matchedSf = inSf1 ? sf1 : (inSf2 ? sf2 : null);
+                    const matchedOut = inSf1 ? sf1Out : (inSf2 ? sf2Out : null);
+                    if (matchedSf && matchedOut && matchedOut.played) {
+                        if (matchedOut.winnerName === tName) {
+                            statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ผ่านเข้ารอบชิง</span>';
+                        } else if (matchedOut.loserName === tName) {
+                            statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">จบอันดับ 3-4</span>';
+                        }
+                        latestScore = `${matchedSf.label} ${matchedOut.legs1}-${matchedOut.legs2}`;
+                    }
+                }
+
+                return `
+                    <tr class="hover:bg-white/[0.03] transition">
+                        <td class="py-3 px-4">
+                            <div class="font-extrabold text-white">${tName}</div>
+                            <div class="text-[11px] text-cyan-300">${item.seed}</div>
+                        </td>
+                        <td class="py-3 px-4 text-slate-300 font-semibold">${sfLabel}</td>
+                        <td class="py-3 px-4">${statusBadge}</td>
+                        <td class="py-3 px-4 text-right font-esports text-lg font-bold text-cyan-300">${latestScore}</td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         function renderTeamsAndSeasonsPage() {
@@ -2762,7 +2967,7 @@
                 else if (sf2Out.winner === 't2') appState.finalSeries[2].t2 = appState.finalSeries[1].t2;
             }
 
-            setHtml('finalfour-grid', appState.finalSeries.map(s => renderSeriesRowCard(s)).join(''));
+            renderFinalFourHybridView();
             renderTeamsAndSeasonsPage();
             renderTeamDashboard();
             renderH2HComparison();
