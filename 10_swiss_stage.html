@@ -1,4 +1,220 @@
-```
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div class="xl:col-span-7 apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
+                <div class="apl-header-blue px-5 py-3 flex items-center justify-between gap-2">
+                    <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                        <i class="fa-solid fa-ranking-star mr-1"></i> LEAGUE STANDINGS
+                    </span>
+                    <span id="league-progress-text" class="px-2.5 py-0.5 rounded-full bg-slate-950/75 text-cyan-200 border border-cyan-300/40 text-xs font-extrabold">
+                        0 / 45 SERIES
+                    </span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-[#070B19]/95 text-slate-400 border-b border-indigo-500/30 text-[11px] uppercase">
+                            <tr>
+                                <th class="py-2.5 px-2 text-center">#</th>
+                                <th class="py-2.5 px-2">ทีม</th>
+                                <th class="py-2.5 px-1.5 text-center">P</th>
+                                <th class="py-2.5 px-1.5 text-center">W</th>
+                                <th class="py-2.5 px-1.5 text-center">D</th>
+                                <th class="py-2.5 px-1.5 text-center">L</th>
+                                <th class="py-2.5 px-1.5 text-center hidden sm:table-cell">GF</th>
+                                <th class="py-2.5 px-1.5 text-center hidden sm:table-cell">GA</th>
+                                <th class="py-2.5 px-1.5 text-center">GD</th>
+                                <th class="py-2.5 px-1.5 text-center text-cyan-300">PTS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="league-standings-body" class="divide-y divide-indigo-500/20"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="xl:col-span-5 apl-bracket-box border-2 border-[#9D4EDD]/70 rounded-2xl overflow-hidden">
+                <div class="apl-header-purple px-5 py-3 flex items-center justify-between gap-2">
+                    <span id="week-matches-title" class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                        WEEK 1 MATCHES
+                    </span>
+                </div>
+                <div class="p-4 space-y-4">
+                    <div id="week-selector-bar" class="hide-in-poster flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+                    <div id="week-matches-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 6: PLAY-IN STAGE -->
+    <section id="tab-playin" class="tab-panel hidden space-y-6">
+        <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
+            <div class="apl-header-blue px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                    <i class="fa-solid fa-bolt mr-1"></i> PLAY-IN STAGE (คัด 2 ทีมเข้า SWISS STAGE)
+                </span>
+                <div class="flex flex-wrap items-center gap-2 hide-in-poster">
+                    <button type="button" onclick="syncPlayInFromLeague()" class="px-3 py-1.5 rounded-xl bg-slate-950/75 hover:bg-slate-900 text-cyan-200 border border-cyan-300/40 text-xs font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-rotate mr-1"></i> ซิงก์อันดับ 7–10 จากลีก
+                    </button>
+                    <button type="button" onclick="pullEightTeamsIntoSwiss(); switchTab('swiss');" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-arrow-right mr-1"></i> ส่งเข้า SWISS STAGE (8 ทีม)
+                    </button>
+                </div>
+            </div>
+            <div id="playin-matches-grid" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="apl-bracket-box border-2 border-[#9D4EDD]/70 rounded-2xl overflow-hidden">
+            <div class="apl-header-purple px-5 py-3">
+                <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                    <i class="fa-solid fa-hourglass-half mr-1"></i> 8 โควตาที่เตรียมเข้า SWISS STAGE
+                </span>
+            </div>
+            <div id="playin-swiss-waiting-content" class="p-5"></div>
+        </div>
+    </section>
+
+    <!-- TAB 7: SWISS STAGE -->
+    <section id="tab-swiss" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0C1229]/90 border border-indigo-500/30 rounded-2xl p-3.5 hide-in-poster">
+            <div class="text-xs text-slate-300">
+                <i class="fa-solid fa-sitemap text-cyan-400 mr-1"></i> สาย Swiss 8 ทีม คัด 2 ทีมจากสาย 2-0 และ 2 ทีมจากสาย 2-1 เข้าสู่ Final Four
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="pullEightTeamsIntoSwiss()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/50 text-xs font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-users-plus mr-1"></i> ดึง 8 ทีมเข้าสาย 0-0
+                </button>
+                <button type="button" onclick="simulateSwissStage()" class="px-3 py-1.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/45 text-purple-200 border border-purple-400/50 text-xs font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-dice mr-1"></i> สุ่มจำลองผล Swiss
+                </button>
+                <button type="button" onclick="clearSwissResultsOnly()" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer">
+                    ล้างผล Swiss
+                </button>
+                <button type="button" onclick="syncFinalFourFromSwiss(); switchTab('finalfour');" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-trophy mr-1"></i> ส่ง 4 ทีมไป FINAL FOUR
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- Round 1 (0-0) -->
+            <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
+                <div class="apl-header-blue px-4 py-2.5">
+                    <span class="font-esports text-2xl font-bold text-white uppercase">ROUND 1 • RECORD 0-0</span>
+                </div>
+                <div id="swiss-r1-list" class="p-3.5 space-y-2.5"></div>
+            </div>
+
+            <!-- Round 2: High (1-0) & Low (0-1) -->
+            <div class="apl-bracket-box border-2 border-[#9D4EDD]/70 rounded-2xl overflow-hidden">
+                <div class="apl-header-purple px-4 py-2.5">
+                    <span class="font-esports text-2xl font-bold text-white uppercase">ROUND 2 • 1-0 & 0-1</span>
+                </div>
+                <div class="p-3.5 space-y-4">
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-extrabold text-emerald-300 uppercase">HIGH BRACKET (1-0)</div>
+                        <div id="swiss-high-list" class="space-y-2"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-extrabold text-rose-300 uppercase">LOW BRACKET (0-1)</div>
+                        <div id="swiss-low-list" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decider 1-1 -->
+            <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
+                <div class="apl-header-blue px-4 py-2.5">
+                    <span class="font-esports text-2xl font-bold text-white uppercase">DECIDER • RECORD 1-1</span>
+                </div>
+                <div id="swiss-decider-11" class="p-3.5 space-y-2.5"></div>
+            </div>
+
+            <!-- Qualifications & Eliminations -->
+            <div class="apl-bracket-box border-2 border-amber-400/75 rounded-2xl overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2.5">
+                    <span class="font-esports text-2xl font-bold text-slate-950 uppercase">QUALIFIED & ELIMINATED</span>
+                </div>
+                <div class="p-3.5 space-y-3">
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-extrabold text-cyan-300 uppercase">PASS 2-0 (FINAL FOUR)</div>
+                        <div id="swiss-qual-20" class="space-y-1.5"></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-extrabold text-emerald-300 uppercase">PASS 2-1 (FINAL FOUR)</div>
+                        <div id="swiss-qual-21" class="space-y-1.5"></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-extrabold text-rose-300 uppercase">ELIMINATED 0-2</div>
+                        <div id="swiss-elim-02" class="space-y-1.5"></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-extrabold text-rose-400 uppercase">ELIMINATED 1-2</div>
+                        <div id="swiss-elim-12" class="space-y-1.5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 8: FINAL FOUR -->
+    <section id="tab-finalfour" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0C1229]/90 border border-indigo-500/30 rounded-2xl p-3.5 hide-in-poster">
+            <div class="text-xs text-slate-300">
+                <i class="fa-solid fa-trophy text-amber-300 mr-1"></i> รอบ 4 ทีมสุดท้าย (Semifinals -> Grand Final) • สามารถกดปุ่ม GG เพื่อบันทึกโกลเด้นโกลได้ทันที
+            </div>
+            <button type="button" onclick="syncFinalFourFromSwiss()" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+                <i class="fa-solid fa-rotate mr-1"></i> ดึง 4 ทีมจาก Swiss Stage
+            </button>
+        </div>
+
+        <div class="apl-bracket-box border-2 border-amber-400/70 rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div id="finalfour-semis-col" class="lg:col-span-4 space-y-3"></div>
+            <div id="finalfour-gf-stage" class="lg:col-span-5"></div>
+            <div id="finalfour-champion-pedestal" class="lg:col-span-3"></div>
+        </div>
+
+        <div class="apl-bracket-box border-2 border-[#00A8FF]/70 rounded-2xl overflow-hidden">
+            <div class="apl-header-blue px-5 py-3">
+                <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                    <i class="fa-solid fa-route mr-1"></i> FINAL FOUR SEED & JOURNEY SUMMARY
+                </span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-[#070B19]/95 text-slate-400 border-b border-indigo-500/30 text-[11px] uppercase">
+                        <tr>
+                            <th class="py-3 px-4">ทีม / สาย</th>
+                            <th class="py-3 px-4">สายรอบรอง</th>
+                            <th class="py-3 px-4">สถานะปัจจุบัน</th>
+                            <th class="py-3 px-4 text-right">ผลล่าสุด</th>
+                        </tr>
+                    </thead>
+                    <tbody id="finalfour-path-tbody" class="divide-y divide-indigo-500/20"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 9: HALL OF FLAME -->
+    <section id="tab-hallofflame" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div id="hall-spotlight-card" class="lg:col-span-5 flame-pedestal border-2 border-amber-400/80 rounded-2xl p-6 text-center flex flex-col justify-between space-y-4"></div>
+
+            <div class="lg:col-span-7 apl-bracket-box border-2 border-[#9D4EDD]/70 rounded-2xl overflow-hidden">
+                <div class="apl-header-purple px-5 py-3 flex items-center justify-between gap-2">
+                    <span class="font-esports text-2xl sm:text-3xl font-bold tracking-wider text-white uppercase">
+                        <i class="fa-solid fa-fire-flame-curved mr-1"></i> จารึกแชมป์ลง HALL OF FLAME
+                    </span>
+                    <button type="button" onclick="promoteCurrentGrandFinalWinner()" class="hide-in-poster px-3 py-1 rounded-lg bg-slate-950/70 hover:bg-slate-900 text-amber-300 border border-amber-300/40 text-xs font-extrabold cursor-pointer">
+                        ดึงแชมป์จาก Grand Final
+                    </button>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-cyan-300 mb-1">ฤดูกาล (SEASON)</label>
+                            <input type="text" id="hof-season-input" value="Season 5" class="w-full rounded-xl bg-[#070B19] border border-cyan-400/40 px-3.5 py-2 text-sm font-bold text-white focus:outline-none">
+                        </div>
+                        <div>
                             <label class="block text-xs font-bold text-amber-300 mb-1">ทีมแชมป์</label>
                             <select id="hof-champ-select" class="w-full rounded-xl bg-[#070B19] border border-amber-400/40 px-3 py-2 text-sm font-bold text-white focus:outline-none cursor-pointer"></select>
                         </div>
@@ -537,11 +753,11 @@
         const badge = document.getElementById('save-status-badge');
         if (!badge) return;
         badge.textContent = 'SAVED';
-        badge.className = 'px-1.5 py-0.5 text-[10px] bg-cyan-500/25 border border-cyan-400/60 rounded text-cyan-200';
+        badge.className = 'px-1.5 py-0.5 text-[10px] bg-cyan-500/25 border border-cyan-400/60 rounded text-cyan-200 font-bold';
         clearTimeout(pulseSaveBadge._t);
         pulseSaveBadge._t = setTimeout(() => {
             badge.textContent = 'AUTO-SAVED';
-            badge.className = 'px-1.5 py-0.5 text-[10px] bg-emerald-500/20 border border-emerald-400/50 rounded text-emerald-300';
+            badge.className = 'px-1.5 py-0.5 text-[10px] bg-emerald-500/20 border border-emerald-400/50 rounded text-emerald-300 font-bold';
         }, 900);
     }
 
@@ -1024,7 +1240,7 @@
 
         semisCol.innerHTML = `
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-brackets-round"></i> SEMIFINALS • รอบรองชนะเลิศ
+                <i class="fa-solid fa-trophy"></i> SEMIFINALS • รอบรองชนะเลิศ
             </div>
             ${renderSemiCard(sf1, sf1Out, 'SEMIFINAL 1')}
             ${renderSemiCard(sf2, sf2Out, 'SEMIFINAL 2')}
@@ -2752,5 +2968,3 @@
         initApp();
     }
 </script>
-
-```
